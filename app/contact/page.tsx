@@ -2,12 +2,32 @@ import Link from 'next/link';
 import { Clock, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
 import ContactForm from '@/components/ContactForm';
-import { BreadcrumbJsonLd, JsonLd } from '@/components/JsonLd';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
 import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/contact');
 
+const contactFaqs = [
+  {
+    question: 'Do you handle both custom software and digital marketing?',
+    answer:
+      'Yes. We are a full-stack studio. We can build your custom web app or ERP, and execute the digital marketing strategies required to drive users to it.',
+  },
+  {
+    question: 'Do you build custom CRM systems?',
+    answer:
+      'Absolutely. If off-the-shelf software is limiting your sales team, we can engineer a bespoke CRM tailored exactly to your lead-generation workflow.',
+  },
+  {
+    question: 'What is your web development tech stack?',
+    answer:
+      'We specialize in Next.js, React, and TypeScript for fast, SEO-friendly, enterprise-grade web applications.',
+  },
+];
+
 export default function ContactPage() {
+  const faqSchema = createFAQStructuredData(contactFaqs);
+
   const breadcrumbs = [
     { name: 'Home', path: '/' },
     { name: 'Contact & Proposal', path: '/contact' },
@@ -37,6 +57,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={contactSchema} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       <PageContainer>
@@ -135,6 +156,34 @@ export default function ContactPage() {
           {/* Right Column: Clean Inquiry Form (7 cols) */}
           <div className="lg:col-span-7">
             <ContactForm />
+          </div>
+        </section>
+
+        {/* Frequently Asked Questions (SEO Block) */}
+        <section
+          aria-labelledby="faq-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+            Got Questions?
+          </div>
+          <h2
+            id="faq-heading"
+            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+          >
+            Frequently Asked Questions About Our Services
+          </h2>
+          <div className="mt-4 divide-y divide-slate-200">
+            {contactFaqs.map((faq, index) => (
+              <div key={index} className="py-3.5 first:pt-0 last:pb-0">
+                <h3 className="font-display text-sm font-bold text-[#0F2D54] sm:text-base">
+                  {faq.question}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 

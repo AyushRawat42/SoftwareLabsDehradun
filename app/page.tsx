@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, Globe, Layers, MessageSquare, Phone, TrendingUp } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Globe, Layers, MessageSquare, Phone, TrendingUp } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
+import { JsonLd, organizationStructuredData } from '@/components/JsonLd';
 import { createMetadata } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/');
 
 export default function HomePage() {
   return (
-    <PageContainer>
+    <>
+      <JsonLd data={organizationStructuredData} />
+      <PageContainer>
       {/* 1. HERO SECTION WITH PLATFORM SPOTLIGHT */}
       <section className="text-left">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
@@ -194,6 +197,39 @@ export default function HomePage() {
         </article>
       </section>
 
+      {/* UNIFIED DIGITAL ECOSYSTEMS (SEO BLOCK) */}
+      <section
+        aria-labelledby="unified-ecosystems-heading"
+        className="home-scroll-reveal my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+      >
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+          Integrated Solutions
+        </div>
+        <h2
+          id="unified-ecosystems-heading"
+          className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+        >
+          Unified Digital Ecosystems: Websites, CRMs, and Cloud ERPs
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+          A fast website drives traffic, but it’s the underlying software that scales your operations. At The Software Lab, we don&apos;t just build standalone websites; we engineer end-to-end digital environments. We bridge the gap between frontend acquisition and backend management by connecting high-converting Next.js web applications with custom-built operational tools.
+        </p>
+        <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+            <span>End-to-End Web &amp; App Development</span>
+          </li>
+          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+            <span>Custom CRM &amp; ERP Solutions</span>
+          </li>
+          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+            <span>Full-Funnel Digital Marketing</span>
+          </li>
+        </ul>
+      </section>
+
       {/* 3. CALL-TO-ACTION SECTION */}
       <section className="home-scroll-reveal rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
@@ -232,5 +268,6 @@ export default function HomePage() {
         </div>
       </section>
     </PageContainer>
+    </>
   );
 }

@@ -8,9 +8,9 @@ export const metadata = createMetadata('/services/custom-software-erp');
 
 export default function CustomSoftwareErpPage() {
   const serviceJsonLd = createServiceStructuredData({
-    name: 'Custom Software, SaaS & ERP Development',
+    name: 'Custom CRM & Cloud ERP Solutions',
     description:
-      'Custom cloud software, higher education ERPs, hotel property systems and multi-tenant SaaS platforms engineered in Dehradun for organizations across India.',
+      'Custom CRM development (WhatsApp integrated), cloud ERP modernization, operational portals, and multi-tenant SaaS product development.',
     path: '/services/custom-software-erp',
   });
 
@@ -122,6 +122,39 @@ export default function CustomSoftwareErpPage() {
               </li>
             </ul>
           </div>
+        </section>
+
+        {/* Custom CRM Development & Legacy ERP Modernization (SEO Block) */}
+        <section
+          aria-labelledby="crm-erp-modernization-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+            Enterprise Solutions
+          </div>
+          <h2
+            id="crm-erp-modernization-heading"
+            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+          >
+            Custom CRM Development &amp; Legacy ERP Modernization
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Off-the-shelf software often forces you to change your business to fit the tool. We build the tool to fit your business. From lightweight custom CRM development to comprehensive multi-tenant cloud ERP systems, we modernize how your data moves.
+          </p>
+          <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>Custom CRM Development (WhatsApp integrated)</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>Cloud ERP Systems</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>SaaS Product Development</span>
+            </li>
+          </ul>
         </section>
 
         {/* Action Banner */}

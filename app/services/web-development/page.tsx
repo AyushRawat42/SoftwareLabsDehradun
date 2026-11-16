@@ -8,9 +8,9 @@ export const metadata = createMetadata('/services/web-development');
 
 export default function WebDevelopmentPage() {
   const serviceJsonLd = createServiceStructuredData({
-    name: 'Custom Website & Web App Development',
+    name: 'Web & App Development',
     description:
-      'Build fast, accessible corporate websites, institutional portals and web apps with Next.js, React and Tailwind CSS. Based in Dehradun, serving India.',
+      'Custom web app development, progressive web apps (PWA), high-performance Next.js frontend, API & CRM integrations, and SEO-optimized scalable cloud architecture.',
     path: '/services/web-development',
   });
 
@@ -122,6 +122,39 @@ export default function WebDevelopmentPage() {
               </li>
             </ul>
           </div>
+        </section>
+
+        {/* Progressive Web Apps & Cloud Architecture (SEO Block) */}
+        <section
+          aria-labelledby="pwa-cloud-architecture-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+            Modern Architecture
+          </div>
+          <h2
+            id="pwa-cloud-architecture-heading"
+            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+          >
+            Progressive Web Apps (PWA) &amp; Scalable Cloud Architecture
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            The modern internet demands more than static brochures. We specialize in custom web app development that bridges the gap between a standard website and a native mobile app. Whether you need a customer portal, an internal SaaS product, or a high-performance eCommerce frontend, we engineer platforms that scale.
+          </p>
+          <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>Custom Web App Development</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>API &amp; CRM Integrations</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>SEO-Optimized Architecture (SSR)</span>
+            </li>
+          </ul>
         </section>
 
         {/* Action Banner */}

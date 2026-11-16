@@ -8,6 +8,68 @@ export function JsonLd({ data }: { data: JsonLdValue }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialized }} />;
 }
 
+export const organizationStructuredData: JsonLdValue = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'The Software Lab',
+  url: 'https://thesoftwarelab.in',
+  logo: `${SITE_URL}/opengraph-image`,
+  email: 'softwarelabdehradun@gmail.com',
+  telephone: '+91 9870871386',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Dehradun',
+    addressLocality: 'Dehradun',
+    addressRegion: 'Uttarakhand',
+    postalCode: '248002',
+    addressCountry: 'India',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+91 9870871386',
+      contactType: 'customer support',
+      email: 'softwarelabdehradun@gmail.com',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+    },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Core Services',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'End-to-End Web & App Development',
+          description:
+            'High-converting Next.js web applications, progressive web apps (PWA), and custom institutional portals.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom CRM & ERP Solutions',
+          description:
+            'Custom CRM development with WhatsApp integration, campus ERP systems, and cloud operational tools.',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Full-Funnel Digital Marketing',
+          description:
+            'Technical SEO, Google Ads management, local SEO, and full-funnel conversion rate optimization.',
+        },
+      },
+    ],
+  },
+};
+
 export const localBusinessStructuredData: JsonLdValue = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -66,9 +128,19 @@ export function createServiceStructuredData({
     description,
     url: `${SITE_URL}${path}`,
     provider: {
-      '@type': 'ProfessionalService',
-      name: SITE_NAME,
-      url: SITE_URL,
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'The Software Lab',
+      url: 'https://thesoftwarelab.in',
+      email: 'softwarelabdehradun@gmail.com',
+      telephone: '+91 9870871386',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Dehradun',
+        addressRegion: 'Uttarakhand',
+        postalCode: '248002',
+        addressCountry: 'India',
+      },
     },
     areaServed: { '@type': 'Country', name: 'India' },
   };

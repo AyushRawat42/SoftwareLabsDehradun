@@ -8,9 +8,9 @@ export const metadata = createMetadata('/services/seo-digital-marketing');
 
 export default function SeoDigitalMarketingPage() {
   const serviceJsonLd = createServiceStructuredData({
-    name: 'Technical SEO & Google Ads Management',
+    name: 'Full-Funnel Digital Marketing & SEO',
     description:
-      'Generate qualified leads with technical SEO, local SEO, Google Ads and Performance Max management from a Dehradun-based growth team serving India.',
+      'Data-driven digital marketing, omnichannel lead generation funnels, CRM lead attribution, conversion rate optimization (CRO), and technical SEO.',
     path: '/services/seo-digital-marketing',
   });
 
@@ -122,6 +122,39 @@ export default function SeoDigitalMarketingPage() {
               </li>
             </ul>
           </div>
+        </section>
+
+        {/* Data-Driven Digital Marketing & Lead Generation Funnels (SEO Block) */}
+        <section
+          aria-labelledby="data-driven-marketing-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+            Acquisition &amp; Funnels
+          </div>
+          <h2
+            id="data-driven-marketing-heading"
+            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+          >
+            Data-Driven Digital Marketing &amp; Lead Generation Funnels
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Traffic is a vanity metric; revenue is the reality. Our digital marketing services are engineered specifically for high-ticket B2B services, educational institutions, and healthcare providers. We don&apos;t just optimize your website for search engines—we optimize your entire funnel for customer acquisition.
+          </p>
+          <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>Omnichannel Lead Generation</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>CRM Lead Attribution</span>
+            </li>
+            <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
+              <span>Conversion Rate Optimization (CRO)</span>
+            </li>
+          </ul>
         </section>
 
         {/* Action Banner */}

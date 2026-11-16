@@ -131,6 +131,39 @@ export default function AboutPage() {
           </div>
         </section>
 
+        {/* Technology Stack & Engineering Philosophy (SEO Block) */}
+        <section
+          aria-labelledby="tech-stack-philosophy-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
+            Engineering Philosophy
+          </div>
+          <h2
+            id="tech-stack-philosophy-heading"
+            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
+          >
+            Our Technology Stack &amp; Engineering Philosophy
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Building scalable web apps, custom CRMs, and enterprise ERPs requires more than just basic coding—it requires a modern, durable technology stack. We are a specialized Next.js development agency and full-stack engineering team that prioritizes performance, security, and data integrity.
+          </p>
+          <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
+              <span>Modern Web &amp; App Development (Next.js, React, TypeScript)</span>
+            </li>
+            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
+              <span>Robust Backend Systems (Node.js, Python, PostgreSQL, Prisma)</span>
+            </li>
+            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
+              <span>Advanced Digital Marketing Analytics (Server-side tracking, CAPI, GA4)</span>
+            </li>
+          </ul>
+        </section>
+
         {/* Action Banner */}
         <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
