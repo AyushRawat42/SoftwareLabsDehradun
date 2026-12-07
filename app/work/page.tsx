@@ -6,10 +6,26 @@ import CollegePortalScreenshotsModal from '@/components/CollegePortalScreenshots
 import PortalScreenshotsModal from '@/components/PortalScreenshotsModal';
 import SimsScreenshotsModal from '@/components/SimsScreenshotsModal';
 import AspireScreenshotsModal from '@/components/AspireScreenshotsModal';
-import { BreadcrumbJsonLd, JsonLd } from '@/components/JsonLd';
+import FAQAccordion from '@/components/FAQAccordion';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
 import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/work');
+
+const workFaqs = [
+  {
+    question: 'What kind of projects are shown in the portfolio?',
+    answer: 'The current portfolio includes college and school portal experiences, the SIMS College website and admissions experience, and the Aspire Academy admissions portal.',
+  },
+  {
+    question: 'Are client names shown for every project?',
+    answer: 'No. Some project material does not publish a client name, so those examples are identified by their project type rather than an invented client.',
+  },
+  {
+    question: 'How should I interpret the performance scores shown?',
+    answer: 'The current portfolio reports scores for SIMS College and Aspire Academy, but does not state measurement dates or test conditions. The figures are presented as portfolio-reported rather than independent guarantees.',
+  },
+];
 
 export default function WorkPage() {
   const breadcrumbs = [
@@ -30,10 +46,12 @@ export default function WorkPage() {
       url: SITE_URL,
     },
   };
+  const faqSchema = createFAQStructuredData(workFaqs);
 
   return (
     <>
       <JsonLd data={workSchema} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       <PageContainer>
@@ -86,7 +104,9 @@ export default function WorkPage() {
               </div>
 
               <h2 className="font-display text-base font-bold text-[#0F2D54]">
-                College Portal for Universities
+                <Link href="/case-studies/college-portal" className="hover:text-[#0d8592]">
+                  College Portal for Universities
+                </Link>
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Unified digital campus portal connecting faculty, examinations, student lifecycle, NEP 2020 credit allocation, and continuous NAAC compliance.
@@ -125,7 +145,9 @@ export default function WorkPage() {
               </div>
 
               <h2 className="font-display text-base font-bold text-[#0F2D54]">
-                Parent-Student Portal for Schools
+                <Link href="/case-studies/parent-student-portal" className="hover:text-[#0d8592]">
+                  Parent-Student Portal for Schools
+                </Link>
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Mobile-first school platform replacing noisy WhatsApp groups with real-time attendance, homework diaries, circulars, and fee ledgers.
@@ -169,7 +191,9 @@ export default function WorkPage() {
               </div>
 
               <h2 className="font-display text-base font-bold text-[#0F2D54]">
-                SIMS College
+                <Link href="/case-studies/sims-college" className="hover:text-[#0d8592]">
+                  SIMS College
+                </Link>
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Modern web application &amp; 24/7 admissions engine engineered with Next.js, 98/100 PageSpeed, and quick-apply inquiry pathways.
@@ -213,7 +237,9 @@ export default function WorkPage() {
               </div>
 
               <h2 className="font-display text-base font-bold text-[#0F2D54]">
-                Aspire Academy
+                <Link href="/case-studies/aspire-academy" className="hover:text-[#0d8592]">
+                  Aspire Academy
+                </Link>
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 High-converting sports coaching &amp; defence preparation admissions portal with 97/100 mobile speed and instant WhatsApp routing.
@@ -225,6 +251,13 @@ export default function WorkPage() {
               <AspireScreenshotsModal />
             </div>
           </div>
+        </section>
+
+        <section aria-labelledby="work-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 id="work-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+            Portfolio FAQs
+          </h2>
+          <FAQAccordion faqs={workFaqs} />
         </section>
 
         {/* Action Banner */}

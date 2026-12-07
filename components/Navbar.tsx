@@ -4,20 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import BrandLogo from '@/components/BrandLogo';
-
-const serviceLinks = [
-  { href: '/services/web-development', label: 'Website & Web App Development' },
-  { href: '/services/custom-software-erp', label: 'Custom Software & ERP' },
-  { href: '/services/seo-digital-marketing', label: 'SEO & Digital Marketing' },
-  { href: '/services/web-analytics-tracking', label: 'Analytics & Conversion Tracking' },
-];
-
-const primaryLinks = [
-  { href: '/industries/education-healthcare', label: 'Education & Healthcare' },
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: '/blog', label: 'Blog' },
-];
+import { companyLinks, industryLinks, serviceLinks, solutionLinks } from '@/lib/site-navigation';
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -91,7 +78,30 @@ export default function Navbar() {
                 </ul>
               </details>
             </li>
-            {primaryLinks.map((link) => (
+            <li className="group relative">
+              <details>
+                <summary
+                  className={`list-none cursor-pointer rounded-md px-3 py-2 text-sm font-medium transition-colors marker:hidden [&::-webkit-details-marker]:hidden ${pathname.startsWith('/industries/') || pathname.startsWith('/solutions/') ? 'text-[#0F2D54]' : 'text-slate-600 hover:text-[#0F2D54]'}`}
+                >
+                  Industries &amp; Solutions <span aria-hidden="true" className="ml-1 text-xs">▾</span>
+                </summary>
+                <ul className="mt-1 space-y-1 pl-3 md:invisible md:absolute md:left-0 md:top-full md:mt-0 md:min-w-64 md:rounded-lg md:border md:border-slate-100 md:bg-white md:p-2 md:opacity-0 md:shadow-xl md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                  {[...industryLinks, ...solutionLinks].map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={closeMenu}
+                        aria-current={isActive(pathname, link.href) ? 'page' : undefined}
+                        className="block rounded-md px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0F2D54]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+            {companyLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
@@ -109,7 +119,7 @@ export default function Navbar() {
                 onClick={closeMenu}
                 className="block rounded-md bg-[#0F2D54] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#143e74]"
               >
-                Request a Proposal
+                Contact
               </Link>
             </li>
           </ul>

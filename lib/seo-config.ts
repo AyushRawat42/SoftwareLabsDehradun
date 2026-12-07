@@ -12,9 +12,9 @@ type PageSEO = {
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Web Development, ERP & Digital Growth in Dehradun',
+    title: 'The Software Lab – Custom Software Development & Digital Solutions Company in India',
     description:
-      'The Software Lab builds high-performance websites, custom ERPs, analytics and SEO strategies for institutions and businesses in Dehradun and across India.',
+      'We help businesses, schools and educational institutions build custom software, ERP systems, websites and digital growth solutions.',
     keywords: [
       'web development company Dehradun',
       'custom software development India',
@@ -34,6 +34,48 @@ export const PAGE_SEO = {
       'institutional website development',
       'custom web application development',
     ],
+  },
+  '/services/custom-software-development': {
+    title: 'Custom Software Development Company in India',
+    description:
+      'Build custom software and operational portals around your workflows, users and requirements with The Software Lab.',
+    keywords: ['custom software development India', 'custom business software', 'workflow automation software', 'operational portals'],
+  },
+  '/services/erp-development': {
+    title: 'ERP Development Company in India',
+    description:
+      'Plan custom ERP modules for schools, colleges and businesses, with workflows and delivery scope matched to organizational needs.',
+    keywords: ['ERP development India', 'custom ERP software', 'school ERP development', 'college ERP systems'],
+  },
+  '/services/crm-development': {
+    title: 'CRM Development Company in India',
+    description:
+      'Organize leads, customer records, sales stages and follow-up with CRM workflows designed around your team.',
+    keywords: ['CRM development India', 'custom CRM software', 'lead management system', 'sales pipeline software'],
+  },
+  '/services/saas-development': {
+    title: 'SaaS Development Company in India',
+    description:
+      'Plan and build subscription web products with tenant-aware access, product workflows and a clearly scoped first release.',
+    keywords: ['SaaS development India', 'multi-tenant SaaS', 'SaaS product development', 'subscription software'],
+  },
+  '/services/seo-services': {
+    title: 'SEO Services Company in India',
+    description:
+      'Improve technical accessibility, content relevance and search measurement with practical SEO services from The Software Lab.',
+    keywords: ['SEO services India', 'technical SEO services', 'local SEO', 'search optimization'],
+  },
+  '/services/google-ads-management': {
+    title: 'Google Ads Management Company in India',
+    description:
+      'Manage search and Performance Max campaigns with aligned landing pages, validated lead tracking and clear reporting.',
+    keywords: ['Google Ads management India', 'Google Search campaigns', 'Performance Max management', 'lead tracking'],
+  },
+  '/services/analytics-conversion-tracking': {
+    title: 'Analytics & Conversion Tracking Services in India',
+    description:
+      'Implement and validate GA4, Google Tag Manager and Pixel events to measure meaningful website and campaign conversions.',
+    keywords: ['GA4 setup India', 'Google Tag Manager', 'conversion tracking', 'Meta Pixel implementation'],
   },
   '/services/custom-software-erp': {
     title: 'Custom Software, SaaS & ERP Development in India',
@@ -82,6 +124,36 @@ export const PAGE_SEO = {
       'medical college admissions marketing',
       'education technology Dehradun',
     ],
+  },
+  '/industries/education': {
+    title: 'Education Software Development for Schools and Colleges',
+    description:
+      'Education websites, school portals, student workflows and college ERP planning for schools, colleges, universities and coaching institutions.',
+    keywords: ['education software development', 'school management software', 'college ERP', 'student management systems'],
+  },
+  '/industries/healthcare': {
+    title: 'Healthcare Software and Digital Solutions in India',
+    description:
+      'Plan healthcare websites, enquiry journeys and operational portals with requirements and information handling scoped to your organization.',
+    keywords: ['healthcare software development India', 'healthcare website development', 'patient enquiry portal', 'healthcare digital solutions'],
+  },
+  '/industries/business-automation': {
+    title: 'Business Automation Software for Growing Organizations',
+    description:
+      'Map repetitive business processes and plan software workflows for task visibility, approvals and operational reporting.',
+    keywords: ['business automation software', 'workflow automation', 'custom operational software', 'business process software'],
+  },
+  '/solutions/school-management-software': {
+    title: 'School Management Software for Schools in India',
+    description:
+      'Plan school operations, student workflows and parent-student portal experiences around your school’s requirements.',
+    keywords: ['school management software India', 'school ERP software', 'parent student portal', 'student management system'],
+  },
+  '/solutions/college-erp-software': {
+    title: 'College ERP Software for Colleges and Universities',
+    description:
+      'Scope college ERP modules for academic administration, student lifecycle and institutional reporting workflows.',
+    keywords: ['college ERP software', 'university ERP India', 'college management system', 'academic administration software'],
   },
   '/work': {
     title: 'Web Development, ERP & SEO Case Studies',
@@ -138,15 +210,23 @@ export const BLOG_SLUGS = [
 
 export const ROUTE_PATHS = [
   '/',
-  '/services/web-development',
-  '/services/custom-software-erp',
-  '/services/seo-digital-marketing',
-  '/services/web-analytics-tracking',
-  '/industries/education-healthcare',
-  '/work',
   '/about',
-  '/contact',
+  '/services/web-development',
+  '/services/custom-software-development',
+  '/services/erp-development',
+  '/services/crm-development',
+  '/services/saas-development',
+  '/services/seo-services',
+  '/services/google-ads-management',
+  '/services/analytics-conversion-tracking',
+  '/industries/education',
+  '/industries/healthcare',
+  '/industries/business-automation',
+  '/solutions/school-management-software',
+  '/solutions/college-erp-software',
+  '/work',
   '/blog',
+  '/contact',
 ] as const;
 
 export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {

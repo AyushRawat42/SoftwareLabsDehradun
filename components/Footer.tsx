@@ -1,27 +1,13 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
-
-const serviceLinks = [
-  { href: '/services/web-development', label: 'Website & Web App Development' },
-  { href: '/services/custom-software-erp', label: 'Custom Software & ERP Development' },
-  { href: '/services/seo-digital-marketing', label: 'Technical SEO & Digital Marketing' },
-  { href: '/services/web-analytics-tracking', label: 'GA4, GTM & Conversion Tracking' },
-];
-
-const companyLinks = [
-  { href: '/industries/education-healthcare', label: 'Education & Healthcare Solutions' },
-  { href: '/work', label: 'Work & Case Studies' },
-  { href: '/about', label: 'About The Software Lab' },
-  { href: '/blog', label: 'Insights & Guides' },
-  { href: '/contact', label: 'Contact & Request a Proposal' },
-];
+import { companyLinks, industryLinks, serviceLinks, solutionLinks } from '@/lib/site-navigation';
 
 export default function Footer() {
   return (
     <footer className="bg-[#0A1729] py-14 text-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-3" aria-label="The Software Lab home">
               <BrandLogo />
@@ -48,9 +34,35 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-200">Explore</h2>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-200">Industries</h2>
             <ul className="space-y-3">
-              {companyLinks.map((link) => (
+              {industryLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="text-sm text-slate-400 transition-colors hover:text-white" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-200">Solutions</h2>
+            <ul className="space-y-3">
+              {solutionLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="text-sm text-slate-400 transition-colors hover:text-white" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-200">Company</h2>
+            <ul className="space-y-3">
+              {[...companyLinks, { href: '/contact', label: 'Contact' }].map((link) => (
                 <li key={link.href}>
                   <Link className="text-sm text-slate-400 transition-colors hover:text-white" href={link.href}>
                     {link.label}

@@ -1,10 +1,26 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Compass, MessageSquare, Phone, ShieldCheck, Zap } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
-import { BreadcrumbJsonLd, JsonLd } from '@/components/JsonLd';
+import FAQAccordion from '@/components/FAQAccordion';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
 import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/about');
+
+const aboutFaqs = [
+  {
+    question: 'Where is The Software Lab based?',
+    answer: 'The Software Lab is based in Dehradun, Uttarakhand, India, and serves organizations across India.',
+  },
+  {
+    question: 'What does The Software Lab do?',
+    answer: 'The team works on websites, custom software, education portals, ERP and CRM workflows, SEO, paid search and analytics.',
+  },
+  {
+    question: 'Which organizations does the team work with?',
+    answer: 'The Software Lab works with educational institutions, schools, colleges, healthcare organizations and businesses.',
+  },
+];
 
 export default function AboutPage() {
   const breadcrumbs = [
@@ -25,10 +41,12 @@ export default function AboutPage() {
       url: SITE_URL,
     },
   };
+  const faqSchema = createFAQStructuredData(aboutFaqs);
 
   return (
     <>
       <JsonLd data={aboutSchema} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       <PageContainer>
@@ -162,6 +180,13 @@ export default function AboutPage() {
               <span>Advanced Digital Marketing Analytics (Server-side tracking, CAPI, GA4)</span>
             </li>
           </ul>
+        </section>
+
+        <section aria-labelledby="about-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 id="about-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+            About The Software Lab: FAQs
+          </h2>
+          <FAQAccordion faqs={aboutFaqs} />
         </section>
 
         {/* Action Banner */}

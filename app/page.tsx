@@ -1,273 +1,350 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, CheckCircle2, Globe, Layers, MessageSquare, Phone, TrendingUp } from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
-import { JsonLd, organizationStructuredData } from '@/components/JsonLd';
+import Link from 'next/link';
+import { ArrowRight, BarChart3, Building2, Code2, GraduationCap, Layers3, Search, Settings2, Workflow } from 'lucide-react';
+import CTABanner from '@/components/CTABanner';
+import FAQAccordion from '@/components/FAQAccordion';
+import ProcessTimeline from '@/components/ProcessTimeline';
+import { JsonLd, createFAQStructuredData } from '@/components/JsonLd';
+import { homepageFaqs, homepageProcessSteps } from '@/lib/homepage-content';
 import { createMetadata } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/');
 
+const serviceCards = [
+  {
+    title: 'Custom Software Development',
+    description: 'Purpose-built software and operational portals shaped around your workflows.',
+    href: '/services/custom-software-development',
+    icon: Code2,
+  },
+  {
+    title: 'ERP & CRM Development',
+    description: 'Connected systems for institutional operations, leads, customers and reporting.',
+    href: '/services/erp-development',
+    icon: Layers3,
+  },
+  {
+    title: 'Website & Web Application Development',
+    description: 'Responsive, accessible websites and web applications built for your audience.',
+    href: '/services/web-development',
+    icon: Building2,
+  },
+  {
+    title: 'Education Software Solutions',
+    description: 'Digital platforms for schools, colleges and other education providers.',
+    href: '/industries/education',
+    icon: GraduationCap,
+  },
+  {
+    title: 'SEO & Digital Marketing',
+    description: 'Search visibility and paid campaigns connected to measurable outcomes.',
+    href: '/services/seo-services',
+    icon: Search,
+  },
+  {
+    title: 'Analytics & Conversion Tracking',
+    description: 'GA4, GTM and conversion events configured around meaningful actions.',
+    href: '/services/analytics-conversion-tracking',
+    icon: BarChart3,
+  },
+] as const;
+
+const audience = [
+  'Educational institutions',
+  'Schools and colleges',
+  'Healthcare organizations',
+  'Small and medium businesses',
+  'Growing enterprises',
+] as const;
+
+const problems = [
+  {
+    problem: 'Disconnected processes and repeated manual work',
+    solution: 'Plan custom software or ERP workflows that bring relevant tasks and information into a coherent system.',
+  },
+  {
+    problem: 'Visitors cannot find key information or take the next step',
+    solution: 'Improve website structure, mobile experience and enquiry journeys for the people the organization serves.',
+  },
+  {
+    problem: 'Leads are difficult to organize and follow up',
+    solution: 'Design CRM and lead-management workflows that make enquiry status and ownership easier to track.',
+  },
+  {
+    problem: 'Marketing activity is hard to measure',
+    solution: 'Implement analytics and conversion tracking, then connect SEO and advertising goals to useful actions.',
+  },
+] as const;
+
+const differentiators = [
+  {
+    title: 'Technical expertise',
+    detail: 'Existing projects use Next.js, React, TypeScript and Tailwind CSS.',
+    proof: 'Verified in the current production codebase.',
+  },
+  {
+    title: 'Custom-built solutions',
+    detail: 'The current portfolio includes college and school portal experiences.',
+    proof: 'See the existing portal screenshots and project descriptions in Work.',
+  },
+  {
+    title: 'Industry experience',
+    detail: 'Current project material includes education and sports academy work.',
+    proof: 'SIMS College and Aspire Academy are named in the current portfolio.',
+  },
+  {
+    title: 'Development methodology',
+    detail: 'Projects follow discovery, planning, design, development, testing and deployment.',
+    proof: 'The workflow is outlined below; add verified delivery examples before making outcome claims.',
+  },
+  {
+    title: 'Support and maintenance',
+    detail: 'Post-launch support can be discussed as part of project planning.',
+    proof: 'Concrete support scope or service metrics: to be supplied from verified company data.',
+  },
+] as const;
+
+const projects = [
+  {
+    name: 'SIMS College',
+    summary: 'College website and admissions experience.',
+    outcome: 'The existing portfolio describes a 98/100 PageSpeed score.',
+    image: '/images/sims/sims-case-study-hero.webp',
+    alt: 'SIMS College case-study preview',
+    href: '/case-studies/sims-college',
+    client: 'SIMS College (as named in the current portfolio)',
+  },
+  {
+    name: 'Aspire Academy',
+    summary: 'Sports coaching and defence preparation admissions portal.',
+    outcome: 'The existing portfolio describes a 97/100 mobile speed score.',
+    image: '/images/aspire/aspire-case-study-hero.webp',
+    alt: 'Aspire Academy case-study preview',
+    href: '/case-studies/aspire-academy',
+    client: 'Aspire Academy (as named in the current portfolio)',
+  },
+  {
+    name: 'College Portal for Universities',
+    summary: 'Campus portal experience for academic and student workflows.',
+    outcome: 'Existing portfolio material references NEP 2020 and NAAC workflows.',
+    image: '/images/college-portal/college-conversion-ui.webp',
+    alt: 'College portal interface preview',
+    href: '/case-studies/college-portal',
+    client: 'Client name not published in current project material.',
+  },
+  {
+    name: 'Parent-Student Portal for Schools',
+    summary: 'School portal for attendance, circulars, homework and fee information.',
+    outcome: 'The current portfolio includes portal screenshots and feature descriptions.',
+    image: '/images/parent-portal/school-portal-hero.webp',
+    alt: 'Parent and student portal preview',
+    href: '/case-studies/parent-student-portal',
+    client: 'Client name not published in current project material.',
+  },
+] as const;
+
 export default function HomePage() {
+  const faqSchema = createFAQStructuredData([...homepageFaqs]);
+
   return (
     <>
-      <JsonLd data={organizationStructuredData} />
-      <PageContainer>
-      {/* 1. HERO SECTION WITH PLATFORM SPOTLIGHT */}
-      <section className="text-left">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-          {/* Left Hero Text (7 cols) */}
-          <div className="home-reveal lg:col-span-7">
-            <h1 className="animate-brand-shimmer mt-3 font-display text-2xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Web Development, Custom ERP &amp; Digital Growth
+      <JsonLd data={faqSchema} />
+      <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <section className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:p-14">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#0d8592]">Software and digital solutions from Dehradun, India</p>
+            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F2D54] sm:text-5xl lg:text-6xl">
+              The Software Lab – Custom Software Development &amp; Digital Solutions Company in India
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              The Software Lab builds high-performance Next.js websites, higher education ERPs, and parent-student school portals for modern institutions and forward-thinking enterprises.
+            <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              We help businesses, schools and educational institutions build custom software, ERP systems, websites and digital growth solutions.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="/work"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#143e74] hover:shadow-md active:translate-y-0 motion-reduce:transition-none sm:text-sm"
+                href="#services"
+                className="inline-flex items-center gap-2 rounded-md bg-[#0F2D54] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#143e74]"
               >
-                Explore Live Portals <ArrowRight className="size-3.5" />
+                Explore Our Services <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-rose-300 hover:bg-slate-50 hover:shadow-[0_4px_16px_rgba(225,29,72,0.12)] active:translate-y-0 motion-reduce:transition-none sm:text-sm"
+                className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5]"
               >
-                Request Free Audit
+                Discuss Your Project
               </Link>
             </div>
           </div>
+          <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <Image
+              src="/images/parent-portal/school-portal-hero.webp"
+              alt="School parent and student portal interface"
+              width={733}
+              height={652}
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="h-auto w-full rounded-lg object-contain"
+            />
+            <p className="px-2 pb-1 pt-3 text-sm font-semibold text-[#0F2D54]">Software built around real user journeys</p>
+          </div>
+        </section>
 
-          {/* Right Featured Spotlight (5 cols on lg, compact card on sm/md) */}
-          <div className="home-reveal home-reveal-delay-1 lg:col-span-5">
-            <div className="group relative overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-3 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-rose-300 hover:shadow-[0_8px_24px_rgba(225,29,72,0.12)] motion-reduce:transition-none">
-              <div className="animate-float relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-slate-100">
-                <Image
-                  src="/images/parent-portal/school-portal-hero.webp"
-                  alt="A Modern Portal for K-12 Schools & Parents - Beyond WhatsApp Groups"
-                  width={733}
-                  height={652}
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="h-full w-full object-contain"
-                  priority
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between px-1">
+        <section aria-labelledby="company-intro">
+          <div className="max-w-4xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">The company</p>
+            <h2 id="company-intro" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+              Who is The Software Lab?
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              The Software Lab is a software engineering and digital growth company based in Dehradun, Uttarakhand, India. It specializes in custom software, ERP and CRM systems, websites and web applications, education portals, SEO, paid search and analytics. Its customers include educational institutions, schools, colleges, healthcare organizations and businesses across India.
+            </p>
+          </div>
+        </section>
+
+        <section id="services" aria-labelledby="services-heading" className="scroll-mt-24">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">What we do</p>
+            <h2 id="services-heading" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+              Software, websites and digital growth solutions
+            </h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {serviceCards.map(({ title, description, href, icon: Icon }) => (
+              <Link
+                key={title}
+                href={href}
+                className="group rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#10A5B5]/70 hover:shadow-md"
+              >
+                <Icon aria-hidden="true" className="size-6 text-[#10A5B5]" />
+                <h3 className="mt-4 font-display text-lg font-bold text-[#0F2D54] group-hover:text-[#0d8592]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0F2D54]">
+                  Explore <ArrowRight aria-hidden="true" className="size-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="audience-heading" className="rounded-2xl bg-[#0F2D54] p-6 text-white sm:p-9">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-teal-200">Who we serve</p>
+            <h2 id="audience-heading" className="mt-2 font-display text-2xl font-bold sm:text-3xl">
+              Technology for organizations with real operational needs
+            </h2>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {audience.map((item) => (
+              <li key={item} className="flex items-start gap-2 rounded-lg border border-white/15 bg-white/5 p-4 text-sm leading-6">
+                <span aria-hidden="true" className="mt-0.5 text-teal-200">✓</span>{item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="problems-heading">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">Problems we solve</p>
+            <h2 id="problems-heading" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+              Reduce operational friction and improve digital journeys
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {problems.map(({ problem, solution }) => (
+              <article key={problem} className="grid gap-3 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-[1fr_auto_1.2fr] sm:items-start">
                 <div>
-                  <p className="text-xs font-semibold text-[#0F2D54]">
-                    Parent-Student Portal for Schools
-                  </p>
-                  <p className="text-[11px] text-slate-500">
-                    Daily Attendance, Fees &amp; Circulars · Live Case Studies
-                  </p>
+                  <h3 className="font-display font-bold text-[#0F2D54]">Bottleneck</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{problem}</p>
                 </div>
-                <Link
-                  href="/work"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#10A5B5] transition-colors duration-300 ease-out hover:text-[#0d8592]"
-                >
-                  View <ArrowRight className="size-3" />
-                </Link>
-              </div>
+                <Workflow aria-hidden="true" className="hidden size-5 text-[#10A5B5] sm:mt-1 sm:block" />
+                <div>
+                  <h3 className="font-display font-bold text-[#0F2D54]">Approach</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{solution}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="why-heading">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">Why choose The Software Lab?</p>
+            <h2 id="why-heading" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+              A practical engineering partner, with proof kept specific
+            </h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {differentiators.map(({ title, detail, proof }) => (
+              <article key={title} className="rounded-xl border border-slate-200 bg-white p-5">
+                <Settings2 aria-hidden="true" className="size-5 text-[#10A5B5]" />
+                <h3 className="mt-3 font-display font-bold text-[#0F2D54]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
+                <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-500">
+                  <span className="font-semibold text-slate-700">Evidence: </span>{proof}
+                </p>
+                {title === 'Support and maintenance' ? <>{/* TODO: Replace with verified project/company data */}</> : null}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+          <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">Featured projects</p>
+              <h2 id="projects-heading" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+                Selected work from the existing portfolio
+              </h2>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. WHAT WE DO */}
-      <section
-        aria-labelledby="what-we-do-heading"
-        className="home-scroll-reveal my-6 border-y border-gray-200 bg-white py-4 sm:py-5"
-      >
-        <div className="mb-2 px-1">
-          <h2
-            id="what-we-do-heading"
-            className="font-display text-lg font-bold text-gray-900 sm:text-xl"
-          >
-            What We Do
-          </h2>
-        </div>
-
-        <article className="group grid gap-3 border-b border-gray-200 px-1 py-4 transition-colors duration-200 hover:bg-gray-50 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] sm:items-center sm:gap-6">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <Globe aria-hidden="true" className="size-4 shrink-0 text-[#B5121B]" />
-              <h3 className="font-display text-sm font-bold text-gray-900 sm:text-base">
-                Website &amp; Web App Development
-              </h3>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">Next.js 15</span>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">Core Web Vitals</span>
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600 sm:text-sm">
-              Sub-second page speeds, clean Next.js architecture, and mobile-first responsive corporate and institutional portals.
-            </p>
-          </div>
-          <Link
-            href="/work"
-            className="group/case inline-flex min-w-0 items-center gap-3 rounded-lg py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5121B]"
-          >
-            <span className="relative size-12 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-gray-50">
-              <Image
-                src="/images/sims/sims-stack-performance.webp"
-                alt="SIMS College website performance case study"
-                width={785}
-                height={616}
-                sizes="48px"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-semibold text-gray-900">SIMS College Case Study</span>
-              <span className="block text-[11px] text-gray-600">98/100 PageSpeed · 24/7 Admissions</span>
-            </span>
-            <span aria-hidden="true" className="shrink-0 text-lg text-[#B5121B] transition-transform duration-200 group-hover/case:translate-x-1">→</span>
-          </Link>
-        </article>
-
-        <article className="group grid gap-3 border-b border-gray-200 px-1 py-4 transition-colors duration-200 hover:bg-gray-50 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] sm:items-center sm:gap-6">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <Layers aria-hidden="true" className="size-4 shrink-0 text-[#B5121B]" />
-              <h3 className="font-display text-sm font-bold text-gray-900 sm:text-base">
-                Custom Software &amp; Campus ERP
-              </h3>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">School Portals</span>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">Higher Ed ERP</span>
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600 sm:text-sm">
-              College portals, school parent-student apps, NEP 2020 credit allocation, APAAR/ABC mobility, and NAAC Binary compliance.
-            </p>
-          </div>
-          <Link
-            href="/work"
-            className="group/case inline-flex min-w-0 items-center gap-3 rounded-lg py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5121B]"
-          >
-            <span className="relative size-12 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-gray-50">
-              <Image
-                src="/images/college-portal/college-conversion-ui.webp"
-                alt="College and university campus portals case study"
-                width={774}
-                height={616}
-                sizes="48px"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-semibold text-gray-900">College &amp; Campus Portals</span>
-              <span className="block text-[11px] text-gray-600">NEP 2020 · Course Grids · ERP</span>
-            </span>
-            <span aria-hidden="true" className="shrink-0 text-lg text-[#B5121B] transition-transform duration-200 group-hover/case:translate-x-1">→</span>
-          </Link>
-        </article>
-
-        <article className="group grid gap-3 px-1 py-4 transition-colors duration-200 hover:bg-gray-50 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.65fr)] sm:items-center sm:gap-6">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <TrendingUp aria-hidden="true" className="size-4 shrink-0 text-[#B5121B]" />
-              <h3 className="font-display text-sm font-bold text-gray-900 sm:text-base">
-                Technical SEO &amp; Google Ads
-              </h3>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">Local SEO</span>
-              <span className="rounded-full border border-gray-200 bg-gray-100 px-3 py-1 text-xs text-gray-800">GA4 &amp; GTM</span>
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-gray-600 sm:text-sm">
-              Qualified student inquiry acquisition through high-intent search optimization, Performance Max campaigns, and full-funnel GA4 tracking.
-            </p>
-          </div>
-          <Link
-            href="/work"
-            className="group/case inline-flex min-w-0 items-center gap-3 rounded-lg py-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B5121B]"
-          >
-            <span className="relative size-12 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-gray-50">
-              <Image
-                src="/images/aspire/aspire-mobile-registration.webp"
-                alt="Aspire Academy mobile registration and lead flow case study"
-                width={793}
-                height={552}
-                sizes="48px"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs font-semibold text-gray-900">Aspire Academy Case Study</span>
-              <span className="block text-[11px] text-gray-600">97/100 Speed · Counseling Lead Flow</span>
-            </span>
-            <span aria-hidden="true" className="shrink-0 text-lg text-[#B5121B] transition-transform duration-200 group-hover/case:translate-x-1">→</span>
-          </Link>
-        </article>
-      </section>
-
-      {/* UNIFIED DIGITAL ECOSYSTEMS (SEO BLOCK) */}
-      <section
-        aria-labelledby="unified-ecosystems-heading"
-        className="home-scroll-reveal my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-      >
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-          Integrated Solutions
-        </div>
-        <h2
-          id="unified-ecosystems-heading"
-          className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
-        >
-          Unified Digital Ecosystems: Websites, CRMs, and Cloud ERPs
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-          A fast website drives traffic, but it’s the underlying software that scales your operations. At The Software Lab, we don&apos;t just build standalone websites; we engineer end-to-end digital environments. We bridge the gap between frontend acquisition and backend management by connecting high-converting Next.js web applications with custom-built operational tools.
-        </p>
-        <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
-            <span>End-to-End Web &amp; App Development</span>
-          </li>
-          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
-            <span>Custom CRM &amp; ERP Solutions</span>
-          </li>
-          <li className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-            <CheckCircle2 className="size-4 shrink-0 text-[#10A5B5]" />
-            <span>Full-Funnel Digital Marketing</span>
-          </li>
-        </ul>
-      </section>
-
-      {/* 3. CALL-TO-ACTION SECTION */}
-      <section className="home-scroll-reveal rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-              Want to turn your institution&apos;s website into a 24/7 admissions engine?
-            </p>
-            <p className="text-xs text-slate-600 sm:text-sm">
-              Schedule a walkthrough of our school parent portal or higher education campus ERP.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link
-              href="/contact"
-              className="home-cta-pulse inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#143e74] hover:shadow-md active:translate-y-0 motion-reduce:transition-none sm:text-sm"
-            >
-              Request Free Audit
+            <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#0F2D54] hover:text-[#0d8592]">
+              View all work <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
-            <a
-              href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20would%20like%20to%20discuss%20a%20portal%20demo."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-rose-300 hover:bg-slate-100 hover:shadow-[0_4px_16px_rgba(225,29,72,0.12)] active:translate-y-0 motion-reduce:transition-none sm:text-sm"
-            >
-              <MessageSquare className="size-3.5 text-[#25D366]" />
-              WhatsApp Us
-            </a>
-            <a
-              href="tel:+919870871386"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0F2D54] sm:text-sm ml-1"
-            >
-              <Phone className="size-3.5 text-[#10A5B5]" />
-              +91 98708 71386
-            </a>
           </div>
-        </div>
-      </section>
-    </PageContainer>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {projects.map((project) => (
+              <article key={project.href} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <Link href={project.href} aria-label={`View ${project.name} case study`}>
+                  <div className="relative aspect-[4/3] bg-slate-50">
+                    <Image src={project.image} alt={project.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-contain p-2" />
+                  </div>
+                </Link>
+                <div className="p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#0d8592]">{project.client}</p>
+                  <h3 className="mt-2 font-display font-bold text-[#0F2D54]">
+                    <Link href={project.href} className="hover:text-[#0d8592]">{project.name}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{project.summary}</p>
+                  <p className="mt-2 text-xs leading-5 text-slate-500">{project.outcome}</p>
+                  {project.client.startsWith('Client name not') ? <>{/* TODO: Replace with verified project/company data */}</> : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="process-heading">
+          <div className="mb-6 max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">How we work</p>
+            <h2 id="process-heading" className="mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+              From first discussion to ongoing support
+            </h2>
+          </div>
+          <ProcessTimeline steps={homepageProcessSteps} />
+        </section>
+
+        <section aria-labelledby="faq-heading" className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-9">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">FAQs</p>
+          <h2 id="faq-heading" className="mb-6 mt-2 font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">
+            Frequently asked questions
+          </h2>
+          <FAQAccordion faqs={homepageFaqs} />
+        </section>
+
+        <CTABanner
+          title="Looking for a technology partner for your next project?"
+          description="Discuss your requirements with The Software Lab."
+          actionLabel="Discuss Your Project"
+        />
+      </main>
     </>
   );
 }

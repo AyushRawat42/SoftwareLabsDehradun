@@ -1,11 +1,27 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, MessageSquare, Phone } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
-import { BreadcrumbJsonLd, JsonLd } from '@/components/JsonLd';
+import FAQAccordion from '@/components/FAQAccordion';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
 import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 
 export const metadata = createMetadata('/blog');
+
+const blogFaqs = [
+  {
+    question: 'What topics does The Software Lab blog cover?',
+    answer: 'Current articles discuss website technology choices, education and healthcare enquiries, SEO, Google Ads, GA4 and Google Tag Manager.',
+  },
+  {
+    question: 'Who are the articles written for?',
+    answer: 'The guides are intended for institutional and business teams evaluating web development, software and digital growth work.',
+  },
+  {
+    question: 'Can I discuss an article topic with the team?',
+    answer: 'Yes. Use the contact page to describe your question or project requirements.',
+  },
+];
 
 export default function BlogPage() {
   const breadcrumbs = [
@@ -26,10 +42,12 @@ export default function BlogPage() {
       url: SITE_URL,
     },
   };
+  const faqSchema = createFAQStructuredData(blogFaqs);
 
   return (
     <>
       <JsonLd data={blogSchema} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       <PageContainer>
@@ -87,6 +105,13 @@ export default function BlogPage() {
               </div>
             </article>
           ))}
+        </section>
+
+        <section aria-labelledby="blog-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <h2 id="blog-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+            Blog FAQs
+          </h2>
+          <FAQAccordion faqs={blogFaqs} />
         </section>
 
         {/* Action Banner */}

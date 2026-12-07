@@ -26,11 +26,15 @@ pnpm lint    # TypeScript check
 - `app/layout.tsx` — global layout, navigation, footer and business schema
 - `app/page.tsx` — homepage
 - `app/sitemap.ts` and `app/robots.ts` — generated search-crawler endpoints
-- `components/` — shared navigation, footer, JSON-LD and audit CTA components
-- `lib/seo-config.ts` — canonical host, metadata helper and route SEO data
+- `app/services/`, `app/industries/`, `app/solutions/` — service and sector routes
+- `app/case-studies/[project-name]/` — statically generated project case studies
+- `components/` — shared page templates, navigation, FAQ, process, CTA and JSON-LD components
+- `lib/seo-config.ts` — canonical host, page metadata and sitemap route data
+- `lib/service-content.ts` and `lib/industry-solution-content.ts` — structured page content
+- `lib/case-studies.ts` — published portfolio details used by case studies and the sitemap
 - `src/` — original Vite implementation retained as a migration reference
 
-The sitemap's blog slugs are registered in `lib/seo-config.ts`; keep them aligned with published blog content.
+The sitemap's blog slugs are registered in `lib/seo-config.ts`; keep them aligned with published blog content. Case-study URLs are generated from `lib/case-studies.ts`. Legacy combined service and industry URLs permanently redirect through `next.config.ts`.
 
 ## Business details
 

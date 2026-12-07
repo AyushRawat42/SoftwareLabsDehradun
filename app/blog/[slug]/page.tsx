@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import FAQAccordion from '@/components/FAQAccordion';
+import { createFAQStructuredData, JsonLd } from '@/components/JsonLd';
 import { createArticleMetadata, SITE_URL } from '@/lib/seo-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 
@@ -70,6 +72,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </section>
           ))}
         </div>
+        <section aria-labelledby="article-faq-heading" className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6">
+          <h2 id="article-faq-heading" className="mb-5 font-display text-2xl font-bold text-[#0F2D54]">
+            Frequently asked questions
+          </h2>
+          <FAQAccordion faqs={post.faqs} />
+        </section>
       </article>
       <aside className="mt-12 rounded-xl bg-slate-50 p-6">
         <h2 className="font-display text-xl font-bold text-[#0F2D54]">Have a project in mind?</h2>
@@ -80,6 +88,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           Contact our team <span aria-hidden="true" className="ml-1">→</span>
         </Link>
       </aside>
+      <JsonLd data={createFAQStructuredData(post.faqs)} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
