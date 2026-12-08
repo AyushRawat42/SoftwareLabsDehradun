@@ -75,10 +75,10 @@ export default function Footer() {
           <div>
             <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-200">Talk to our team</h2>
             <address className="space-y-4 text-sm not-italic text-slate-400">
-              <p className="flex items-start gap-2">
+              <Link href="/dehradun" className="flex items-start gap-2 transition-colors hover:text-white">
                 <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
                 Dehradun, Uttarakhand, India
-              </p>
+              </Link>
               <a className="flex items-center gap-2 hover:text-white" href="tel:+919870871386">
                 <Phone aria-hidden="true" className="size-4 shrink-0 text-[#10A5B5]" />
                 +91 98708 71386

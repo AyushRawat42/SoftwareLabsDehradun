@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Compass, MessageSquare, Phone, ShieldCheck, Zap } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
 import FAQAccordion from '@/components/FAQAccordion';
-import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
-import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
+import { createMetadata, SITE_URL } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/about');
 
@@ -31,14 +31,12 @@ export default function AboutPage() {
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'About The Software Lab | Dehradun-Based Engineering Team',
+    name: 'Founder-Led Next.js Engineering & Performance Marketing Studio',
     description:
-      'Meet The Software Lab, a Dehradun-based software and digital growth team serving institutions and businesses across India and globally.',
+      'Founder-led Next.js, TypeScript, GA4/GTM, and Meta CAPI studio in Dehradun building deployed institutional portals, custom ERPs, and B2B growth systems.',
     url: `${SITE_URL}/about`,
     publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
+      '@id': ORGANIZATION_ID,
     },
   };
   const faqSchema = createFAQStructuredData(aboutFaqs);
@@ -58,14 +56,28 @@ export default function AboutPage() {
             <span className="font-semibold text-[#0F2D54]">About</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Engineering Studio · Dehradun, Uttarakhand
+            Founder-Led Engineering &amp; Growth · Dehradun, India &amp; Global
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            About The Software Lab
+            Founder-Led Next.js Engineering &amp; Performance Marketing
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            The Software Lab partners with institutions and businesses to build useful web experiences, operational campus software, and measurable digital marketing systems from Dehradun, India.
+            The Software Lab pairs senior Next.js and TypeScript software engineering with measurable performance marketing—spanning technical SEO, Google Ads, GA4/GTM, and Meta Conversions API—for real deployed institutional and B2B systems.
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
+            >
+              Explore Deployed Work <ArrowRight className="size-3.5" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5] sm:text-sm"
+            >
+              Book a Free 15-Min Audit
+            </Link>
+          </div>
         </section>
 
         {/* 3-Card Grid */}
@@ -108,7 +120,11 @@ export default function AboutPage() {
                 Dehradun Roots, Pan-India Reach
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Headquartered in Dehradun, Uttarakhand, our engineering studio delivers world-class web and software systems for academies, colleges, and enterprises across India.
+                Headquartered in{' '}
+                <Link href="/dehradun" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  Dehradun, Uttarakhand
+                </Link>
+                , our engineering studio delivers Next.js web, ERP, and growth systems for academies, colleges, and enterprises across India and globally.
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
@@ -164,7 +180,23 @@ export default function AboutPage() {
             Our Technology Stack &amp; Engineering Philosophy
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Building scalable web apps, custom CRMs, and enterprise ERPs requires more than just basic coding—it requires a modern, durable technology stack. We are a specialized Next.js development agency and full-stack engineering team that prioritizes performance, security, and data integrity.
+            Building scalable web apps, custom CRMs, and enterprise ERPs requires more than basic templates—it requires a durable engineering stack wired directly to attribution. From{' '}
+            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom Next.js website development
+            </Link>{' '}
+            and{' '}
+            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom college and school ERP portals
+            </Link>{' '}
+            to{' '}
+            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              technical SEO and Google Ads retainers
+            </Link>{' '}
+            and{' '}
+            <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              GA4, GTM, and Meta CAPI conversion tracking setup
+            </Link>
+            , every layer is shipped and verified by the same core team.
           </p>
           <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">

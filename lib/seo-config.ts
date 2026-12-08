@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://thesoftwarelab.in';
+export const SITE_URL = 'https://www.thesoftwarelab.in';
 export const SITE_NAME = 'The Software Lab';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
@@ -8,32 +8,33 @@ type PageSEO = {
   title: string;
   description: string;
   keywords: string[];
+  absoluteTitle?: boolean;
 };
 
 export const PAGE_SEO = {
   '/': {
-    title: 'The Software Lab – Custom Software Development & Digital Solutions Company in India',
+    title: 'Next.js Web Development, Technical SEO & GA4 Tracking Agency',
     description:
-      'We help businesses, schools and educational institutions build custom software, ERP systems, websites and digital growth solutions.',
+      'Custom Next.js web applications, technical SEO retainers, and GA4/GTM conversion tracking for businesses and institutions in Dehradun, India & worldwide.',
     keywords: [
-      'web development company Dehradun',
-      'custom software development India',
-      'education ERP India',
-      'technical SEO services',
+      'Next.js web development agency India',
+      'technical SEO services Dehradun',
+      'GA4 GTM conversion tracking setup',
+      'custom software & ERP development India',
       'The Software Lab',
     ],
   },
   '/services/web-development': {
-    title: 'Custom Website & Web App Development in India',
+    title: 'Next.js Web Development & Fast Lead-Gen Websites | Software Lab',
     description:
-      'Build fast, accessible corporate websites, institutional portals and web apps with Next.js, React and Tailwind CSS. Based in Dehradun, serving India.',
+      'Custom Next.js and React websites built for sub-second mobile speed, technical SEO, and higher lead conversions. Based in Dehradun, serving India & global clients.',
     keywords: [
-      'web development company India',
-      'website development Dehradun',
-      'Next.js development services',
-      'institutional website development',
+      'Next.js web development agency India',
       'custom web application development',
+      'fast website developer in Dehradun',
+      'WordPress to Next.js migration',
     ],
+    absoluteTitle: true,
   },
   '/services/custom-software-development': {
     title: 'Custom Software Development Company in India',
@@ -78,51 +79,51 @@ export const PAGE_SEO = {
     keywords: ['GA4 setup India', 'Google Tag Manager', 'conversion tracking', 'Meta Pixel implementation'],
   },
   '/services/custom-software-erp': {
-    title: 'Custom Software, SaaS & ERP Development in India',
+    title: 'Custom Software, SaaS & Institutional ERP Development in India',
     description:
-      'Custom cloud software, higher education ERPs, hotel property systems and multi-tenant SaaS platforms engineered in Dehradun for organizations across India.',
+      'Custom cloud software, college and school ERP portals, Hotel PMS, and WhatsApp-integrated CRMs engineered in Dehradun for institutional & B2B decision-makers.',
     keywords: [
       'custom software development India',
-      'ERP software development',
-      'higher education ERP India',
-      'SaaS development company',
-      'custom ERP Dehradun',
+      'college and school ERP software',
+      'institutional ERP portals Dehradun',
+      'multi-tenant SaaS development',
+      'custom CRM & Hotel PMS India',
     ],
   },
   '/services/seo-digital-marketing': {
-    title: 'Technical SEO & Google Ads Management in Dehradun',
+    title: 'Technical SEO & Google Ads Retainers for Lead Growth | Software Lab',
     description:
-      'Generate qualified leads with technical SEO, local SEO, Google Ads and Performance Max management from a Dehradun-based growth team serving India.',
+      'Flat monthly SEO and Google/Meta Ads retainers focused on qualified inquiries—not vanity clicks. Technical SEO, local rankings, and search sprints by Software Lab.',
     keywords: [
-      'SEO services Dehradun',
-      'technical SEO India',
-      'Google Ads management',
-      'local SEO Uttarakhand',
-      'lead generation agency India',
+      'technical SEO agency India',
+      'SEO and Google Ads retainer',
+      'local SEO services Dehradun',
+      'B2B lead generation agency',
     ],
+    absoluteTitle: true,
   },
   '/services/web-analytics-tracking': {
-    title: 'GA4, GTM & Conversion Tracking Services in India',
+    title: 'GA4, GTM & Meta CAPI Conversion Tracking Setup | Software Lab',
     description:
-      'Set up reliable GA4, Google Tag Manager, server-side tracking and Meta Conversions API to measure marketing performance and leads.',
+      'Stop wasting ad spend on blind data. Server-side Meta Conversions API, GA4, and Google Tag Manager lead tracking for forms, calls, and WhatsApp clicks.',
     keywords: [
-      'Google Analytics 4 setup India',
-      'Google Tag Manager services',
-      'server-side tracking',
+      'conversion tracking setup services',
+      'GA4 and GTM setup India',
       'Meta Conversions API setup',
-      'conversion tracking Dehradun',
+      'GA4 for B2B lead generation',
     ],
+    absoluteTitle: true,
   },
   '/industries/education-healthcare': {
-    title: 'Web Portals, Admissions & ERP for Education and Healthcare',
+    title: 'Next.js Admissions Portals, Tracking & ERP for Education & Healthcare',
     description:
-      'Modern websites, admissions lead generation and campus ERP automation for colleges, universities, medical institutes and hospitals in India.',
+      'High-converting Next.js websites, GA4/GTM call and WhatsApp conversion tracking, and custom institutional ERP portals for college directors, principals & hospital leaders.',
     keywords: [
-      'college website development India',
-      'education ERP software',
-      'hospital website development',
-      'medical college admissions marketing',
-      'education technology Dehradun',
+      'college website development agency India',
+      'institutional ERP software for colleges',
+      'hospital website and patient inquiry funnel',
+      'admissions conversion tracking GA4 GTM',
+      'education & healthcare web portals India',
     ],
   },
   '/industries/education': {
@@ -156,53 +157,69 @@ export const PAGE_SEO = {
     keywords: ['college ERP software', 'university ERP India', 'college management system', 'academic administration software'],
   },
   '/work': {
-    title: 'Web Development, ERP & SEO Case Studies',
+    title: 'Next.js Web, Technical SEO & Campus ERP Case Studies',
     description:
-      'Explore selected website, custom software, ERP, SEO and digital advertising projects by The Software Lab in Dehradun and across India.',
+      'Explore deployed Next.js websites, technical SEO, GA4/GTM tracking, and ERP builds for SIMS College, Mahadevi College of Pharmacy, Aspire Academy & more.',
     keywords: [
-      'web development portfolio India',
-      'ERP case studies',
-      'SEO case studies India',
-      'software development projects',
+      'Next.js web development portfolio India',
+      'Sushila Institute of Medical Sciences website',
+      'Mahadevi College of Pharmacy website',
+      'Aspire Academy admissions portal',
+      'higher education ERP & Hotel PMS case studies',
     ],
   },
   '/about': {
-    title: 'About The Software Lab | Dehradun-Based Engineering Team',
+    title: 'Founder-Led Next.js Engineering & Performance Marketing Studio',
     description:
-      'Meet The Software Lab, a Dehradun-based software and digital growth team serving institutions and businesses across India and globally.',
+      'Founder-led Next.js, TypeScript, GA4/GTM, and Meta CAPI studio in Dehradun building deployed institutional portals, custom ERPs, and B2B growth systems.',
     keywords: [
-      'software company Dehradun',
-      'web development agency Uttarakhand',
-      'The Software Lab India',
-      'software engineering company India',
+      'Next.js engineering studio Dehradun',
+      'founder-led software agency India',
+      'GA4 GTM Meta CAPI agency Uttarakhand',
+      'The Software Lab Dehradun',
     ],
   },
   '/contact': {
-    title: 'Request a Proposal or Free Website & Ads Audit',
+    title: 'Free 15-Min Website Speed, SEO & Conversion Tracking Audit',
     description:
-      'Talk to The Software Lab about your website, ERP, SEO or ads. Request a proposal or a free website and advertising audit in Dehradun or anywhere in India.',
+      'Book a free 15-minute website speed, technical SEO, or GA4/GTM conversion tracking audit—or scope a Next.js web app or custom ERP in Dehradun & India.',
     keywords: [
-      'contact web development company India',
-      'free website audit Dehradun',
-      'free Google Ads audit',
-      'software development proposal',
+      'free website speed and SEO audit India',
+      'GA4 GTM conversion tracking audit',
+      'Next.js development proposal Dehradun',
+      'custom ERP consultation India',
       'The Software Lab contact',
     ],
   },
   '/blog': {
-    title: 'Insights on Web Development, ERP, SEO & Lead Generation',
+    title: 'Next.js Performance, Technical SEO & GA4 Tracking Guides',
     description:
-      'Practical guides for institutional and business leaders on Next.js websites, education and healthcare marketing, analytics and custom software.',
+      'Actionable guides on Next.js speed optimization, technical SEO, and GA4/GTM conversion tracking for B2B lead generation and institutional growth.',
     keywords: [
-      'web development blog India',
-      'education marketing insights',
-      'technical SEO guides',
-      'ERP software insights',
+      'Next.js performance optimization blog',
+      'technical SEO guides India',
+      'GA4 GTM conversion tracking B2B',
+      'education & healthcare lead generation',
     ],
+  },
+  '/dehradun': {
+    title: 'Next.js Web Development, SEO & Ads Agency in Dehradun | Software Lab',
+    description:
+      'Dehradun-based web engineering and digital growth partner building fast Next.js websites, technical SEO, Google/Meta Ads, and GA4 tracking for local institutions & businesses.',
+    keywords: [
+      'software development in dehradun',
+      'web developer in dehradun',
+      'digital marketing and SEO agency in dehradun',
+      'website design company dehradun',
+      'Next.js agency Dehradun',
+    ],
+    absoluteTitle: true,
   },
 } as const satisfies Record<string, PageSEO>;
 
 export const BLOG_SLUGS = [
+  'whatsapp-call-form-conversion-tracking-ga4-gtm',
+  'wordpress-to-nextjs-migration-for-lead-generation',
   'nextjs-vs-wordpress-institutional-corporate-websites',
   'double-inquiries-education-healthcare-google-ads-seo',
   'ga4-gtm-conversion-tracking-for-b2b-lead-generation',
@@ -211,7 +228,11 @@ export const BLOG_SLUGS = [
 export const ROUTE_PATHS = [
   '/',
   '/about',
+  '/dehradun',
   '/services/web-development',
+  '/services/custom-software-erp',
+  '/services/seo-digital-marketing',
+  '/services/web-analytics-tracking',
   '/services/custom-software-development',
   '/services/erp-development',
   '/services/crm-development',
@@ -219,6 +240,7 @@ export const ROUTE_PATHS = [
   '/services/seo-services',
   '/services/google-ads-management',
   '/services/analytics-conversion-tracking',
+  '/industries/education-healthcare',
   '/industries/education',
   '/industries/healthcare',
   '/industries/business-automation',
@@ -230,12 +252,13 @@ export const ROUTE_PATHS = [
 ] as const;
 
 export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
-  const page = PAGE_SEO[path];
+  const page: PageSEO = PAGE_SEO[path];
   const canonical = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const title: Metadata['title'] = page.absoluteTitle ? { absolute: page.title } : page.title;
 
   return {
     metadataBase: new URL(SITE_URL),
-    title: page.title,
+    title,
     description: page.description,
     keywords: [...page.keywords],
     alternates: { canonical },
@@ -259,20 +282,24 @@ export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
 
 export function createArticleMetadata({
   title,
+  metaTitle,
   description,
   path,
   keywords = [],
 }: {
   title: string;
+  metaTitle?: string;
   description: string;
   path: string;
   keywords?: string[];
 }): Metadata {
   const canonical = `${SITE_URL}${path}`;
+  const resolvedTitle: Metadata['title'] = metaTitle ? { absolute: metaTitle } : title;
+  const socialTitle = metaTitle ?? title;
 
   return {
     metadataBase: new URL(SITE_URL),
-    title,
+    title: resolvedTitle,
     description,
     keywords,
     alternates: { canonical },
@@ -281,13 +308,13 @@ export function createArticleMetadata({
       locale: 'en_IN',
       url: canonical,
       siteName: SITE_NAME,
-      title,
+      title: socialTitle,
       description,
       images: [{ url: DEFAULT_OG_IMAGE, alt: `${SITE_NAME} insights` }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
       images: [DEFAULT_OG_IMAGE],
     },

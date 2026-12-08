@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import Footer from '@/components/Footer';
 import FloatingAuditCta from '@/components/FloatingAuditCta';
-import { JsonLd, localBusinessStructuredData } from '@/components/JsonLd';
+import { JsonLd, organizationStructuredData } from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
 import { SITE_NAME, SITE_URL } from '@/lib/seo-config';
 import './globals.css';
@@ -37,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className="min-h-screen antialiased">
         <GoogleTagManager gtmId="GTM-N4BKNLMC" />
         <GoogleAnalytics gaId="G-BL1KYN0QHC" />
-        <JsonLd data={localBusinessStructuredData} />
+        <JsonLd data={organizationStructuredData} />
         <Navbar />
         {children}
         <Footer />

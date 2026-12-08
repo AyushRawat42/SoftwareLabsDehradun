@@ -1,16 +1,38 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 
-export default function ContactForm() {
+const SERVICE_QUERY_MAP: Record<string, string> = {
+  'web-development': 'Custom Website & Web App',
+  'seo-retainer': 'Technical SEO & Google Ads',
+  'tracking-setup': 'Web Analytics & GA4 Tracking',
+  'custom-erp': 'Custom Software & Higher Education ERP',
+  'local-growth': 'Dehradun Growth & Website Audit',
+  audit: 'Free 15-Min Website, SEO & Tracking Audit',
+};
+
+const DEFAULT_SERVICE = 'Free 15-Min Website, SEO & Tracking Audit';
+
+function ContactFormInner() {
+  const searchParams = useSearchParams();
+  const serviceParam = searchParams.get('service');
+  const mappedService = (serviceParam && SERVICE_QUERY_MAP[serviceParam]) || DEFAULT_SERVICE;
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: 'Higher Education ERP Demo',
+    service: mappedService,
     message: '',
   });
+
+  useEffect(() => {
+    if (serviceParam && SERVICE_QUERY_MAP[serviceParam]) {
+      setFormData((prev) => ({ ...prev, service: SERVICE_QUERY_MAP[serviceParam] }));
+    }
+  }, [serviceParam]);
 
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
@@ -44,7 +66,7 @@ export default function ContactForm() {
           name: '',
           email: '',
           phone: '',
-          service: 'Higher Education ERP Demo',
+          service: mappedService,
           message: '',
         });
       } else {
@@ -136,11 +158,18 @@ export default function ContactForm() {
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
               className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-[#10A5B5] focus:outline-hidden"
             >
-              <option value="Higher Education ERP Demo">Higher Education ERP Demo</option>
+              <option value="Free 15-Min Website, SEO & Tracking Audit">
+                Free 15-Min Website, SEO &amp; Tracking Audit
+              </option>
+              <option value="Dehradun Growth & Website Audit">
+                Dehradun Growth &amp; Website Audit
+              </option>
               <option value="Custom Website & Web App">Custom Website &amp; Web App</option>
               <option value="Technical SEO & Google Ads">Technical SEO &amp; Google Ads</option>
               <option value="Web Analytics & GA4 Tracking">Web Analytics &amp; GA4 Tracking</option>
-              <option value="Free Website & Ads Audit">Free Website &amp; Ads Audit</option>
+              <option value="Custom Software & Higher Education ERP">
+                Custom Software &amp; Higher Education ERP
+              </option>
               <option value="Other Custom Software">Other Custom Software</option>
             </select>
           </div>
@@ -180,5 +209,22 @@ export default function ContactForm() {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function ContactForm() {
+  return (
+    <Suspense
+      fallback={
+        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+          <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
+            Send Project Inquiry
+          </h2>
+          <p className="mt-1 text-xs text-slate-500">Loading inquiry form...</p>
+        </div>
+      }
+    >
+      <ContactFormInner />
+    </Suspense>
   );
 }

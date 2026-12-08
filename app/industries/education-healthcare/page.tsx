@@ -33,19 +33,23 @@ export default function EducationHealthcarePage() {
             <span className="font-semibold text-[#0F2D54]">Education &amp; Healthcare</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Industry Focus · Dehradun &amp; India
+            For College Directors, Principals &amp; Hospital Founders · India
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Web Portals, Admissions &amp; ERP for Education &amp; Healthcare
+            Next.js Admissions Portals, Conversion Tracking &amp; ERP for Education &amp; Healthcare
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Modern websites, admissions lead generation, and campus ERP automation engineered specifically for colleges, universities, medical institutes, and hospitals in India.
+            Built for college directors, school principals, hospital administrators, and clinic founders who need faster inquiry websites, accurate call and WhatsApp attribution, and reliable campus or operational software—explore our{' '}
+            <Link href="/work" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              deployed education and healthcare case studies
+            </Link>
+            .
           </p>
         </section>
 
         {/* 3-Card Grid */}
         <section
-          aria-label="Industry Solutions"
+          aria-label="Institutional & Healthcare Decision-Maker Solutions"
           className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {/* Card 1 */}
@@ -55,20 +59,24 @@ export default function EducationHealthcarePage() {
                 <GraduationCap className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Colleges &amp; Universities
+                Admissions &amp; Patient-Inquiry Next.js Websites
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Unified institutional portals, course catalogs, student fee payment systems, and NEP 2020 &amp; NAAC Binary compliant management.
+                Replace slow legacy sites with{' '}
+                <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  custom Next.js website development
+                </Link>{' '}
+                built around instant mobile inquiries, structured department directories, and 30-second counselor callbacks.
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Admissions &amp; Prospectus Portals</span>
+                <span>High-Converting Admissions &amp; OPD Landing Flows</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>APAAR / ABC Academic Mobility</span>
+                <span>Built for College, School &amp; Hospital Teams</span>
               </li>
             </ul>
           </div>
@@ -80,20 +88,28 @@ export default function EducationHealthcarePage() {
                 <HeartPulse className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Medical &amp; Nursing Institutes
+                Call, WhatsApp &amp; Form Conversion Tracking
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                High-credibility web platforms for paramedical and nursing colleges, displaying statutory council recognitions, clinical facilities, and fee structures.
+                Stop wasting admissions and healthcare ad budgets. We pair{' '}
+                <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  technical SEO and Google Ads retainers
+                </Link>{' '}
+                with{' '}
+                <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  GA4, GTM, and Meta CAPI conversion tracking setup
+                </Link>
+                .
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Statutory Regulatory Compliance</span>
+                <span>Call, WhatsApp &amp; Lead Form Attribution</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>High-Speed Inquiry Routing</span>
+                <span>Local Healthcare &amp; Admissions Search Visibility</span>
               </li>
             </ul>
           </div>
@@ -105,20 +121,24 @@ export default function EducationHealthcarePage() {
                 <Hospital className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Hospitals &amp; Healthcare Centers
+                Student/Parent Portals &amp; Institutional ERP
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Patient-centric portals with doctor directories, department service pages, OPD schedules, WhatsApp appointment hooks, and local search visibility.
+                Eliminate manual spreadsheets with{' '}
+                <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  custom college and school ERP portals
+                </Link>{' '}
+                covering student/parent dashboards, fee ledgers, attendance workflows, and role-based staff reporting.
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Specialist &amp; OPD Booking Pathways</span>
+                <span>Fee, Attendance &amp; Parent Communication Workflows</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Local Healthcare SEO &amp; Maps</span>
+                <span>NEP 2020 &amp; NAAC Institutional Administration</span>
               </li>
             </ul>
           </div>
@@ -129,18 +149,22 @@ export default function EducationHealthcarePage() {
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Upgrade your institutional website or campus ERP
+                Plan your institution&apos;s website, tracking, or campus ERP upgrade
               </p>
               <p className="text-xs text-slate-600 sm:text-sm">
-                Join education and healthcare institutions already powered by The Software Lab.
+                Book a free 15-minute audit or see our{' '}
+                <Link href="/work" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  SIMS College and Aspire Academy deployments
+                </Link>
+                .
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
-                href="/contact"
+                href="/contact?service=custom-erp"
                 className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
               >
-                Discuss Campus Project <ArrowRight className="ml-1.5 size-3.5" />
+                Discuss Institutional Project <ArrowRight className="ml-1.5 size-3.5" />
               </Link>
               <a
                 href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20would%20like%20to%20discuss%20an%20education/healthcare%20project."

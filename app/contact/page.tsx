@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { Clock, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
 import ContactForm from '@/components/ContactForm';
-import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
-import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
+import { createMetadata, SITE_URL } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/contact');
 
@@ -36,21 +36,12 @@ export default function ContactPage() {
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Request a Proposal or Free Website & Ads Audit',
+    name: 'Free 15-Min Website Speed, SEO & Conversion Tracking Audit',
     description:
-      'Talk to The Software Lab about your website, ERP, SEO or ads. Request a proposal or a free website and advertising audit in Dehradun or anywhere in India.',
+      'Book a free 15-minute website speed, technical SEO, or GA4/GTM conversion tracking audit—or scope a Next.js web app or custom ERP in Dehradun & India.',
     url: `${SITE_URL}/contact`,
     mainEntity: {
-      '@type': 'ProfessionalService',
-      name: SITE_NAME,
-      telephone: '+919870871386',
-      email: 'softwarelabdehradun@gmail.com',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dehradun',
-        addressRegion: 'Uttarakhand',
-        addressCountry: 'IN',
-      },
+      '@id': ORGANIZATION_ID,
     },
   };
 
@@ -69,14 +60,36 @@ export default function ContactPage() {
             <span className="font-semibold text-[#0F2D54]">Contact</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Direct Consultation · Dehradun &amp; India
+            Free 15-Minute Audit · Dehradun, India &amp; Global
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Request a Proposal or Free Website &amp; Ads Audit
+            Book a Free 15-Minute Website Speed, SEO &amp; Tracking Audit
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Talk to The Software Lab about your website, ERP, SEO, or Google Ads. Request a customized proposal or a complimentary performance audit from our Dehradun team.
+            Get a fast, zero-fluff walkthrough of your Core Web Vitals, technical SEO bottlenecks, or broken GA4/GTM and Meta CAPI events—or request a scoped proposal for{' '}
+            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom Next.js website development
+            </Link>{' '}
+            and{' '}
+            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom college and school ERP portals
+            </Link>
+            .
           </p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs">
+            <Link href="/contact?service=web-development" className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-[#0F2D54] hover:border-[#10A5B5]">
+              Next.js Web Dev
+            </Link>
+            <Link href="/contact?service=seo-retainer" className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-[#0F2D54] hover:border-[#10A5B5]">
+              SEO &amp; Ads Retainer
+            </Link>
+            <Link href="/contact?service=tracking-setup" className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-[#0F2D54] hover:border-[#10A5B5]">
+              GA4 / GTM Tracking Setup
+            </Link>
+            <Link href="/contact?service=custom-erp" className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-[#0F2D54] hover:border-[#10A5B5]">
+              Custom ERP / SaaS
+            </Link>
+          </div>
         </section>
 
         {/* Content Layout: 2 Columns on desktop / Compact Stacked on Mobile */}

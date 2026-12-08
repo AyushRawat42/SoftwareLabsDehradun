@@ -12,40 +12,40 @@ export const metadata = createMetadata('/');
 
 const serviceCards = [
   {
-    title: 'Custom Software Development',
-    description: 'Purpose-built software and operational portals shaped around your workflows.',
-    href: '/services/custom-software-development',
-    icon: Code2,
-  },
-  {
-    title: 'ERP & CRM Development',
-    description: 'Connected systems for institutional operations, leads, customers and reporting.',
-    href: '/services/erp-development',
-    icon: Layers3,
-  },
-  {
-    title: 'Website & Web Application Development',
-    description: 'Responsive, accessible websites and web applications built for your audience.',
+    title: 'Custom Next.js Web Development',
+    description: 'High-speed Next.js web applications, institutional portals, and WordPress to Next.js migrations.',
     href: '/services/web-development',
     icon: Building2,
   },
   {
-    title: 'Education Software Solutions',
-    description: 'Digital platforms for schools, colleges and other education providers.',
-    href: '/industries/education',
-    icon: GraduationCap,
-  },
-  {
-    title: 'SEO & Digital Marketing',
-    description: 'Search visibility and paid campaigns connected to measurable outcomes.',
-    href: '/services/seo-services',
+    title: 'Technical SEO & Google Ads Retainers',
+    description: 'Search visibility, local SEO in Dehradun, and high-intent Google Ads campaigns tied to qualified leads.',
+    href: '/services/seo-digital-marketing',
     icon: Search,
   },
   {
-    title: 'Analytics & Conversion Tracking',
-    description: 'GA4, GTM and conversion events configured around meaningful actions.',
-    href: '/services/analytics-conversion-tracking',
+    title: 'GA4, GTM & Meta CAPI Tracking',
+    description: 'Clean conversion tracking setup for calls, WhatsApp clicks, and B2B lead forms.',
+    href: '/services/web-analytics-tracking',
     icon: BarChart3,
+  },
+  {
+    title: 'Custom Software & ERP Portals',
+    description: 'Purpose-built college & school ERP portals, Hotel PMS, and multi-tenant SaaS systems.',
+    href: '/services/custom-software-erp',
+    icon: Code2,
+  },
+  {
+    title: 'Education & Healthcare Solutions',
+    description: 'Admissions websites, patient inquiry funnels, and campus automation for institutional leaders.',
+    href: '/industries/education-healthcare',
+    icon: GraduationCap,
+  },
+  {
+    title: 'Enterprise ERP & CRM Workflows',
+    description: 'Connected operational systems for admissions, fees, attendance, sales pipelines, and reporting.',
+    href: '/services/erp-development',
+    icon: Layers3,
   },
 ] as const;
 
@@ -152,25 +152,37 @@ export default function HomePage() {
       <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <section className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:p-14">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#0d8592]">Software and digital solutions from Dehradun, India</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#0d8592]">Next.js Engineering &amp; Growth · Dehradun, India &amp; Worldwide</p>
             <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F2D54] sm:text-5xl lg:text-6xl">
-              The Software Lab – Custom Software Development &amp; Digital Solutions Company in India
+              Custom Next.js Web Apps, Technical SEO &amp; Conversion Tracking
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-              We help businesses, schools and educational institutions build custom software, ERP systems, websites and digital growth solutions.
+              We build fast{' '}
+              <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                custom Next.js website development
+              </Link>{' '}
+              projects, run{' '}
+              <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                technical SEO and Google Ads retainers
+              </Link>
+              , and implement{' '}
+              <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                GA4, GTM, and Meta CAPI conversion tracking setup
+              </Link>{' '}
+              for businesses and institutions across India &amp; globally.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href="#services"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-md bg-[#0F2D54] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#143e74]"
               >
-                Explore Our Services <ArrowRight aria-hidden="true" className="size-4" />
+                Book Free 15-Min Audit <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
-                href="/contact"
+                href="/work"
                 className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5]"
               >
-                Discuss Your Project
+                Explore Deployed Work
               </Link>
             </div>
           </div>
@@ -195,7 +207,23 @@ export default function HomePage() {
               Who is The Software Lab?
             </h2>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              The Software Lab is a software engineering and digital growth company based in Dehradun, Uttarakhand, India. It specializes in custom software, ERP and CRM systems, websites and web applications, education portals, SEO, paid search and analytics. Its customers include educational institutions, schools, colleges, healthcare organizations and businesses across India.
+              The Software Lab is a founder-led engineering and performance marketing studio based in Dehradun, Uttarakhand, serving India and global remote clients. We specialize in{' '}
+              <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                WordPress to Next.js migration
+              </Link>
+              ,{' '}
+              <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                custom college and school ERP portals
+              </Link>
+              ,{' '}
+              <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                local SEO services in Dehradun
+              </Link>
+              , and end-to-end{' '}
+              <Link href="/industries/education-healthcare" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+                admissions and patient-inquiry portals for education and healthcare
+              </Link>
+              .
             </p>
           </div>
         </section>

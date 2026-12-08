@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import FAQAccordion from '@/components/FAQAccordion';
-import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
-import { SITE_NAME, SITE_URL } from '@/lib/seo-config';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/seo-config';
 import type { CaseStudy } from '@/lib/case-studies';
 
 export default function CaseStudyPageTemplate({ project }: { project: CaseStudy }) {
@@ -14,7 +14,7 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
     description: project.description,
     image: `${SITE_URL}${project.image}`,
     about: project.sector,
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@id': ORGANIZATION_ID },
     mainEntityOfPage: `${SITE_URL}/case-studies/${project.slug}`,
   };
 

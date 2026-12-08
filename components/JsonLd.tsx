@@ -2,6 +2,9 @@ import { SITE_NAME, SITE_URL } from '@/lib/seo-config';
 
 export type JsonLdValue = Record<string, unknown> | Array<Record<string, unknown>>;
 
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const ORGANIZATION_NAME = 'Software Lab';
+
 export function JsonLd({ data }: { data: JsonLdValue }) {
   const serialized = JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -10,25 +13,41 @@ export function JsonLd({ data }: { data: JsonLdValue }) {
 
 export const organizationStructuredData: JsonLdValue = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${SITE_URL}/#organization`,
-  name: 'The Software Lab',
-  url: 'https://thesoftwarelab.in',
-  logo: `${SITE_URL}/opengraph-image`,
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': ORGANIZATION_ID,
+  name: ORGANIZATION_NAME,
+  alternateName: SITE_NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/software-lab-logo.webp`,
+  image: `${SITE_URL}/opengraph-image`,
   email: 'softwarelabdehradun@gmail.com',
-  telephone: '+91 9870871386',
+  telephone: '+919870871386',
+  priceRange: 'Custom project pricing',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Dehradun',
     addressLocality: 'Dehradun',
     addressRegion: 'Uttarakhand',
     postalCode: '248002',
-    addressCountry: 'India',
+    addressCountry: 'IN',
   },
+  areaServed: [
+    { '@type': 'City', name: 'Dehradun' },
+    { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
+    { '@type': 'Country', name: 'India' },
+    { '@type': 'Place', name: 'Global (Remote)' },
+  ],
+  knowsAbout: [
+    'Next.js Web Application Development',
+    'Custom ERP & SaaS Portals',
+    'Technical SEO',
+    'Google Ads & Meta Ads',
+    'GA4 & Google Tag Manager Conversion Tracking',
+  ],
+  sameAs: ['https://github.com/AyushRawat42'],
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+91 9870871386',
+      telephone: '+919870871386',
       contactType: 'customer support',
       email: 'softwarelabdehradun@gmail.com',
       areaServed: 'IN',
@@ -70,79 +89,30 @@ export const organizationStructuredData: JsonLdValue = {
   },
 };
 
-export const localBusinessStructuredData: JsonLdValue = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      email: 'softwarelabdehradun@gmail.com',
-      telephone: '+919870871386',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dehradun',
-        addressRegion: 'Uttarakhand',
-        addressCountry: 'IN',
-      },
-    },
-    {
-      '@type': ['LocalBusiness', 'ProfessionalService'],
-      '@id': `${SITE_URL}/#localbusiness`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      image: `${SITE_URL}/opengraph-image`,
-      email: 'softwarelabdehradun@gmail.com',
-      telephone: '+919870871386',
-      priceRange: 'Custom project pricing',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dehradun',
-        addressRegion: 'Uttarakhand',
-        addressCountry: 'IN',
-      },
-      areaServed: [
-        { '@type': 'City', name: 'Dehradun' },
-        { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
-        { '@type': 'Country', name: 'India' },
-      ],
-      parentOrganization: { '@id': `${SITE_URL}/#organization` },
-    },
-  ],
-};
+export const localBusinessStructuredData: JsonLdValue = organizationStructuredData;
 
 export function createServiceStructuredData({
   name,
   description,
   path,
+  serviceType,
 }: {
   name: string;
   description: string;
   path: string;
+  serviceType?: string;
 }): JsonLdValue {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
+    ...(serviceType ? { serviceType } : {}),
     description,
     url: `${SITE_URL}${path}`,
     provider: {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: 'The Software Lab',
-      url: 'https://thesoftwarelab.in',
-      email: 'softwarelabdehradun@gmail.com',
-      telephone: '+91 9870871386',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Dehradun',
-        addressRegion: 'Uttarakhand',
-        postalCode: '248002',
-        addressCountry: 'India',
-      },
+      '@id': ORGANIZATION_ID,
     },
-    areaServed: { '@type': 'Country', name: 'India' },
+    areaServed: ['India', 'Dehradun', 'Global'],
   };
 }
 
@@ -174,7 +144,7 @@ export function BreadcrumbJsonLd({
           '@type': 'ListItem',
           position: index + 1,
           name,
-          item: `${SITE_URL}${path}`,
+          item: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
         })),
       }}
     />

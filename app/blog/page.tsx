@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, MessageSquare, Phone } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
 import FAQAccordion from '@/components/FAQAccordion';
-import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd } from '@/components/JsonLd';
-import { createMetadata, SITE_NAME, SITE_URL } from '@/lib/seo-config';
+import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
+import { createMetadata, SITE_URL } from '@/lib/seo-config';
 import { BLOG_POSTS } from '@/lib/blog-posts';
 
 export const metadata = createMetadata('/blog');
@@ -32,14 +32,12 @@ export default function BlogPage() {
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Insights on Web Development, ERP, SEO & Lead Generation',
+    name: 'Next.js Performance, Technical SEO & GA4 Tracking Guides',
     description:
-      'Practical guides for institutional and business leaders on Next.js websites, education and healthcare marketing, analytics and custom software.',
+      'Actionable guides on Next.js speed optimization, technical SEO, and GA4/GTM conversion tracking for B2B lead generation and institutional growth.',
     url: `${SITE_URL}/blog`,
     publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
+      '@id': ORGANIZATION_ID,
     },
   };
   const faqSchema = createFAQStructuredData(blogFaqs);
@@ -59,13 +57,29 @@ export default function BlogPage() {
             <span className="font-semibold text-[#0F2D54]">Blog</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Engineering &amp; Growth Insights
+            Next.js, Technical SEO &amp; Attribution Guides
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Insights on Web, ERP &amp; Digital Growth
+            Actionable Guides on Next.js, Technical SEO &amp; GA4 Tracking
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Practical guides for institutional and business leaders on Next.js websites, education marketing, GA4 analytics, and custom software.
+            Field notes for B2B founders and institutional leaders covering{' '}
+            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              WordPress to Next.js migration
+            </Link>
+            ,{' '}
+            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              technical SEO and Google Ads retainers
+            </Link>
+            ,{' '}
+            <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              GA4, GTM, and Meta CAPI conversion tracking setup
+            </Link>
+            , and{' '}
+            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom college and school ERP portals
+            </Link>
+            .
           </p>
         </section>
 

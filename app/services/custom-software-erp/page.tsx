@@ -33,13 +33,13 @@ export default function CustomSoftwareErpPage() {
             <span className="font-semibold text-[#0F2D54]">Custom Software &amp; ERP</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Enterprise Systems · Dehradun &amp; India
+            For Institutional Directors &amp; Operations Leaders · India
           </div>
           <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Custom Software, SaaS &amp; ERP Development
+            Custom Software, Institutional ERP &amp; SaaS Portals
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Custom cloud software, higher education ERPs, hotel property systems, and multi-tenant SaaS platforms engineered in Dehradun for organizations across India.
+            Built for college directors, school principals, hospitality operators, and B2B founders replacing fragmented spreadsheets with custom student/parent portals, fee and attendance workflows, Hotel PMS, and WhatsApp-integrated CRMs.
           </p>
         </section>
 
@@ -55,20 +55,24 @@ export default function CustomSoftwareErpPage() {
                 <GraduationCap className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Higher Education Campus ERP
+                College &amp; School ERP Portals
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Built for Indian colleges and universities. Fully compliant with NEP 2020 multidisciplinary tracks, APAAR/ABC digital credit mobility, and NAAC Binary reporting.
+                Give leadership and staff one operational system for fee ledgers, daily attendance workflows, parent-student portals, NEP 2020 credit tracking, and NAAC reporting—paired with{' '}
+                <Link href="/industries/education-healthcare" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  education and healthcare digital portals
+                </Link>
+                .
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>NEP 2020 &amp; NCrF Major/Minor Baskets</span>
+                <span>Fee, Attendance &amp; Parent-Student Workflows</span>
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>NAAC Binary 10-Attribute Hub</span>
+                <span>NEP 2020 &amp; NAAC Binary Reporting</span>
               </li>
             </ul>
           </div>
@@ -80,10 +84,10 @@ export default function CustomSoftwareErpPage() {
                 <LayoutDashboard className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Custom Operational Portals
+                Hotel PMS &amp; Operational Portals
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Eliminate spreadsheets with custom internal dashboards, automated approvals, billing workflows, and role-based staff access control.
+                Eliminate spreadsheet errors with bespoke internal dashboards, Hotel Property Management Systems (PMS), automated approvals, billing workflows, and role-based staff permissions.
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
@@ -105,10 +109,18 @@ export default function CustomSoftwareErpPage() {
                 <Cloud className="size-5" />
               </div>
               <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Multi-Tenant SaaS Systems
+                Multi-Tenant SaaS &amp; Attribution-Ready Backends
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Production-grade cloud architectures engineered for high concurrency, automated database backups, secure REST APIs, and DPDPA compliance.
+                Cloud platforms engineered for high concurrency, secure REST APIs,{' '}
+                <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  custom Next.js website development
+                </Link>
+                , and{' '}
+                <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
+                  GA4, GTM, and Meta CAPI conversion tracking setup
+                </Link>
+                .
               </p>
             </div>
             <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
@@ -170,10 +182,16 @@ export default function CustomSoftwareErpPage() {
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
-                href="/contact"
+                href="/contact?service=custom-erp"
                 className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
               >
                 Request ERP Demo <ArrowRight className="ml-1.5 size-3.5" />
+              </Link>
+              <Link
+                href="/work"
+                className="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-slate-100 sm:text-sm"
+              >
+                View ERP Case Studies
               </Link>
               <a
                 href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20would%20like%20to%20request%20an%20ERP%20demo."
