@@ -1,0 +1,209 @@
+'use client';
+
+import { useState } from 'react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+
+export default function AuditRequestForm() {
+  const [name, setName] = useState('');
+  const [website, setWebsite] = useState('');
+  const [contact, setContact] = useState('');
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+
+  const validate = () => {
+    const trimmedName = name.trim();
+    const trimmedWebsite = website.trim();
+    const trimmedContact = contact.trim();
+
+    if (trimmedName.length < 2) {
+      return 'Please enter your name.';
+    }
+    if (!trimmedWebsite || (!trimmedWebsite.includes('.') && !trimmedWebsite.toLowerCase().includes('http'))) {
+      return 'Please enter your website domain or Google Maps link.';
+    }
+    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedContact);
+    const digitsOnly = trimmedContact.replace(/\D/g, '');
+    const looksLikePhone = digitsOnly.length >= 10 && digitsOnly.length <= 15;
+
+    if (!looksLikeEmail && !looksLikePhone) {
+      return 'Please enter a valid WhatsApp number (10+ digits) or email address.';
+    }
+    return null;
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const err = validate();
+    if (err) {
+      setValidationError(err);
+      return;
+    }
+
+    setValidationError(null);
+    setStatus('submitting');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/softwarelabdehradun@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          websiteOrMapsLink: website.trim(),
+          whatsappOrEmail: contact.trim(),
+          service: 'Free 3-Minute AI Visibility & Local SEO Audit',
+          _subject: `Free AI Visibility Audit Request: ${name.trim()} (${website.trim()})`,
+          _captcha: 'false',
+        }),
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        setName('');
+        setWebsite('');
+        setContact('');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl sm:p-8">
+      {status === 'success' ? (
+        <div
+          role="status"
+          className="rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950"
+        >
+          <div className="flex items-start gap-3">
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+            <div>
+              <p className="font-display text-base font-bold">
+                Audit request received!
+              </p>
+              <p className="mt-1 text-sm leading-6 text-emerald-900">
+                Thank you. Within 24 hours, I’ll personally record and send your 3-minute AI &amp; Local SEO video breakdown.
+              </p>
+              <button
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="mt-4 text-xs font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#0d8592]"
+              >
+                Submit another website
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          {validationError && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-950"
+            >
+              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-amber-700" />
+              <span>{validationError}</span>
+            </div>
+          )}
+
+          {status === 'error' && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-900"
+            >
+              <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-rose-600" />
+              <span>
+                Could not submit right now. Please send your link directly via{' '}
+                <a
+                  href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20would%20like%20my%20free%203-minute%20AI%20Visibility%20Audit."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline"
+                >
+                  WhatsApp (+91 98708 71386)
+                </a>
+                .
+              </span>
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="audit-name" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Name *
+            </label>
+            <input
+              id="audit-name"
+              name="name"
+              type="text"
+              required
+              autoComplete="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. Dr. Ankit Verma"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="audit-website" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Business Website / Google Maps Link *
+            </label>
+            <input
+              id="audit-website"
+              name="website"
+              type="text"
+              required
+              autoComplete="url"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              placeholder="e.g. https://yourclinic.in or Google Maps link"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="audit-contact" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              WhatsApp Number or Email *
+            </label>
+            <input
+              id="audit-contact"
+              name="contact"
+              type="text"
+              required
+              value={contact}
+              onChange={(e) => setContact(e.target.value)}
+              placeholder="e.g. +91 98765 43210 or you@business.com"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={status === 'submitting'}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0d8592] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0a6f7a] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {status === 'submitting' ? (
+              <>
+                <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                <span>Sending Request...</span>
+              </>
+            ) : (
+              <>
+                <span>Send Me My Free Audit</span>
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </>
+            )}
+          </button>
+
+          <p className="text-center text-xs text-slate-500">
+            100% free custom video audit. No spam, no obligations.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}

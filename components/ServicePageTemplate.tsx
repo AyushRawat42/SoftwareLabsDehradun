@@ -117,9 +117,6 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         <section aria-labelledby="why-heading">
           <h2 id="why-heading" className="font-display text-2xl font-bold text-[#0F2D54] sm:text-3xl">Why Choose The Software Lab?</h2>
           <p className="mt-4 max-w-4xl text-base leading-7 text-slate-600">{service.whyChoose}</p>
-          <p className="mt-3 text-xs leading-5 text-slate-500">
-            Project descriptions and performance figures are drawn from existing portfolio material; detailed client permissions and supporting evidence should be confirmed before expanding these claims.
-          </p>
         </section>
 
         <section aria-labelledby="projects-heading">

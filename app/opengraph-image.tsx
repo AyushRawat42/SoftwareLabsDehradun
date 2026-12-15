@@ -40,10 +40,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <span style={{ maxWidth: 950, fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
-            Web, software &amp; digital growth
+            SEO &amp; AI Search (AEO) Agency
           </span>
           <span style={{ color: '#8de4e9', fontSize: 26 }}>
-            Dehradun, Uttarakhand · Serving India
+            Dehradun, Uttarakhand · Google, Maps, ChatGPT &amp; Perplexity
           </span>
         </div>
       </div>

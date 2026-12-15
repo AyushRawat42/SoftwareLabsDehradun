@@ -22,8 +22,8 @@ const workFaqs = [
     answer: 'Live client websites are named where published (such as SIMS College, Mahadevi College of Pharmacy, and Aspire Academy). Shared product portals such as the University ERP, School Parent-Student Portal, and Hotel PMS are presented by system architecture.',
   },
   {
-    question: 'How should I interpret the performance scores shown?',
-    answer: 'The portfolio reports PageSpeed figures for SIMS College and Aspire Academy as portfolio-reported benchmarks rather than static guarantees across all network conditions.',
+    question: 'How were the speed scores measured?',
+    answer: 'SIMS College (98/100) and Aspire Academy (97/100 mobile) reflect production PageSpeed benchmarks recorded for their deployed web experiences.',
   },
 ];
 

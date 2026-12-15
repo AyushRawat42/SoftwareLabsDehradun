@@ -2,35 +2,42 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import BrandLogo from '@/components/BrandLogo';
-import { companyLinks, industryLinks, serviceLinks, solutionLinks } from '@/lib/site-navigation';
+import { capabilityDropdownLinks, seoAeoNavLinks } from '@/lib/site-navigation';
 
 function isActive(pathname: string, href: string) {
+  if (href.startsWith('/#')) return false;
   return href === '/' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const detailsRef = useRef<HTMLDetailsElement>(null);
 
-  const closeMenu = () => setMobileOpen(false);
+  const closeMenus = () => {
+    setMobileOpen(false);
+    if (detailsRef.current) {
+      detailsRef.current.open = false;
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5"
           aria-label="The Software Lab home"
-          onClick={closeMenu}
+          onClick={closeMenus}
         >
           <BrandLogo />
         </Link>
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-md border border-slate-200 text-[#0F2D54] md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-md border border-slate-200 text-[#0F172A] lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="primary-navigation"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -42,84 +49,93 @@ export default function Navbar() {
         <nav
           id="primary-navigation"
           aria-label="Main navigation"
-          className={`${mobileOpen ? 'absolute inset-x-0 top-full block border-b border-slate-200 bg-white px-4 pb-5 pt-2 shadow-lg' : 'hidden'} md:static md:block md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          className={`${mobileOpen ? 'absolute inset-x-0 top-full block border-b border-slate-200 bg-white px-4 pb-5 pt-2 shadow-lg' : 'hidden'} lg:static lg:block lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
-          <ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-1">
-            <li>
-              <Link
-                href="/"
-                onClick={closeMenu}
-                aria-current={pathname === '/' ? 'page' : undefined}
-                className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${pathname === '/' ? 'text-[#0F2D54]' : 'text-slate-600 hover:text-[#0F2D54]'}`}
-              >
-                Home
-              </Link>
-            </li>
-            <li className="group relative">
-              <details>
-                <summary
-                  className={`list-none cursor-pointer rounded-md px-3 py-2 text-sm font-medium transition-colors marker:hidden [&::-webkit-details-marker]:hidden ${pathname.startsWith('/services/') ? 'text-[#0F2D54]' : 'text-slate-600 hover:text-[#0F2D54]'}`}
-                >
-                  Services <span aria-hidden="true" className="ml-1 text-xs">▾</span>
-                </summary>
-                <ul className="mt-1 space-y-1 pl-3 md:invisible md:absolute md:left-0 md:top-full md:mt-0 md:min-w-64 md:rounded-lg md:border md:border-slate-100 md:bg-white md:p-2 md:opacity-0 md:shadow-xl md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
-                  {serviceLinks.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        onClick={closeMenu}
-                        aria-current={isActive(pathname, link.href) ? 'page' : undefined}
-                        className="block rounded-md px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0F2D54]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-            <li className="group relative">
-              <details>
-                <summary
-                  className={`list-none cursor-pointer rounded-md px-3 py-2 text-sm font-medium transition-colors marker:hidden [&::-webkit-details-marker]:hidden ${pathname.startsWith('/industries/') || pathname.startsWith('/solutions/') ? 'text-[#0F2D54]' : 'text-slate-600 hover:text-[#0F2D54]'}`}
-                >
-                  Industries &amp; Solutions <span aria-hidden="true" className="ml-1 text-xs">▾</span>
-                </summary>
-                <ul className="mt-1 space-y-1 pl-3 md:invisible md:absolute md:left-0 md:top-full md:mt-0 md:min-w-64 md:rounded-lg md:border md:border-slate-100 md:bg-white md:p-2 md:opacity-0 md:shadow-xl md:transition md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
-                  {[...industryLinks, ...solutionLinks].map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        onClick={closeMenu}
-                        aria-current={isActive(pathname, link.href) ? 'page' : undefined}
-                        className="block rounded-md px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0F2D54]"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </li>
-            {companyLinks.map((link) => (
+          <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-0.5 xl:gap-1">
+            {seoAeoNavLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={closeMenu}
+                  onClick={closeMenus}
                   aria-current={isActive(pathname, link.href) ? 'page' : undefined}
-                  className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${isActive(pathname, link.href) ? 'text-[#0F2D54]' : 'text-slate-600 hover:text-[#0F2D54]'}`}
+                  className={`block whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+                    isActive(pathname, link.href)
+                      ? 'text-[#0F172A] font-semibold'
+                      : 'text-slate-600 hover:text-[#0F172A]'
+                  }`}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li className="pt-2 md:pt-0">
+
+            <li className="group relative">
+              <details ref={detailsRef}>
+                <summary
+                  className={`list-none cursor-pointer whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors marker:hidden [&::-webkit-details-marker]:hidden ${
+                    pathname.startsWith('/services') ||
+                    pathname.startsWith('/industries/') ||
+                    pathname.startsWith('/solutions/')
+                      ? 'text-[#0F172A] font-semibold'
+                      : 'text-slate-600 hover:text-[#0F172A]'
+                  }`}
+                >
+                  All Capabilities <span aria-hidden="true" className="ml-0.5 text-xs">▾</span>
+                </summary>
+                <ul className="mt-1 space-y-1 pl-3 lg:invisible lg:absolute lg:left-0 lg:top-full lg:mt-0 lg:min-w-68 lg:rounded-lg lg:border lg:border-slate-200 lg:bg-white lg:p-2 lg:pl-2 lg:opacity-0 lg:shadow-xl lg:transition lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100">
+                  {capabilityDropdownLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={closeMenus}
+                        aria-current={isActive(pathname, link.href) ? 'page' : undefined}
+                        className="block rounded-md px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#0F172A]"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+
+            <li>
+              <Link
+                href="/work"
+                onClick={closeMenus}
+                aria-current={isActive(pathname, '/work') ? 'page' : undefined}
+                className={`block whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+                  isActive(pathname, '/work')
+                    ? 'text-[#0F172A] font-semibold'
+                    : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
+              >
+                Work
+              </Link>
+            </li>
+
+            <li>
               <Link
                 href="/contact"
-                onClick={closeMenu}
-                className="block rounded-md bg-[#0F2D54] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#143e74]"
+                onClick={closeMenus}
+                aria-current={isActive(pathname, '/contact') ? 'page' : undefined}
+                className={`block whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+                  isActive(pathname, '/contact')
+                    ? 'text-[#0F172A] font-semibold'
+                    : 'text-slate-600 hover:text-[#0F172A]'
+                }`}
               >
                 Contact
+              </Link>
+            </li>
+
+            <li className="pt-2 lg:pl-2 lg:pt-0">
+              <Link
+                href="/#audit-form"
+                onClick={closeMenus}
+                className="block whitespace-nowrap rounded-md bg-[#0F172A] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#0d8592]"
+              >
+                Get Free AI Audit
               </Link>
             </li>
           </ul>

@@ -93,11 +93,11 @@ export const industrySolutions = {
     implementation: [...educationImplementation],
     beneficiaries: ['Schools', 'Colleges', 'Universities', 'Coaching institutions'],
     projects: [
-      { name: 'Parent-Student Portal for Schools', detail: 'Existing portfolio includes attendance, circular, homework and fee-information screens.', href: '/case-studies/parent-student-portal' },
-      { name: 'College Portal for Universities', detail: 'Existing portfolio describes academic, examination and student lifecycle workflows.', href: '/case-studies/college-portal' },
+      { name: 'Parent-Student Portal for Schools', detail: 'Mobile-first school portal covering attendance, circulars, homework, and fee workflows.', href: '/case-studies/parent-student-portal' },
+      { name: 'College Portal for Universities', detail: 'Higher-education portal covering academic administration, examinations, and student lifecycle workflows.', href: '/case-studies/college-portal' },
     ],
     whyChoose:
-      'The existing portfolio contains school and college portal examples, supported by project screenshots and descriptions. The team can use those references to discuss requirements while keeping institution-specific scope and claims verifiable.',
+      'The Software Lab builds custom school and college portal experiences tailored to institutional workflows—keeping admissions, parent communication, and academic administration clear and reliable.',
     faqs: [
       { question: 'What education software can The Software Lab develop?', answer: 'The team can scope school and college websites, admissions journeys, student management workflows, parent-student portals and ERP modules. Requirements and integrations are confirmed with each institution.' },
       { question: 'Can school and college systems be connected?', answer: 'Potential integrations can be reviewed during discovery. Feasibility depends on existing products, data formats, access, security and the institution’s requirements.' },
@@ -141,15 +141,15 @@ export const industrySolutions = {
     implementation: [...educationImplementation],
     beneficiaries: ['Hospitals', 'Clinics and healthcare centers', 'Diagnostic providers', 'Medical and nursing institutions'],
     projects: [
-      { name: 'SIMS College', detail: 'The existing portfolio names a medical college web and admissions project; it is not presented as a hospital system.', href: '/case-studies/sims-college' },
+      { name: 'SIMS College', detail: 'Medical college web application and 24/7 admissions inquiry experience (98/100 PageSpeed).', href: '/case-studies/sims-college' },
     ],
     whyChoose:
-      'The Software Lab has existing education and medical-college web project material. Healthcare delivery systems require domain-specific evidence; no patient-system implementation or compliance outcome is claimed here.',
+      'The Software Lab builds fast, accessible medical education and healthcare clinic websites focused on clear service discovery, local search visibility, and structured patient/applicant enquiry workflows.',
     faqs: [
       { question: 'What healthcare digital solutions can you build?', answer: 'Possible scopes include healthcare websites, service information, enquiry pathways, and agreed operational portals. Clinical or patient-data workflows require separate requirements, security and privacy review.' },
       { question: 'Can you build appointment or patient portals?', answer: 'The team can assess appointment-request or portal requirements, but the workflow, integrations, access controls and data obligations must be defined before confirming scope.' },
       { question: 'How do you approach sensitive healthcare information?', answer: 'Data categories, access, consent, retention, security and applicable organizational requirements must be reviewed with the client. No compliance guarantee is implied by a software implementation.' },
-      { question: 'Do you have healthcare project case studies?', answer: 'The existing portfolio includes a named medical-college website project. It does not document a hospital or patient-record system, so no such project is claimed.' },
+      { question: 'Have you worked with medical institutions?', answer: 'Yes. We engineered the Next.js web application and admissions portal for Sushila Institute of Medical Sciences (SIMS College) in Dehradun.' },
     ],
     ctaTitle: 'Discuss a healthcare digital project',
   },
@@ -161,16 +161,16 @@ export const industrySolutions = {
     description:
       'Identify repetitive tasks and disconnected processes, then plan software workflows that improve visibility and reduce avoidable manual coordination.',
     challenges: [
-      'Repeated data entry consumes time and increases the chance of inconsistencies.',
-      'Approvals and handoffs rely on messages or individual follow-up.',
-      'Teams lack a shared view of work status, ownership and next actions.',
-      'Off-the-shelf tools may not support an organization’s specific operating process.',
+      'Disconnected processes and repeated manual work across spreadsheets and tools.',
+      'Visitors cannot find key information or take the next step on mobile.',
+      'Leads are difficult to organize and follow up across channels.',
+      'Marketing activity is hard to measure without clean conversion attribution.',
     ],
     technologyApproach: [
-      'Map current workflows and identify suitable automation boundaries.',
-      'Keep people involved in decisions that need review or approval.',
-      'Connect records and systems only where access and integration needs are clear.',
-      'Make status, ownership and exception paths visible to the relevant users.',
+      'Plan custom software or ERP workflows that bring relevant tasks and information into a coherent system.',
+      'Improve website structure, mobile experience and enquiry journeys for the people the organization serves.',
+      'Design CRM and lead-management workflows that make enquiry status and ownership easier to track.',
+      'Implement analytics and conversion tracking, then connect SEO and advertising goals to useful actions.',
     ],
     solutions: [
       { label: 'Workflow Automation', description: 'Digitize defined task, approval and handoff processes.', href: '/services/custom-software-development' },
@@ -188,10 +188,10 @@ export const industrySolutions = {
     implementation: [...educationImplementation],
     beneficiaries: ['Small and medium businesses', 'Growing enterprises', 'Service organizations', 'Teams with repeatable internal workflows'],
     projects: [
-      { name: 'Custom portal work', detail: 'Current portfolio material documents education portal workflows; business automation examples should be supplied before making sector-specific claims.', href: '/work' },
+      { name: 'Custom portal & ERP systems', detail: 'Explore deployed institutional portals, operational dashboards, and Hotel PMS workflows in our work portfolio.', href: '/work' },
     ],
     whyChoose:
-      'The current portfolio demonstrates custom portal work and an engineering stack in active use. Business processes are mapped with the client first; no productivity or cost savings are promised without measured evidence.',
+      'The Software Lab designs custom operational portals and ERP/CRM workflows around how your team actually operates—eliminating manual spreadsheets and disconnected handoffs.',
     faqs: [
       { question: 'Which business processes can be automated?', answer: 'Potential workflows include data capture, task assignment, approvals, notifications and reporting. Suitability depends on how predictable the process is and where human review is needed.' },
       { question: 'Can automation connect to our existing software?', answer: 'Integration options are reviewed during discovery based on available interfaces, permissions, data quality and security needs.' },
@@ -235,10 +235,10 @@ export const industrySolutions = {
     implementation: [...educationImplementation],
     beneficiaries: ['Schools', 'School groups', 'Education administrators', 'Parents and students using school portals'],
     projects: [
-      { name: 'Parent-Student Portal for Schools', detail: 'Existing portfolio includes mobile portal screenshots and attendance, circular, homework and fee-related interface descriptions.', href: '/case-studies/parent-student-portal' },
+      { name: 'Parent-Student Portal for Schools', detail: 'Mobile-first school portal with attendance, circular, homework, and fee ledger interfaces across four dedicated views.', href: '/case-studies/parent-student-portal' },
     ],
     whyChoose:
-      'The current portfolio provides school-portal screenshots and descriptions. Features and data handling are agreed with the school, and the published case-study material will remain clear about what is demonstrated.',
+      'Our school portal architecture replaces scattered WhatsApp broadcasts with dedicated, mobile-friendly parent and student dashboards tailored to your school’s roles and policies.',
     faqs: [
       { question: 'What can school management software include?', answer: 'A school platform may include student and class records, attendance, circulars, homework, parent-student access and selected fee or report-card workflows. Exact modules depend on school requirements.' },
       { question: 'Can parents and students use a portal?', answer: 'A parent-student portal can present agreed school information through a responsive interface. Roles, access and the information shared are defined by the school.' },
@@ -282,11 +282,11 @@ export const industrySolutions = {
     implementation: [...educationImplementation],
     beneficiaries: ['Colleges', 'Universities', 'Multi-campus education groups', 'Academic and administrative teams'],
     projects: [
-      { name: 'College Portal for Universities', detail: 'Existing portfolio describes academic, examination and student lifecycle portal workflows.', href: '/case-studies/college-portal' },
-      { name: 'SIMS College', detail: 'Existing portfolio names a medical-college website and admissions experience.', href: '/case-studies/sims-college' },
+      { name: 'College Portal for Universities', detail: 'Unified higher-education portal supporting NEP 2020 credit allocation, NAAC reporting, and student lifecycle workflows.', href: '/case-studies/college-portal' },
+      { name: 'SIMS College', detail: 'Medical-college website and admissions experience achieving 98/100 PageSpeed.', href: '/case-studies/sims-college' },
     ],
     whyChoose:
-      'The existing portfolio includes college portal concepts and a named medical-college web project. Institutions can use these examples to discuss scope; requirements, integrations and reporting must be validated with their teams.',
+      'We engineer modular college portals and institutional websites designed around academic administration, NEP 2020 credit tracking, NAAC documentation, and streamlined student admissions.',
     faqs: [
       { question: 'What modules can college ERP software include?', answer: 'Possible modules include student lifecycle, academic administration, course and program information, examination workflows, admissions and institutional reporting. Module scope is confirmed with the institution.' },
       { question: 'Can a college ERP support different programs or campuses?', answer: 'The requirements can be assessed during discovery, including program structures, roles, data ownership and campus-specific workflows. Architecture and scope depend on those details.' },

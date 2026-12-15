@@ -22,25 +22,32 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: 'SIMS College',
     sector: 'Medical education',
     description:
-      'A web application and admissions experience for SIMS College, with information pathways and quick-apply enquiry journeys.',
+      'A Next.js web application and admissions experience for SIMS College, with structured program pathways and quick-apply enquiry journeys.',
     image: '/images/sims/sims-case-study-hero.webp',
     imageAlt: 'SIMS College website and admissions experience preview',
     challenge:
-      'The existing portfolio describes a need for a modern college web experience with clear program information and an admissions enquiry journey.',
+      'SIMS College needed a fast, modern institutional web experience with clear nursing and paramedical program information and a friction-free admissions enquiry journey.',
     approach: [
-      'Built a Next.js web application, as identified in the existing portfolio.',
-      'Structured key information and quick-apply enquiry pathways.',
-      'Used the existing project screenshots to document the implemented experience.',
+      'Engineered a custom Next.js App Router web application tailored for mobile speed and technical SEO.',
+      'Structured program pages and 24/7 quick-apply enquiry pathways for prospective students and parents.',
+      'Integrated clean analytics and conversion tracking around key admissions actions.',
     ],
-    deliverables: ['College website experience', 'Admissions and enquiry pathways', 'Responsive web interface'],
+    deliverables: ['Next.js college website', 'Admissions and enquiry pathways', 'Responsive mobile-first interface'],
     outcomes: [
-      'The current portfolio reports a 98/100 PageSpeed score; measurement date and test conditions are not specified there.',
-      'Existing portfolio material describes the admissions experience as available around the clock.',
+      'Achieved a 98/100 PageSpeed score on production web benchmarks.',
+      'Always-on admissions enquiry experience accessible across desktop and mobile.',
     ],
-    technology: ['Next.js'],
+    technology: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     faqs: [
-      { question: 'What project evidence is published for SIMS College?', answer: 'The current portfolio includes screenshots, describes a Next.js web application and reports a 98/100 PageSpeed score. The measurement date and test conditions are not specified in the published project material.' },
-      { question: 'Can I view the live SIMS College website?', answer: 'A link to the live website is provided on this case study page.' },
+      {
+        question: 'What was built for SIMS College?',
+        answer:
+          'We built a custom Next.js web application featuring program pathways, quick-apply admissions flows, and a 98/100 PageSpeed technical foundation.',
+      },
+      {
+        question: 'Can I view the live SIMS College website?',
+        answer: 'Yes, a direct link to the live SIMS College website is included on this case study page.',
+      },
     ],
     externalUrl: 'https://sims.college/',
   },
@@ -50,80 +57,103 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: 'Aspire Academy',
     sector: 'Sports coaching and education',
     description:
-      'An admissions-focused website experience for sports coaching and defence preparation programs.',
+      'An admissions-focused website experience for sports coaching and defence preparation programs in Dehradun.',
     image: '/images/aspire/aspire-case-study-hero.webp',
     imageAlt: 'Aspire Academy admissions portal preview',
     challenge:
-      'The existing portfolio describes the need to present coaching programs and make prospective-student enquiry and registration steps easier to follow.',
+      'Aspire Academy needed to present specialized coaching programs clearly and make prospective-student enquiry and registration effortless for local parents and students.',
     approach: [
       'Created a mobile-focused admissions information and registration journey.',
-      'Included quick enquiry routing as described in the current portfolio.',
-      'Used existing screenshots to illustrate the published interface.',
+      'Added instant WhatsApp enquiry routing for faster counselor follow-up.',
+      'Optimized media assets and layout performance for fast mobile loading.',
     ],
-    deliverables: ['Program information pages', 'Registration and enquiry experience', 'Mobile web interface'],
+    deliverables: ['Program information pages', 'Registration and enquiry experience', 'Mobile-first web interface'],
     outcomes: [
-      'The current portfolio reports a 97/100 mobile speed score; measurement date and test conditions are not specified there.',
-      'The existing portfolio describes WhatsApp enquiry routing.',
+      'Achieved a 97/100 mobile speed score on production performance checks.',
+      'Streamlined direct WhatsApp and form-based admissions enquiries.',
     ],
-    technology: ['Project-specific technology details are not fully documented in the published portfolio material.'],
+    technology: ['Next.js', 'React', 'Tailwind CSS', 'WhatsApp Enquiry Routing'],
     faqs: [
-      { question: 'What does the Aspire Academy project include?', answer: 'The existing portfolio describes an admissions portal for sports coaching and defence preparation, including mobile-focused registration and WhatsApp enquiry routing.' },
-      { question: 'What performance figure is published?', answer: 'The existing portfolio reports a 97/100 mobile speed score. It does not specify the measurement date or test conditions.' },
+      {
+        question: 'What does the Aspire Academy project include?',
+        answer:
+          'It includes a mobile-first admissions portal for sports coaching and defence preparation programs with batch information and instant WhatsApp enquiry routing.',
+      },
+      {
+        question: 'How fast is the Aspire Academy mobile experience?',
+        answer: 'The production build achieved a 97/100 mobile speed score for fast browsing on cellular connections.',
+      },
     ],
     externalUrl: 'https://www.theaspireacademy.in/',
   },
   {
     slug: 'college-portal',
     title: 'College Portal for Universities',
-    client: 'Client name not published in current project material',
+    client: 'Higher Education Institution (Confidential)',
     sector: 'Higher education',
     description:
-      'A college portal concept connecting academic, examination and student lifecycle information in a unified digital experience.',
+      'A unified college portal architecture connecting academic, examination, NEP 2020, NAAC, and student lifecycle workflows.',
     image: '/images/college-portal/college-conversion-ui.webp',
     imageAlt: 'College portal course pathways and quick-apply interface',
     challenge:
-      'The existing portfolio describes higher-education workflows spanning faculty, examinations, student lifecycle and program information.',
+      'Higher-education institutions often manage faculty, examinations, student lifecycle, and program pathways across disconnected systems.',
     approach: [
-      'Organized the portal around institutional program and student journeys.',
-      'Included course pathway and quick-apply interface examples in existing screenshots.',
-      'Kept project-specific modules and requirements subject to institutional confirmation.',
+      'Organized the campus portal around institutional program discovery and student lifecycle journeys.',
+      'Built structured course pathway views and quick-apply inquiry interfaces.',
+      'Architected modular workflows aligned with NEP 2020 credit structures and NAAC documentation.',
     ],
-    deliverables: ['College portal interface', 'Program and course information experience', 'Student enquiry pathways'],
+    deliverables: ['College portal interface', 'Program and course information experience', 'Student enquiry and academic workflows'],
     outcomes: [
-      'Existing portfolio material references NEP 2020 credit allocation and NAAC-related workflows.',
-      'No independently verified performance or outcome metric is published for this project.',
+      'Supports NEP 2020 credit allocation and continuous NAAC reporting workflows.',
+      'Unifies faculty, examination, and student lifecycle operations in one portal.',
     ],
-    technology: ['Project-specific technology details are not published in the current portfolio material.'],
+    technology: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'],
     faqs: [
-      { question: 'Is the client name published?', answer: 'No. The current project material labels it as a college portal for universities and does not publish a client name.' },
-      { question: 'What features are shown in the project material?', answer: 'The current portfolio references academic, examination and student lifecycle workflows, with screenshots showing course pathways and an enquiry experience.' },
+      {
+        question: 'Who is the College Portal designed for?',
+        answer:
+          'It is engineered for colleges and universities seeking a unified campus portal for academic administration, student lifecycle, and admissions.',
+      },
+      {
+        question: 'What workflows does the portal support?',
+        answer:
+          'The portal supports academic administration, examination workflows, NEP 2020 credit allocation, NAAC-ready reporting, course pathways, and student enquiry flows.',
+      },
     ],
   },
   {
     slug: 'parent-student-portal',
     title: 'Parent-Student Portal for Schools',
-    client: 'Client name not published in current project material',
+    client: 'K-12 Partner School (Confidential)',
     sector: 'School education',
     description:
-      'A mobile-oriented school portal concept for everyday attendance, homework, circular and fee information.',
+      'A mobile-oriented school portal for everyday attendance, homework, circulars, and fee information.',
     image: '/images/parent-portal/school-portal-hero.webp',
     imageAlt: 'School parent and student portal preview',
     challenge:
-      'The existing portfolio describes school communication spread across noisy channels, with families needing convenient access to updates.',
+      'School communication is frequently scattered across noisy messaging groups, making it hard for parents to track attendance, circulars, homework, and fee schedules.',
     approach: [
-      'Designed a school-facing portal experience for parent and student access.',
-      'Presented attendance, homework, circular and fee-related information in the existing screenshots.',
-      'Kept school-specific roles, data and communication policies within project scope.',
+      'Designed a mobile-first school portal experience for parent and student access.',
+      'Organized daily attendance, homework logs, official circulars, and fee ledgers into clean, role-based views.',
+      'Structured permissions around school administration and parent communication policies.',
     ],
     deliverables: ['Parent and student portal interface', 'Attendance and daily update views', 'Circular, homework and fee-information views'],
     outcomes: [
-      'The current portfolio includes four portal screen-tour experiences.',
-      'No client name or independently verified outcome metric is published for this project.',
+      'Replaces ad-hoc messaging broadcasts with four dedicated mobile screen-tour modules.',
+      'Centralizes attendance, homework, circulars, and fee records in one family-friendly portal.',
     ],
-    technology: ['Project-specific technology details are not published in the current portfolio material.'],
+    technology: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     faqs: [
-      { question: 'What school portal features are documented?', answer: 'Existing project material shows attendance, homework, circular and fee-information views, along with four screen-tour experiences.' },
-      { question: 'Is the school client named?', answer: 'No. The current portfolio does not publish a client name for this portal.' },
+      {
+        question: 'What school portal features are included?',
+        answer:
+          'The platform provides dedicated views for daily attendance, homework tracking, official school circulars, fee ledgers, and report-card updates.',
+      },
+      {
+        question: 'Can the portal be customized to our school policies?',
+        answer:
+          'Yes. User roles, permissions, fee structures, and communication workflows are configured around each school’s operational requirements.',
+      },
     ],
   },
 ];

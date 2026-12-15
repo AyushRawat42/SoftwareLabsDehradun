@@ -13,16 +13,30 @@ type PageSEO = {
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Next.js Web Development, Technical SEO & GA4 Tracking Agency',
+    title: 'Software Lab | SEO Agency in Dehradun & AEO Services',
     description:
-      'Custom Next.js web applications, technical SEO retainers, and GA4/GTM conversion tracking for businesses and institutions in Dehradun, India & worldwide.',
+      'SEO & Answer Engine Optimization (AEO) agency in Dehradun helping colleges, clinics, and academies get leads from Google, Maps, ChatGPT, and Perplexity.',
     keywords: [
-      'Next.js web development agency India',
-      'technical SEO services Dehradun',
-      'GA4 GTM conversion tracking setup',
-      'custom software & ERP development India',
+      'SEO Agency in Dehradun',
+      'AEO Services Dehradun',
+      'Answer Engine Optimization Dehradun',
+      'Local SEO Dehradun',
+      'Google Maps SEO Dehradun',
       'The Software Lab',
     ],
+    absoluteTitle: true,
+  },
+  '/services': {
+    title: 'All Capabilities: SEO, AEO, Next.js Web Dev, ERP & Ads | Software Lab',
+    description:
+      'Explore all Software Lab capabilities: Answer Engine Optimization (AEO), Local SEO, Next.js web development, custom ERP/CRM/SaaS engineering, Google Ads, and GA4 tracking.',
+    keywords: [
+      'SEO and AEO services Dehradun',
+      'Next.js web development agency India',
+      'custom ERP and CRM development',
+      'Google Ads and GA4 conversion tracking',
+    ],
+    absoluteTitle: true,
   },
   '/services/web-development': {
     title: 'Next.js Web Development & Fast Lead-Gen Websites | Software Lab',
@@ -229,6 +243,7 @@ export const ROUTE_PATHS = [
   '/',
   '/about',
   '/dehradun',
+  '/services',
   '/services/web-development',
   '/services/custom-software-erp',
   '/services/seo-digital-marketing',

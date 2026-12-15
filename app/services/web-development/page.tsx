@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
 import FAQAccordion from '@/components/FAQAccordion';
+import ProcessTimeline from '@/components/ProcessTimeline';
+import { homepageProcessSteps } from '@/lib/homepage-content';
 import {
   BreadcrumbJsonLd,
   createFAQStructuredData,
@@ -314,6 +316,17 @@ export default function WebDevelopmentPage() {
               </div>
             </article>
           </div>
+        </section>
+
+        {/* 7-Step Engineering Workflow (migrated from homepage) */}
+        <section aria-labelledby="webdev-process-heading" className="my-6">
+          <div className="mb-5 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0d8592]">How We Work</p>
+            <h2 id="webdev-process-heading" className="mt-1 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+              From First Discussion to Ongoing Support
+            </h2>
+          </div>
+          <ProcessTimeline steps={homepageProcessSteps} />
         </section>
 
         {/* Cross-Links & FAQs */}

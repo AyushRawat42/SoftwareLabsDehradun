@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
   authors: [{ name: SITE_NAME }],
   title: {
-    default: 'The Software Lab | Web, Software & Digital Growth',
+    default: 'Software Lab | SEO Agency in Dehradun & AEO Services',
     template: '%s | The Software Lab',
   },
   applicationName: SITE_NAME,

@@ -6,6 +6,7 @@ const routePriorities: Record<string, number> = {
   '/': 1,
   '/about': 0.7,
   '/dehradun': 0.9,
+  '/services': 0.9,
   '/services/web-development': 0.9,
   '/services/custom-software-erp': 0.9,
   '/services/seo-digital-marketing': 0.9,

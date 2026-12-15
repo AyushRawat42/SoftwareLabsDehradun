@@ -22,6 +22,14 @@ const aboutFaqs = [
   },
 ];
 
+const audience = [
+  'Educational institutions',
+  'Schools and colleges',
+  'Healthcare organizations',
+  'Small and medium businesses',
+  'Growing enterprises',
+] as const;
+
 export default function AboutPage() {
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -163,6 +171,53 @@ export default function AboutPage() {
               </li>
             </ul>
           </div>
+        </section>
+
+        {/* Who is The Software Lab? + Who We Serve (migrated from homepage) */}
+        <section
+          aria-labelledby="who-is-software-lab-heading"
+          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
+        >
+          <p className="text-xs font-bold uppercase tracking-wider text-[#0d8592]">The Company</p>
+          <h2 id="who-is-software-lab-heading" className="mt-2 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+            Who is The Software Lab?
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            The Software Lab is a founder-led SEO, AI Search (AEO), engineering, and performance marketing studio based in Dehradun, Uttarakhand, serving India and global remote clients. Alongside our flagship local SEO &amp; AEO growth retainers, our engineering team delivers{' '}
+            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              WordPress to Next.js migration
+            </Link>
+            ,{' '}
+            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              custom college and school ERP portals
+            </Link>
+            ,{' '}
+            <Link href="/services/google-ads-management" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              Google Ads management
+            </Link>
+            , and{' '}
+            <Link href="/industries/education-healthcare" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
+              admissions and patient-inquiry portals for education and healthcare
+            </Link>
+            .
+          </p>
+        </section>
+
+        <section aria-labelledby="who-we-serve-heading" className="my-6 rounded-2xl bg-[#0F2D54] p-6 text-white sm:p-8">
+          <div className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Who We Serve</p>
+            <h2 id="who-we-serve-heading" className="mt-2 font-display text-xl font-bold sm:text-2xl">
+              Technology for organizations with real operational needs
+            </h2>
+          </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {audience.map((item) => (
+              <li key={item} className="flex items-start gap-2 rounded-lg border border-white/15 bg-white/5 p-4 text-sm leading-6">
+                <span aria-hidden="true" className="mt-0.5 text-teal-200">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Technology Stack & Engineering Philosophy (SEO Block) */}

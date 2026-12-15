@@ -1,7 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Cloud, GraduationCap, LayoutDashboard, MessageSquare, Phone } from 'lucide-react';
 import PageContainer from '@/components/PageContainer';
-import { BreadcrumbJsonLd, createServiceStructuredData, JsonLd } from '@/components/JsonLd';
+import FAQAccordion from '@/components/FAQAccordion';
+import ProcessTimeline from '@/components/ProcessTimeline';
+import { BreadcrumbJsonLd, createFAQStructuredData, createServiceStructuredData, JsonLd } from '@/components/JsonLd';
+import { homepageFaqs, homepageProcessSteps } from '@/lib/homepage-content';
 import { createMetadata } from '@/lib/seo-config';
 
 export const metadata = createMetadata('/services/custom-software-erp');
@@ -19,9 +22,12 @@ export default function CustomSoftwareErpPage() {
     { name: 'Custom Software & ERP', path: '/services/custom-software-erp' },
   ];
 
+  const faqSchema = createFAQStructuredData([...homepageFaqs]);
+
   return (
     <>
       <JsonLd data={serviceJsonLd} />
+      <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
       <PageContainer>
@@ -167,6 +173,25 @@ export default function CustomSoftwareErpPage() {
               <span>SaaS Product Development</span>
             </li>
           </ul>
+        </section>
+
+        {/* 7-Step Engineering Workflow & General Software/ERP FAQs (migrated from homepage) */}
+        <section aria-labelledby="erp-process-heading" className="my-6">
+          <div className="mb-5 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0d8592]">How We Work</p>
+            <h2 id="erp-process-heading" className="mt-1 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+              From First Discussion to Ongoing Support
+            </h2>
+          </div>
+          <ProcessTimeline steps={homepageProcessSteps} />
+        </section>
+
+        <section aria-labelledby="erp-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#0d8592]">FAQs</p>
+          <h2 id="erp-faq-heading" className="mb-5 mt-1 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+            Custom Software, ERP &amp; Engineering FAQs
+          </h2>
+          <FAQAccordion faqs={homepageFaqs} />
         </section>
 
         {/* Action Banner */}

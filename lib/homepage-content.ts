@@ -27,7 +27,7 @@ export const homepageFaqs = [
   {
     question: 'Which technologies do you use?',
     answer:
-      'The existing project portfolio and site use Next.js, React, TypeScript and Tailwind CSS. The suitable stack for a new project is confirmed during discovery.',
+      'We build web applications and portals primarily with Next.js, React, TypeScript, and Tailwind CSS, confirming the exact stack for each project during discovery.',
   },
   {
     question: 'How does a project move from idea to launch?',

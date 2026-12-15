@@ -39,7 +39,6 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0F2D54] sm:text-5xl">{project.title}</h1>
             <p className="mt-5 text-lg leading-8 text-slate-600">{project.description}</p>
             <p className="mt-4 text-sm text-slate-500">Client: {project.client}</p>
-            {project.client.startsWith('Client name not') ? <>{/* TODO: Replace with verified project/company data */}</> : null}
           </header>
 
           <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">

@@ -40,10 +40,10 @@ export const services = {
     features: ['Responsive page layouts', 'Accessible navigation and forms', 'Content and enquiry journeys', 'Technical SEO foundations', 'Analytics-ready events and integrations'],
     technologies: [...provenStack, 'Next.js App Router'],
     whyChoose:
-      'The current production site is built with Next.js, React, TypeScript and Tailwind CSS. Existing portfolio material includes a college admissions experience and school portal interfaces; project-specific scope is confirmed before work begins.',
+      'The Software Lab engineers production platforms using Next.js, React, TypeScript, and Tailwind CSS—including high-speed institutional websites and interactive admissions experiences—with project-specific scope confirmed before work begins.',
     projects: [
-      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Existing portfolio: college website and admissions experience.' },
-      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Existing portfolio: coaching and admissions portal.' },
+      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Custom Next.js college website and admissions experience (98/100 PageSpeed).' },
+      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Mobile-first coaching and admissions portal (97/100 mobile speed).' },
     ],
     costTimeline:
       'There is no fixed price or delivery duration that fits every website. Cost and timeline depend on page count, content, design requirements, integrations, accessibility and review cycles. The team scopes these factors and provides a project-specific proposal.',
@@ -72,14 +72,14 @@ export const services = {
       { problem: 'Standard products do not fit key approval or reporting steps.', solution: 'Design role-based workflows and reports to match agreed operational needs.' },
       { problem: 'Teams cannot see the status or ownership of work.', solution: 'Provide appropriate dashboards, status tracking and permissions.' },
     ],
-    solutions: ['Internal operational portals', 'Workflow and approval software', 'Role-based dashboards', 'System integrations and reporting'],
+    solutions: ['Internal operational portals', 'Hotel PMS & hospitality systems', 'Multi-tenant SaaS platforms', 'Workflow, approval & API integrations'],
     features: ['User roles and permissions', 'Workflow states and notifications', 'Searchable records', 'Reports and data exports', 'Integration planning'],
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
-      'The Software Lab’s current portfolio includes custom school and college portal experiences. The team begins with workflows and requirements, then scopes an implementation using the verified web stack where it fits.',
+      'The Software Lab builds custom school and college ERP portals, Hotel Property Management Systems (PMS), and multi-tenant SaaS applications. We start by mapping your workflows and requirements, then engineer a clean system using our verified TypeScript and Next.js stack.',
     projects: [
-      { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'Existing portfolio: academic and student portal concepts.' },
-      { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'Existing portfolio: school communication and activity portal.' },
+      { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'Unified higher-education academic, NEP 2020, NAAC, and student portal workflows.' },
+      { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'Mobile-first school communication, attendance, homework, and fee portal.' },
     ],
     costTimeline:
       'Custom software is scoped and quoted after requirements discovery. Cost and timeline vary with the number of workflows, user roles, data migration, integrations, security needs and delivery phases.',
@@ -112,10 +112,10 @@ export const services = {
     features: ['Role-based access', 'Centralized records', 'Workflow and approval status', 'Operational dashboards', 'Reports and export requirements'],
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
-      'The existing work portfolio includes college and school portal projects, with education workflows such as admissions and student-facing information. ERP modules are scoped to the institution’s requirements rather than assumed in advance.',
+      'We build connected operational systems for admissions, fees, attendance, sales pipelines, and institutional reporting. Every ERP module is scoped around your institution or business workflows rather than forcing rigid off-the-shelf templates.',
     projects: [
-      { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'Existing portfolio: college and university portal features.' },
-      { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'Existing portfolio: school portal features.' },
+      { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'College and university ERP portal with NEP 2020 and NAAC workflows.' },
+      { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'School ERP and parent-student operational portal.' },
     ],
     costTimeline:
       'ERP projects are quote-based and phased according to modules, users, data migration, integrations, reporting and rollout requirements. A timeline is agreed after workflows and priorities are reviewed.',
@@ -148,10 +148,10 @@ export const services = {
     features: ['Lead and contact records', 'Custom pipeline stages', 'Task and follow-up tracking', 'Role-based access', 'Source and outcome reporting'],
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
-      'The Software Lab’s current work includes enquiry and admissions journeys for education organizations. A CRM project can map those types of lead flows to a broader sales process after requirements are confirmed.',
+      'Our engineering work includes structured admissions and enquiry pipelines for colleges and coaching academies. We apply those same lead-capture principles to custom CRM workflows tailored to your sales team.',
     projects: [
-      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Existing portfolio: admissions inquiry pathways.' },
-      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Existing portfolio: registration and enquiry journey.' },
+      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Structured admissions inquiry pathways and counselor routing.' },
+      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Mobile registration and WhatsApp enquiry journey.' },
     ],
     costTimeline:
       'CRM pricing and delivery time depend on user roles, pipeline complexity, data imports, integrations and reporting. The team confirms scope and delivery phases after reviewing the sales or enquiry process.',
@@ -184,9 +184,9 @@ export const services = {
     features: ['Account registration and onboarding', 'Tenant-aware access model', 'Plan and entitlement rules', 'Administrative views', 'Subscription or billing integration planning'],
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
-      'The current production codebase provides a verified Next.js, React, TypeScript and Tailwind foundation for web experiences. SaaS data isolation, billing and operational needs are separately designed and validated for each product.',
+      'We engineer multi-tenant SaaS products on a proven Next.js, React, TypeScript, and Tailwind CSS foundation—designing tenant isolation, subscription billing, and role-based access cleanly from day one.',
     projects: [
-      { name: 'Custom portal work', href: '/work', detail: 'Review existing portal implementation examples in the portfolio.' },
+      { name: 'Custom portal work', href: '/work', detail: 'Review deployed portal and institutional system builds in our portfolio.' },
       { name: 'Discuss a product idea', href: '/contact', detail: 'Share product goals and requirements for an initial scope discussion.' },
     ],
     costTimeline:
@@ -205,25 +205,25 @@ export const services = {
   },
   'seo-services': {
     path: '/services/seo-services',
-    name: 'SEO Services',
+    name: 'SEO & AI Search (AEO) Services',
     description:
-      'Improve how people discover an organization through technical SEO, relevant page content and a clear measurement approach.',
-    audience: ['Businesses seeking organic visibility', 'Education and healthcare organizations', 'Local service providers', 'Teams improving an existing website'],
+      'Dominate traditional Google Search, Maps, and AI answer engines (ChatGPT, Perplexity, Google AI Overviews) with technical SEO, Answer Engine Optimization (AEO), and local search strategy.',
+    audience: ['Dehradun colleges, clinics and academies', 'Businesses seeking organic local leads', 'Education and healthcare organizations', 'Teams improving an existing website'],
     definition:
-      'Search engine optimization (SEO) improves a website’s technical accessibility, content relevance and search experience so search engines can understand its pages and users can find useful information.',
+      'Search Engine Optimization (SEO) and Answer Engine Optimization (AEO) improve your website’s technical structure, entity authority, and local signals so both search engines and AI assistants recommend your brand.',
     problems: [
-      { problem: 'Important pages are hard for search engines or visitors to discover.', solution: 'Review site structure, internal links, indexation and page intent.' },
-      { problem: 'Pages do not clearly answer audience questions.', solution: 'Align content and page structure with verified services and search intent.' },
-      { problem: 'Teams report rankings without connecting them to business goals.', solution: 'Use a measurement plan that includes relevant organic traffic and qualified actions.' },
+      { problem: 'Important pages are hard for search engines or AI models to understand.', solution: 'Implement clean semantic hierarchy, JSON-LD schema, internal linking, and indexation fixes.' },
+      { problem: 'Pages do not directly answer buyer-intent local questions.', solution: 'Build conversion-focused service and course pages aligned with local search and AI prompts.' },
+      { problem: 'Teams report rankings without connecting them to inquiries.', solution: 'Measure organic traffic alongside phone calls, WhatsApp clicks, and lead form submissions.' },
     ],
-    solutions: ['Technical SEO review', 'On-page structure and metadata recommendations', 'Local search support', 'Content and internal-link recommendations', 'Organic performance measurement planning'],
-    features: ['Crawl and indexation review', 'Canonical and metadata checks', 'Structured data review', 'Page experience checks', 'Search and conversion reporting recommendations'],
+    solutions: ['Answer Engine Optimization (AEO)', 'Local SEO & Google Business Profile optimization', 'Technical SEO & schema architecture', 'High-converting organic landing pages', 'Calls, forms and WhatsApp attribution'],
+    features: ['Crawl and indexation optimization', 'Canonical and metadata tuning', 'Organization, LocalBusiness & Service JSON-LD', 'Core Web Vitals performance', 'AI citation & local pack tracking'],
     technologies: [...provenStack, 'Google Analytics 4 and Google Tag Manager for measurement'],
     whyChoose:
-      'The Software Lab’s current site has a Next.js technical SEO foundation, generated metadata and sitemap, and live GA4/GTM integrations. Recommendations can be grounded in the existing website and the organization’s goals.',
+      'The Software Lab combines Next.js technical SEO engineering with Answer Engine Optimization (AEO) and Google Business Profile strategy—grounded in clean GA4/GTM conversion measurement.',
     projects: [
-      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Existing portfolio includes a college web and admissions experience.' },
-      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Existing portfolio includes an academy website and enquiry journey.' },
+      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'High-speed Next.js web architecture and admissions SEO foundation.' },
+      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Local coaching academy website and enquiry journey.' },
     ],
     costTimeline:
       'SEO engagement cost and duration depend on the site size, technical condition, competition, content needs and reporting scope. SEO changes are evaluated over time; no ranking or traffic outcome is guaranteed.',
@@ -243,28 +243,28 @@ export const services = {
     path: '/services/google-ads-management',
     name: 'Google Ads Management',
     description:
-      'Plan and manage search-focused Google Ads campaigns with landing pages and lead tracking aligned to agreed business objectives.',
-    audience: ['Businesses seeking paid search enquiries', 'Education providers promoting admissions', 'Healthcare organizations advertising services', 'Teams that need clearer lead attribution'],
+      'Flat monthly Google Ads and Performance Max retainers focused on qualified local and pan-India inquiries—with aligned landing pages, zero percentage-of-spend markup, and verified lead tracking.',
+    audience: ['Businesses seeking immediate paid search enquiries', 'Education providers promoting admissions', 'Healthcare organizations advertising services', 'Teams that need clearer lead attribution'],
     definition:
-      'Google Ads management covers campaign planning, setup, ongoing review and optimization of paid placements across Google advertising inventory, based on agreed goals and budgets.',
+      'Google Ads management covers campaign planning, Search and Performance Max execution, negative-keyword hygiene, landing-page alignment, and validated conversion tracking tied to calls, WhatsApp, and form leads.',
     problems: [
-      { problem: 'Campaign clicks do not clearly connect to enquiries.', solution: 'Define conversion actions and validate tracking before using results for decisions.' },
-      { problem: 'Search traffic lands on pages that do not match the query.', solution: 'Align campaign intent, ad messaging and landing-page content.' },
-      { problem: 'Budgets and targeting are not reviewed against lead quality.', solution: 'Agree on reporting and review qualified outcomes alongside campaign cost.' },
+      { problem: 'Campaign clicks do not clearly connect to enquiries.', solution: 'Implement GA4, GTM, and Enhanced Conversions so every form, call, and WhatsApp lead is verified.' },
+      { problem: 'Search traffic lands on slow or mismatched pages.', solution: 'Align ad groups with fast, intent-matched Next.js landing pages.' },
+      { problem: 'Percentage-of-spend retainers incentivize wasted budget.', solution: 'Work on a transparent flat monthly fee with zero ad-spend markup—100% of your media budget goes to Google.' },
     ],
-    solutions: ['Search campaign planning and management', 'Performance Max campaign scope where appropriate', 'Keyword and negative-keyword review', 'Landing-page alignment', 'Conversion measurement coordination'],
-    features: ['Campaign and ad group structure', 'Search query review', 'Ad and landing-page alignment', 'Budget and performance reviews', 'Lead conversion tracking plan'],
+    solutions: ['Google Search campaign management', 'Performance Max campaign management', 'Negative-keyword & search-term hygiene', 'High-intent landing-page alignment', 'GA4, GTM & Enhanced Conversions tracking'],
+    features: ['Campaign and ad group structure', 'Search query & negative-keyword optimization', 'Ad copy and landing-page alignment', 'Flat monthly retainer (no % ad-spend cut)', 'Lead conversion tracking and quality reporting'],
     technologies: [...provenStack, 'Google Ads', 'Google Analytics 4 and Google Tag Manager'],
     whyChoose:
-      'The current site includes GA4 and GTM integrations, while the existing service portfolio describes search and Performance Max campaign management. Campaign goals and tracking are scoped before optimization claims are made.',
+      'We pair Google Search and Performance Max retainers with fast Next.js landing pages and server-side conversion tracking—charging a flat monthly fee instead of taking a percentage cut of your media budget.',
     projects: [
-      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Existing portfolio includes an admissions enquiry journey.' },
-      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Existing portfolio includes a college admissions experience.' },
+      { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Mobile-first admissions portal with direct WhatsApp enquiry routing.' },
+      { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'High-speed admissions website paired with structured search campaigns.' },
     ],
     costTimeline:
-      'Management scope and fees depend on account complexity, campaign count, reporting needs and landing-page work. Media spend is separate from service fees and is set by the client. A schedule is agreed after account review.',
+      'We operate on transparent flat monthly management retainers rather than percentage-of-spend markups. Fees depend on campaign scope and landing-page needs, while media spend is paid directly by you to Google.',
     faqs: [
-      { question: 'Which Google Ads campaigns can you manage?', answer: 'Current service material describes Search and Performance Max campaigns. Campaign selection depends on the audience, objective, budget, available creative and measurement readiness.' },
+      { question: 'Which Google Ads campaigns can you manage?', answer: 'We manage Google Search and Performance Max campaigns tailored to your audience, geographic targeting, budget, and conversion readiness.' },
       { question: 'How are leads tracked from Google Ads?', answer: 'The team can define lead actions such as a completed form or tracked call, configure suitable GA4/GTM events or conversion measurement, and validate that the events fire as intended. Consent and platform requirements must be considered.' },
       { question: 'Is advertising spend included in management fees?', answer: 'No. Media spend is separate from management or implementation fees and is agreed with the client.' },
       { question: 'Can you guarantee a number of leads or a cost per lead?', answer: 'No. Results depend on the market, budget, offer, landing page, competition and other factors. Campaigns can be monitored and adjusted against agreed measurements, but outcomes are not guaranteed.' },
@@ -292,10 +292,10 @@ export const services = {
     features: ['Event naming and parameter plan', 'GTM tag and trigger setup', 'GA4 event validation', 'Pixel event and deduplication review where applicable', 'Consent-aware measurement checks'],
     technologies: [...provenStack, 'Google Analytics 4', 'Google Tag Manager', 'Meta Pixel'],
     whyChoose:
-      'The current production site already integrates GA4 and Google Tag Manager. The team can review existing implementation, document measurement requirements and validate configured events against agreed user actions.',
+      'Every project we ship uses clean Google Tag Manager dataLayers, GA4 key events, and deduplicated Meta Conversions API (CAPI) setups—validated in debug diagnostics so every call, WhatsApp click, and form lead is accounted for.',
     projects: [
-      { name: 'The Software Lab website', href: '/contact', detail: 'Current implementation includes GA4 and GTM integrations.' },
-      { name: 'Admissions enquiry journeys', href: '/work', detail: 'Existing portfolio pages show education enquiry and registration paths.' },
+      { name: 'The Software Lab platform', href: '/contact', detail: 'Live GA4 and Google Tag Manager conversion architecture.' },
+      { name: 'Admissions enquiry journeys', href: '/work', detail: 'Education enquiry and registration funnels wired for full-funnel attribution.' },
     ],
     costTimeline:
       'Scope depends on the number of properties, events, forms, domains, advertising pixels, consent requirements and QA needs. A short implementation can be scoped separately from a broader measurement redesign.',

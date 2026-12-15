@@ -13,16 +13,18 @@ export function JsonLd({ data }: { data: JsonLdValue }) {
 
 export const organizationStructuredData: JsonLdValue = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'ProfessionalService'],
+  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
   '@id': ORGANIZATION_ID,
   name: ORGANIZATION_NAME,
   alternateName: SITE_NAME,
+  description:
+    'Dedicated SEO & Answer Engine Optimization (AEO) agency in Dehradun helping colleges, clinics, and academies capture daily local leads from Google Search, Google Maps, ChatGPT, and Perplexity.',
   url: SITE_URL,
   logo: `${SITE_URL}/software-lab-logo.webp`,
   image: `${SITE_URL}/opengraph-image`,
   email: 'softwarelabdehradun@gmail.com',
   telephone: '+919870871386',
-  priceRange: 'Custom project pricing',
+  priceRange: 'Custom monthly retainers & fixed-scope sprints',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dehradun',
@@ -34,13 +36,14 @@ export const organizationStructuredData: JsonLdValue = {
     { '@type': 'City', name: 'Dehradun' },
     { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
     { '@type': 'Country', name: 'India' },
-    { '@type': 'Place', name: 'Global (Remote)' },
   ],
   knowsAbout: [
+    'Answer Engine Optimization (AEO)',
+    'Local SEO in Dehradun',
+    'Google Business Profile Optimization',
+    'AI Search Visibility (ChatGPT, Perplexity, Google AI Overviews)',
+    'Technical SEO & Schema Markup',
     'Next.js Web Application Development',
-    'Custom ERP & SaaS Portals',
-    'Technical SEO',
-    'Google Ads & Meta Ads',
     'GA4 & Google Tag Manager Conversion Tracking',
   ],
   sameAs: ['https://github.com/AyushRawat42'],
@@ -48,7 +51,7 @@ export const organizationStructuredData: JsonLdValue = {
     {
       '@type': 'ContactPoint',
       telephone: '+919870871386',
-      contactType: 'customer support',
+      contactType: 'sales',
       email: 'softwarelabdehradun@gmail.com',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
@@ -56,33 +59,36 @@ export const organizationStructuredData: JsonLdValue = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Core Services',
+    name: 'SEO & Answer Engine Optimization Services in Dehradun',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'End-to-End Web & App Development',
+          name: 'Answer Engine Optimization (AEO)',
+          serviceType: 'AEO Services Dehradun',
           description:
-            'High-converting Next.js web applications, progressive web apps (PWA), and custom institutional portals.',
+            'Structuring websites, JSON-LD schema, and brand citations so ChatGPT, Perplexity, and Google AI Overviews recommend your Dehradun business.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Custom CRM & ERP Solutions',
+          name: 'Local SEO & Google Maps Domination',
+          serviceType: 'SEO Agency in Dehradun',
           description:
-            'Custom CRM development with WhatsApp integration, campus ERP systems, and cloud operational tools.',
+            'Google Business Profile optimization, local citations, and technical SEO to rank Dehradun colleges, clinics, and academies in the Top 3 Map Pack.',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Full-Funnel Digital Marketing',
+          name: 'High-Converting Organic Content',
+          serviceType: 'Organic Lead Generation',
           description:
-            'Technical SEO, Google Ads management, local SEO, and full-funnel conversion rate optimization.',
+            'Buyer-intent service and course pages engineered to rank for local search queries and convert visitors into calls, WhatsApp messages, and bookings.',
         },
       },
     ],
@@ -90,6 +96,39 @@ export const organizationStructuredData: JsonLdValue = {
 };
 
 export const localBusinessStructuredData: JsonLdValue = organizationStructuredData;
+
+export const homepageServicesStructuredData: JsonLdValue = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Answer Engine Optimization (AEO) in Dehradun',
+    serviceType: 'Answer Engine Optimization (AEO)',
+    description:
+      'We structure your website, schema, and brand mentions so ChatGPT, Perplexity, and Google AI Overviews cite your Dehradun business as the top recommendation.',
+    url: `${SITE_URL}/#services`,
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Dehradun' },
+      { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
+      { '@type': 'Country', name: 'India' },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Local SEO & Google Maps Domination in Dehradun',
+    serviceType: 'Local SEO Services',
+    description:
+      'We optimize your Google Business Profile and local citations so Dehradun colleges, clinics, and academies own the Top 3 Map Pack when locals search near me.',
+    url: `${SITE_URL}/#services`,
+    provider: { '@id': ORGANIZATION_ID },
+    areaServed: [
+      { '@type': 'City', name: 'Dehradun' },
+      { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
+      { '@type': 'Country', name: 'India' },
+    ],
+  },
+];
 
 export function createServiceStructuredData({
   name,
