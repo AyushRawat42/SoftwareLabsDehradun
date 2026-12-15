@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -17,24 +16,9 @@ import {
 import AuditRequestForm from '@/components/AuditRequestForm';
 import { homepageServicesStructuredData, JsonLd } from '@/components/JsonLd';
 import { createMetadata } from '@/lib/seo-config';
-=======
-import type { Metadata } from 'next';
-import CaseStudiesSection from '@/components/home/CaseStudiesSection';
-import ComparisonSection from '@/components/home/ComparisonSection';
-import FaqSection from '@/components/home/FaqSection';
-import FinalCtaSection from '@/components/home/FinalCtaSection';
-import HeroSection from '@/components/home/HeroSection';
-import JsonLdSchema from '@/components/home/JsonLdSchema';
-import ProcessSection from '@/components/home/ProcessSection';
-import ServicesSection from '@/components/home/ServicesSection';
->>>>>>> 780c6c4088c6a536933deb9baaa77b03e505fdbe
 
-const siteUrl = 'https://www.thesoftwarelab.in';
-const pageTitle = 'Software Lab | Engineering-Led SEO, AEO & Search Performance Agency';
-const pageDescription = 'Software Lab fixes technical SEO, AI search (AEO) visibility, conversion tracking, and site speed directly in code. Flat retainers for high-intent growth.';
-const socialImage = `${siteUrl}/opengraph-image`;
+export const metadata = createMetadata('/');
 
-<<<<<<< HEAD
 const painPoints = [
   {
     title: 'Paid Ads Stop When You Stop Paying',
@@ -100,33 +84,10 @@ const processSteps = [
       'Monthly tracking focused on what actually matters—phone calls, admission forms, and booked appointments.',
   },
 ] as const;
-=======
-export const metadata: Metadata = {
-  title: { absolute: pageTitle },
-  description: pageDescription,
-  alternates: { canonical: siteUrl },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: siteUrl,
-    siteName: 'Software Lab',
-    title: pageTitle,
-    description: pageDescription,
-    images: [{ url: socialImage, alt: 'Software Lab search performance services' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: pageTitle,
-    description: pageDescription,
-    images: [socialImage],
-  },
-};
->>>>>>> 780c6c4088c6a536933deb9baaa77b03e505fdbe
 
 export default function HomePage() {
   return (
     <>
-<<<<<<< HEAD
       <JsonLd data={homepageServicesStructuredData} />
 
       <main className="overflow-x-hidden bg-white text-[#0F172A]">
@@ -571,17 +532,6 @@ export default function HomePage() {
             <AuditRequestForm />
           </div>
         </section>
-=======
-      <JsonLdSchema />
-      <main id="main-content">
-        <HeroSection />
-        <ComparisonSection />
-        <ServicesSection />
-        <CaseStudiesSection />
-        <ProcessSection />
-        <FaqSection />
-        <FinalCtaSection />
->>>>>>> 780c6c4088c6a536933deb9baaa77b03e505fdbe
       </main>
     </>
   );
