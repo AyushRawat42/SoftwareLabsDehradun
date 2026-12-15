@@ -20,7 +20,13 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         })}
       />
       <JsonLd data={faqs} />
-      <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: service.name, path: service.path }]} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: service.name, path: service.path },
+        ]}
+      />
       <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 sm:p-10 lg:p-14">
           <nav aria-label="Breadcrumbs" className="mb-5 text-sm text-slate-500">

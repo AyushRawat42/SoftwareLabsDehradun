@@ -16,6 +16,7 @@ export default function EducationHealthcarePage() {
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
+    { name: 'Capabilities', path: '/services' },
     { name: 'Education & Healthcare', path: '/industries/education-healthcare' },
   ];
 

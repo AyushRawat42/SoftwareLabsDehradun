@@ -1,6 +1,7 @@
 export type CaseStudy = {
   slug: string;
   title: string;
+  metaTitle: string;
   client: string;
   sector: string;
   description: string;
@@ -19,10 +20,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'sims-college',
     title: 'SIMS College Website and Admissions Experience',
+    metaTitle: 'SIMS College Dehradun SEO Case Study | Software Lab',
     client: 'SIMS College',
     sector: 'Medical education',
     description:
-      'A Next.js web application and admissions experience for SIMS College, with structured program pathways and quick-apply enquiry journeys.',
+      'Next.js admissions portal, 98/100 PageSpeed, technical SEO, and GA4/GTM tracking for SIMS College in Dehradun, built for nursing & paramedical leads.',
     image: '/images/sims/sims-case-study-hero.webp',
     imageAlt: 'SIMS College website and admissions experience preview',
     challenge:
@@ -54,10 +56,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'aspire-academy',
     title: 'Aspire Academy Admissions Portal',
+    metaTitle: 'Aspire Academy Dehradun SEO Case Study | Software Lab',
     client: 'Aspire Academy',
     sector: 'Sports coaching and education',
     description:
-      'An admissions-focused website experience for sports coaching and defence preparation programs in Dehradun.',
+      'Mobile-first admissions portal (97/100 mobile speed) with local SEO and instant WhatsApp enquiry routing for Aspire Sports & Defence Academy Dehradun.',
     image: '/images/aspire/aspire-case-study-hero.webp',
     imageAlt: 'Aspire Academy admissions portal preview',
     challenge:
@@ -89,10 +92,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'college-portal',
     title: 'College Portal for Universities',
+    metaTitle: 'University & College ERP Portal Case Study | Software Lab',
     client: 'Higher Education Institution (Confidential)',
     sector: 'Higher education',
     description:
-      'A unified college portal architecture connecting academic, examination, NEP 2020, NAAC, and student lifecycle workflows.',
+      'Unified college portal architecture connecting faculty, examinations, NEP 2020 credit allocation, NAAC compliance reporting, and student lifecycles.',
     image: '/images/college-portal/college-conversion-ui.webp',
     imageAlt: 'College portal course pathways and quick-apply interface',
     challenge:
@@ -124,10 +128,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'parent-student-portal',
     title: 'Parent-Student Portal for Schools',
+    metaTitle: 'School Parent-Student Portal Case Study | Software Lab',
     client: 'K-12 Partner School (Confidential)',
     sector: 'School education',
     description:
-      'A mobile-oriented school portal for everyday attendance, homework, circulars, and fee information.',
+      'Mobile-first school ERP and parent-student portal centralizing daily attendance, homework logs, official circulars, and fee ledgers in one interface.',
     image: '/images/parent-portal/school-portal-hero.webp',
     imageAlt: 'School parent and student portal preview',
     challenge:

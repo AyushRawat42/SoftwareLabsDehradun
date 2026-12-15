@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import Footer from '@/components/Footer';
 import FloatingAuditCta from '@/components/FloatingAuditCta';
-import { JsonLd, organizationStructuredData } from '@/components/JsonLd';
+import { JsonLd, sitewideEntityGraph } from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
-import { SITE_NAME, SITE_URL } from '@/lib/seo-config';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -14,7 +14,36 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   title: {
     default: 'Software Lab | SEO Agency in Dehradun & AEO Services',
-    template: '%s | The Software Lab',
+    template: '%s | Software Lab',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'Software Lab — SEO Agency in Dehradun & AEO Services',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [DEFAULT_OG_IMAGE],
   },
   applicationName: SITE_NAME,
 };
@@ -37,7 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body className="min-h-screen antialiased">
         <GoogleTagManager gtmId="GTM-N4BKNLMC" />
         <GoogleAnalytics gaId="G-BL1KYN0QHC" />
-        <JsonLd data={organizationStructuredData} />
+        <JsonLd data={sitewideEntityGraph} />
         <Navbar />
         {children}
         <Footer />

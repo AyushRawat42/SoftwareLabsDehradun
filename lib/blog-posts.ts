@@ -47,9 +47,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'whatsapp-call-form-conversion-tracking-ga4-gtm',
     title: 'Track WhatsApp, Call & Form Leads in GA4, GTM & Meta CAPI',
-    metaTitle: 'Track WhatsApp, Call & Form Leads in GA4, GTM & Meta CAPI | Software Lab',
+    metaTitle: 'Track WhatsApp, Call & Form Leads in GA4 | Software Lab',
     description:
-      'Stop losing leads to untracked WhatsApp and phone clicks. Learn how to set up GA4, Google Tag Manager, Google Ads conversions, and Meta CAPI for real attribution.',
+      'Stop losing leads to untracked WhatsApp and phone clicks. Learn how to set up GA4, GTM, Google Ads conversions, and Meta CAPI for accurate attribution.',
     keywords: [
       'whatsapp and call conversion tracking ga4',
       'track whatsapp button clicks in gtm',
@@ -213,9 +213,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'wordpress-to-nextjs-migration-for-lead-generation',
     title: 'WordPress to Next.js Migration for Faster Lead Generation',
-    metaTitle: 'WordPress to Next.js Migration for Faster Lead Generation | Software Lab',
+    metaTitle: 'WordPress to Next.js Migration for Leads | Software Lab',
     description:
-      'Why slow WordPress sites lose mobile ad and search leads—and how migrating to Next.js on Vercel improves Core Web Vitals, SEO rankings, and form conversions.',
+      'Why slow WordPress sites lose mobile ad and search leads—and how migrating to Next.js on Vercel improves Core Web Vitals, SEO rankings, and conversions.',
     keywords: [
       'WordPress to Next.js migration',
       'replace slow WordPress website',
@@ -302,8 +302,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'nextjs-vs-wordpress-institutional-corporate-websites',
     title: 'Next.js vs WordPress for institutional and corporate websites',
+    metaTitle: 'Next.js vs WordPress for Institutions | Software Lab',
     description:
-      'A practical comparison of Next.js and WordPress focused on content needs, integrations, performance and ongoing ownership.',
+      'A practical comparison of Next.js and WordPress for colleges and businesses—covering performance, technical SEO, editing workflows, and long-term cost.',
     publishedAt: '2025-01-15',
     author: 'Ayush Rawat',
     faqs: [
@@ -368,8 +369,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'double-inquiries-education-healthcare-google-ads-seo',
     title: 'Improving education and healthcare enquiries with SEO and Google Ads',
+    metaTitle: 'SEO & Google Ads for Colleges & Clinics | Software Lab',
     description:
-      'A guide to aligning search visibility, useful landing pages and enquiry measurement for education and healthcare organizations.',
+      'How colleges, clinics, and hospitals align local SEO, high-intent landing pages, and Google Ads conversion tracking to generate more daily enquiries.',
     publishedAt: '2025-02-12',
     author: 'Ayush Rawat',
     faqs: [
@@ -428,9 +430,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'ga4-gtm-conversion-tracking-for-b2b-lead-generation',
     title: 'GA4, GTM & Meta CAPI Conversion Tracking Setup Guide',
-    metaTitle: 'GA4, GTM & Meta CAPI Conversion Tracking Setup Guide | Software Lab',
+    metaTitle: 'GA4, GTM & Meta CAPI Tracking Guide | Software Lab',
     description:
-      'How B2B, education, and service businesses track every form submission, phone call, and WhatsApp click accurately using GA4, Google Tag Manager, and Meta CAPI.',
+      'How B2B, education, and clinic teams track every form submission, phone call, and WhatsApp click accurately using GA4, GTM, and server-side Meta CAPI.',
     keywords: [
       'conversion tracking setup services',
       'GA4 and GTM setup India',

@@ -55,6 +55,7 @@ export default function WebAnalyticsTrackingPage() {
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
     { name: 'GA4, GTM & Meta CAPI Tracking', path: '/services/web-analytics-tracking' },
   ];
 

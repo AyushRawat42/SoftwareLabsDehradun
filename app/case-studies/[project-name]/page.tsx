@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
 
   return createArticleMetadata({
     title: project.title,
+    metaTitle: project.metaTitle,
     description: project.description,
     path: `/case-studies/${project.slug}`,
   });

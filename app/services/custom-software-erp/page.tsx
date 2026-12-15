@@ -19,6 +19,7 @@ export default function CustomSoftwareErpPage() {
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
     { name: 'Custom Software & ERP', path: '/services/custom-software-erp' },
   ];
 

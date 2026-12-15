@@ -3,7 +3,8 @@ import { SITE_NAME, SITE_URL } from '@/lib/seo-config';
 export type JsonLdValue = Record<string, unknown> | Array<Record<string, unknown>>;
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-export const ORGANIZATION_NAME = 'Software Lab';
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const ORGANIZATION_NAME = SITE_NAME;
 
 export function JsonLd({ data }: { data: JsonLdValue }) {
   const serialized = JSON.stringify(data).replace(/</g, '\\u003c');
@@ -11,124 +12,97 @@ export function JsonLd({ data }: { data: JsonLdValue }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialized }} />;
 }
 
-export const organizationStructuredData: JsonLdValue = {
-  '@context': 'https://schema.org',
-  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
+export const organizationStructuredData: Record<string, unknown> = {
+  '@type': ['ProfessionalService', 'LocalBusiness'],
   '@id': ORGANIZATION_ID,
   name: ORGANIZATION_NAME,
-  alternateName: SITE_NAME,
   description:
-    'Dedicated SEO & Answer Engine Optimization (AEO) agency in Dehradun helping colleges, clinics, and academies capture daily local leads from Google Search, Google Maps, ChatGPT, and Perplexity.',
+    'Dehradun’s dedicated SEO & Answer Engine Optimization (AEO) agency helping colleges, clinics, and academies rank Top 3 on Google Maps and get recommended by ChatGPT, Perplexity, and Google AI Overviews.',
   url: SITE_URL,
   logo: `${SITE_URL}/software-lab-logo.webp`,
   image: `${SITE_URL}/opengraph-image`,
+  telephone: '+91-98708-71386',
   email: 'softwarelabdehradun@gmail.com',
-  telephone: '+919870871386',
-  priceRange: 'Custom monthly retainers & fixed-scope sprints',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dehradun',
     addressRegion: 'Uttarakhand',
-    postalCode: '248002',
     addressCountry: 'IN',
   },
-  areaServed: [
-    { '@type': 'City', name: 'Dehradun' },
-    { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
-    { '@type': 'Country', name: 'India' },
-  ],
+  areaServed: ['Dehradun', 'Uttarakhand', 'India'],
   knowsAbout: [
+    'Search Engine Optimization',
     'Answer Engine Optimization (AEO)',
-    'Local SEO in Dehradun',
+    'Generative Engine Optimization (GEO)',
+    'Local SEO',
     'Google Business Profile Optimization',
-    'AI Search Visibility (ChatGPT, Perplexity, Google AI Overviews)',
-    'Technical SEO & Schema Markup',
-    'Next.js Web Application Development',
-    'GA4 & Google Tag Manager Conversion Tracking',
+    'Technical SEO',
+    'Next.js Web Development',
   ],
   sameAs: ['https://github.com/AyushRawat42'],
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+919870871386',
+      telephone: '+91-98708-71386',
       contactType: 'sales',
       email: 'softwarelabdehradun@gmail.com',
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
     },
   ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'SEO & Answer Engine Optimization Services in Dehradun',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Answer Engine Optimization (AEO)',
-          serviceType: 'AEO Services Dehradun',
-          description:
-            'Structuring websites, JSON-LD schema, and brand citations so ChatGPT, Perplexity, and Google AI Overviews recommend your Dehradun business.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Local SEO & Google Maps Domination',
-          serviceType: 'SEO Agency in Dehradun',
-          description:
-            'Google Business Profile optimization, local citations, and technical SEO to rank Dehradun colleges, clinics, and academies in the Top 3 Map Pack.',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'High-Converting Organic Content',
-          serviceType: 'Organic Lead Generation',
-          description:
-            'Buyer-intent service and course pages engineered to rank for local search queries and convert visitors into calls, WhatsApp messages, and bookings.',
-        },
-      },
-    ],
-  },
 };
 
-export const localBusinessStructuredData: JsonLdValue = organizationStructuredData;
+export const sitewideEntityGraph: JsonLdValue = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organizationStructuredData,
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: ORGANIZATION_NAME,
+      publisher: { '@id': ORGANIZATION_ID },
+    },
+  ],
+};
 
-export const homepageServicesStructuredData: JsonLdValue = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Answer Engine Optimization (AEO) in Dehradun',
-    serviceType: 'Answer Engine Optimization (AEO)',
-    description:
-      'We structure your website, schema, and brand mentions so ChatGPT, Perplexity, and Google AI Overviews cite your Dehradun business as the top recommendation.',
-    url: `${SITE_URL}/#services`,
-    provider: { '@id': ORGANIZATION_ID },
-    areaServed: [
-      { '@type': 'City', name: 'Dehradun' },
-      { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
-      { '@type': 'Country', name: 'India' },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: 'Local SEO & Google Maps Domination in Dehradun',
-    serviceType: 'Local SEO Services',
-    description:
-      'We optimize your Google Business Profile and local citations so Dehradun colleges, clinics, and academies own the Top 3 Map Pack when locals search near me.',
-    url: `${SITE_URL}/#services`,
-    provider: { '@id': ORGANIZATION_ID },
-    areaServed: [
-      { '@type': 'City', name: 'Dehradun' },
-      { '@type': 'AdministrativeArea', name: 'Uttarakhand' },
-      { '@type': 'Country', name: 'India' },
-    ],
-  },
-];
+export const localBusinessStructuredData: JsonLdValue = sitewideEntityGraph;
+
+export const homepageServicesStructuredData: JsonLdValue = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: 'Answer Engine Optimization (AEO)',
+      serviceType: 'Answer Engine Optimization (AEO)',
+      description:
+        'We structure your website, schema, and brand mentions so ChatGPT, Perplexity, and Google AI Overviews cite your business as the top recommendation.',
+      url: `${SITE_URL}/#services`,
+      provider: { '@id': ORGANIZATION_ID },
+      areaServed: 'Dehradun, Uttarakhand, India',
+    },
+    {
+      '@type': 'Service',
+      name: 'Local SEO & Google Maps Domination',
+      serviceType: 'Local SEO & Google Business Profile Optimization',
+      description:
+        'We optimize your Google Business Profile and local citations so you own the Top 3 Map Pack when locals search "near me."',
+      url: `${SITE_URL}/#services`,
+      provider: { '@id': ORGANIZATION_ID },
+      areaServed: 'Dehradun, Uttarakhand, India',
+    },
+    {
+      '@type': 'Service',
+      name: 'High-Converting Organic Content',
+      serviceType: 'Organic SEO Content & Conversion Architecture',
+      description:
+        'We build service and course pages designed to rank for buyer-intent keywords and turn visitors into WhatsApp messages, calls, and bookings.',
+      url: `${SITE_URL}/#services`,
+      provider: { '@id': ORGANIZATION_ID },
+      areaServed: 'Dehradun, Uttarakhand, India',
+    },
+  ],
+};
 
 export function createServiceStructuredData({
   name,
@@ -151,7 +125,7 @@ export function createServiceStructuredData({
     provider: {
       '@id': ORGANIZATION_ID,
     },
-    areaServed: ['India', 'Dehradun', 'Global'],
+    areaServed: ['Dehradun', 'Uttarakhand', 'India'],
   };
 }
 
@@ -183,7 +157,7 @@ export function BreadcrumbJsonLd({
           '@type': 'ListItem',
           position: index + 1,
           name,
-          item: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
+          item: path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`,
         })),
       }}
     />

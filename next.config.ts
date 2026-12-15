@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  trailingSlash: false,
   images: {
     formats: ['image/avif', 'image/webp'],
   },
@@ -15,7 +16,7 @@ const nextConfig: NextConfig = {
           },
         ],
         destination: 'https://www.thesoftwarelab.in/:path*',
-        statusCode: 308,
+        statusCode: 301,
       },
     ];
   },

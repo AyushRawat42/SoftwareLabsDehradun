@@ -55,6 +55,7 @@ export default function SeoDigitalMarketingPage() {
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
     { name: 'SEO & Google Ads Retainers', path: '/services/seo-digital-marketing' },
   ];
 

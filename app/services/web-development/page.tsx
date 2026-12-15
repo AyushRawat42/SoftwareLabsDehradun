@@ -57,6 +57,7 @@ export default function WebDevelopmentPage() {
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services' },
     { name: 'Web Development', path: '/services/web-development' },
   ];
 

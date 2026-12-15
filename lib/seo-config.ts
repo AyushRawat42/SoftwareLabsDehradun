@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://www.thesoftwarelab.in';
-export const SITE_NAME = 'The Software Lab';
+export const SITE_NAME = 'Software Lab';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 type PageSEO = {
@@ -13,23 +13,23 @@ type PageSEO = {
 
 export const PAGE_SEO = {
   '/': {
-    title: 'Software Lab | SEO Agency in Dehradun & AEO Services',
+    title: 'SEO Agency in Dehradun & AEO Services | Software Lab',
     description:
-      'Software Lab is an SEO agency in Dehradun offering AEO services Dehradun colleges, clinics, and academies rely on to capture daily leads from Google, Maps, ChatGPT, and Perplexity.',
+      'Dehradun’s SEO & AI Search (AEO) agency helping colleges, clinics, and academies rank Top 3 on Google Maps & get cited by ChatGPT & AI Overviews.',
     keywords: [
       'SEO Agency in Dehradun',
       'AEO Services Dehradun',
       'Answer Engine Optimization Dehradun',
       'Local SEO Dehradun',
       'Google Maps SEO Dehradun',
-      'The Software Lab',
+      'Software Lab',
     ],
     absoluteTitle: true,
   },
   '/services': {
-    title: 'All Capabilities: SEO, AEO, Next.js Web Dev, ERP & Ads | Software Lab',
+    title: 'SEO, AEO, Next.js & ERP Capabilities | Software Lab',
     description:
-      'Explore all Software Lab capabilities: Answer Engine Optimization (AEO), Local SEO, Next.js web development, custom ERP/CRM/SaaS engineering, Google Ads, and GA4 tracking.',
+      'Explore Software Lab capabilities: Answer Engine Optimization (AEO), Local SEO, Next.js web development, custom ERP/CRM/SaaS, Google Ads & GA4 tracking.',
     keywords: [
       'SEO and AEO services Dehradun',
       'Next.js web development agency India',
@@ -39,9 +39,9 @@ export const PAGE_SEO = {
     absoluteTitle: true,
   },
   '/services/web-development': {
-    title: 'Next.js Web Development & Fast Lead-Gen Websites | Software Lab',
+    title: 'Next.js Web Development & Migrations | Software Lab',
     description:
-      'Custom Next.js and React websites built for sub-second mobile speed, technical SEO, and higher lead conversions. Based in Dehradun, serving India & global clients.',
+      'Custom Next.js & React websites engineered for sub-second mobile speed, technical SEO, WordPress migrations, and higher lead conversions in Dehradun.',
     keywords: [
       'Next.js web development agency India',
       'custom web application development',
@@ -51,51 +51,63 @@ export const PAGE_SEO = {
     absoluteTitle: true,
   },
   '/services/custom-software-development': {
-    title: 'Custom Software Development Company in India',
+    title: 'Custom Software Development in India | Software Lab',
     description:
-      'Build custom software and operational portals around your workflows, users and requirements with The Software Lab.',
-    keywords: ['custom software development India', 'custom business software', 'workflow automation software', 'operational portals'],
+      'Build custom software, operational portals, and workflow automation around your exact processes with Software Lab in Dehradun, serving India globally.',
+    keywords: [
+      'custom software development India',
+      'custom business software',
+      'workflow automation software',
+      'operational portals',
+    ],
+    absoluteTitle: true,
   },
   '/services/erp-development': {
-    title: 'ERP Development Company in India',
+    title: 'Custom ERP Software Development India | Software Lab',
     description:
-      'Plan custom ERP modules for schools, colleges and businesses, with workflows and delivery scope matched to organizational needs.',
+      'Plan custom ERP modules for schools, colleges, and businesses—connecting admissions, fees, attendance, and reporting workflows around real operations.',
     keywords: ['ERP development India', 'custom ERP software', 'school ERP development', 'college ERP systems'],
+    absoluteTitle: true,
   },
   '/services/crm-development': {
-    title: 'CRM Development Company in India',
+    title: 'Custom CRM Software Development India | Software Lab',
     description:
-      'Organize leads, customer records, sales stages and follow-up with CRM workflows designed around your team.',
+      'Organize leads, customer records, WhatsApp workflows, and sales pipelines with custom CRM software engineered around your team by Software Lab.',
     keywords: ['CRM development India', 'custom CRM software', 'lead management system', 'sales pipeline software'],
+    absoluteTitle: true,
   },
   '/services/saas-development': {
-    title: 'SaaS Development Company in India',
+    title: 'Multi-Tenant SaaS Development India | Software Lab',
     description:
-      'Plan and build subscription web products with tenant-aware access, product workflows and a clearly scoped first release.',
+      'Design and build scalable multi-tenant SaaS products with clean TypeScript architecture, tenant isolation, and clearly scoped MVP releases in India.',
     keywords: ['SaaS development India', 'multi-tenant SaaS', 'SaaS product development', 'subscription software'],
+    absoluteTitle: true,
   },
   '/services/seo-services': {
-    title: 'SEO Services Company in India',
+    title: 'SEO & AI Search (AEO) Services India | Software Lab',
     description:
-      'Improve technical accessibility, content relevance and search measurement with practical SEO services from The Software Lab.',
-    keywords: ['SEO services India', 'technical SEO services', 'local SEO', 'search optimization'],
+      'Capture high-intent organic leads with Answer Engine Optimization (AEO), technical SEO, schema markup, and Google Maps visibility from Software Lab.',
+    keywords: ['SEO services India', 'AEO services Dehradun', 'technical SEO services', 'local SEO'],
+    absoluteTitle: true,
   },
   '/services/google-ads-management': {
-    title: 'Google Ads Management Company in India',
+    title: 'Google Ads Management Flat Retainers | Software Lab',
     description:
-      'Manage search and Performance Max campaigns with aligned landing pages, validated lead tracking and clear reporting.',
+      'Flat monthly Google Search & Performance Max retainers with zero percentage-of-spend markup, aligned landing pages, and verified lead attribution.',
     keywords: ['Google Ads management India', 'Google Search campaigns', 'Performance Max management', 'lead tracking'],
+    absoluteTitle: true,
   },
   '/services/analytics-conversion-tracking': {
-    title: 'Analytics & Conversion Tracking Services in India',
+    title: 'GA4 & GTM Conversion Tracking Setup | Software Lab',
     description:
-      'Implement and validate GA4, Google Tag Manager and Pixel events to measure meaningful website and campaign conversions.',
+      'Implement and validate GA4 key events, Google Tag Manager dataLayers, and Meta Pixel deduplication so every form, call, and WhatsApp lead counts.',
     keywords: ['GA4 setup India', 'Google Tag Manager', 'conversion tracking', 'Meta Pixel implementation'],
+    absoluteTitle: true,
   },
   '/services/custom-software-erp': {
-    title: 'Custom Software, SaaS & Institutional ERP Development in India',
+    title: 'Custom Software, SaaS & ERP Portals | Software Lab',
     description:
-      'Custom cloud software, college and school ERP portals, Hotel PMS, and WhatsApp-integrated CRMs engineered in Dehradun for institutional & B2B decision-makers.',
+      'Custom cloud software, college and school ERP portals, Hotel PMS, and WhatsApp-integrated CRMs engineered in Dehradun for institutional leaders.',
     keywords: [
       'custom software development India',
       'college and school ERP software',
@@ -103,11 +115,12 @@ export const PAGE_SEO = {
       'multi-tenant SaaS development',
       'custom CRM & Hotel PMS India',
     ],
+    absoluteTitle: true,
   },
   '/services/seo-digital-marketing': {
-    title: 'Technical SEO & Google Ads Retainers for Lead Growth | Software Lab',
+    title: 'Technical SEO & Google Ads Retainers | Software Lab',
     description:
-      'Flat monthly SEO and Google/Meta Ads retainers focused on qualified inquiries—not vanity clicks. Technical SEO, local rankings, and search sprints by Software Lab.',
+      'Flat monthly SEO and Google/Meta Ads retainers focused on qualified inquiries—technical SEO sprints, local rankings, and transparent attribution.',
     keywords: [
       'technical SEO agency India',
       'SEO and Google Ads retainer',
@@ -117,9 +130,9 @@ export const PAGE_SEO = {
     absoluteTitle: true,
   },
   '/services/web-analytics-tracking': {
-    title: 'GA4, GTM & Meta CAPI Conversion Tracking Setup | Software Lab',
+    title: 'GA4, GTM & Meta CAPI Tracking Setup | Software Lab',
     description:
-      'Stop wasting ad spend on blind data. Server-side Meta Conversions API, GA4, and Google Tag Manager lead tracking for forms, calls, and WhatsApp clicks.',
+      'Stop wasting ad spend on blind data. Server-side Meta CAPI, GA4 key events, and Google Tag Manager tracking for forms, calls, and WhatsApp clicks.',
     keywords: [
       'conversion tracking setup services',
       'GA4 and GTM setup India',
@@ -129,9 +142,9 @@ export const PAGE_SEO = {
     absoluteTitle: true,
   },
   '/industries/education-healthcare': {
-    title: 'Next.js Admissions Portals, Tracking & ERP for Education & Healthcare',
+    title: 'Admissions Portals & Healthcare SEO | Software Lab',
     description:
-      'High-converting Next.js websites, GA4/GTM call and WhatsApp conversion tracking, and custom institutional ERP portals for college directors, principals & hospital leaders.',
+      'High-converting Next.js websites, GA4/GTM call and WhatsApp tracking, and institutional ERP portals for college directors, principals & clinics.',
     keywords: [
       'college website development agency India',
       'institutional ERP software for colleges',
@@ -139,41 +152,47 @@ export const PAGE_SEO = {
       'admissions conversion tracking GA4 GTM',
       'education & healthcare web portals India',
     ],
+    absoluteTitle: true,
   },
   '/industries/education': {
-    title: 'Education Software Development for Schools and Colleges',
+    title: 'Education Software & School Portals | Software Lab',
     description:
-      'Education websites, school portals, student workflows and college ERP planning for schools, colleges, universities and coaching institutions.',
+      'Education websites, school parent-student portals, and college ERP planning tailored for schools, colleges, universities, and coaching academies.',
     keywords: ['education software development', 'school management software', 'college ERP', 'student management systems'],
+    absoluteTitle: true,
   },
   '/industries/healthcare': {
-    title: 'Healthcare Software and Digital Solutions in India',
+    title: 'Healthcare Digital & Clinic Solutions | Software Lab',
     description:
-      'Plan healthcare websites, enquiry journeys and operational portals with requirements and information handling scoped to your organization.',
+      'Fast healthcare websites, patient enquiry journeys, and scoped operational portals engineered for clinics, hospitals, and medical institutes in India.',
     keywords: ['healthcare software development India', 'healthcare website development', 'patient enquiry portal', 'healthcare digital solutions'],
+    absoluteTitle: true,
   },
   '/industries/business-automation': {
-    title: 'Business Automation Software for Growing Organizations',
+    title: 'Business Workflow Automation Software | Software Lab',
     description:
-      'Map repetitive business processes and plan software workflows for task visibility, approvals and operational reporting.',
+      'Replace disconnected spreadsheets with custom workflow automation, role-based operational portals, and clear reporting for growing businesses.',
     keywords: ['business automation software', 'workflow automation', 'custom operational software', 'business process software'],
+    absoluteTitle: true,
   },
   '/solutions/school-management-software': {
-    title: 'School Management Software for Schools in India',
+    title: 'School Management Software & Portal | Software Lab',
     description:
-      'Plan school operations, student workflows and parent-student portal experiences around your school’s requirements.',
+      'Mobile-first school management software and parent-student portals for attendance, circulars, homework, and fee workflows tailored to your school.',
     keywords: ['school management software India', 'school ERP software', 'parent student portal', 'student management system'],
+    absoluteTitle: true,
   },
   '/solutions/college-erp-software': {
-    title: 'College ERP Software for Colleges and Universities',
+    title: 'College ERP Software & Campus Portal | Software Lab',
     description:
-      'Scope college ERP modules for academic administration, student lifecycle and institutional reporting workflows.',
+      'Modular college ERP software for academic administration, NEP 2020 credits, NAAC reporting, and student lifecycle workflows across campuses.',
     keywords: ['college ERP software', 'university ERP India', 'college management system', 'academic administration software'],
+    absoluteTitle: true,
   },
   '/work': {
-    title: 'Next.js Web, Technical SEO & Campus ERP Case Studies',
+    title: 'Deployed Web, SEO & ERP Case Studies | Software Lab',
     description:
-      'Explore deployed Next.js websites, technical SEO, GA4/GTM tracking, and ERP builds for SIMS College, Mahadevi College of Pharmacy, Aspire Academy & more.',
+      'Explore production Next.js websites, technical SEO, GA4/GTM tracking, and ERP builds for SIMS College, Mahadevi Pharmacy & Aspire Academy.',
     keywords: [
       'Next.js web development portfolio India',
       'Sushila Institute of Medical Sciences website',
@@ -181,50 +200,54 @@ export const PAGE_SEO = {
       'Aspire Academy admissions portal',
       'higher education ERP & Hotel PMS case studies',
     ],
+    absoluteTitle: true,
   },
   '/about': {
-    title: 'Founder-Led Next.js Engineering & Performance Marketing Studio',
+    title: 'About Software Lab | SEO, AEO & Engineering Studio',
     description:
-      'Founder-led Next.js, TypeScript, GA4/GTM, and Meta CAPI studio in Dehradun building deployed institutional portals, custom ERPs, and B2B growth systems.',
+      'Meet Software Lab—Dehradun’s dedicated SEO, AEO & Next.js engineering team helping institutions and businesses win organic visibility and growth.',
     keywords: [
-      'Next.js engineering studio Dehradun',
+      'SEO and AEO agency Dehradun',
       'founder-led software agency India',
       'GA4 GTM Meta CAPI agency Uttarakhand',
-      'The Software Lab Dehradun',
+      'Software Lab Dehradun',
     ],
+    absoluteTitle: true,
   },
   '/contact': {
-    title: 'Free 15-Min Website Speed, SEO & Conversion Tracking Audit',
+    title: 'Free 3-Min AI Visibility & SEO Audit | Software Lab',
     description:
-      'Book a free 15-minute website speed, technical SEO, or GA4/GTM conversion tracking audit—or scope a Next.js web app or custom ERP in Dehradun & India.',
+      'Request your free 3-minute AI Visibility & Local SEO video audit—or scope a Next.js website, Google Ads retainer, or custom ERP with Software Lab.',
     keywords: [
-      'free website speed and SEO audit India',
+      'free AI visibility and SEO audit India',
       'GA4 GTM conversion tracking audit',
-      'Next.js development proposal Dehradun',
+      'SEO agency Dehradun contact',
       'custom ERP consultation India',
-      'The Software Lab contact',
+      'Software Lab contact',
     ],
+    absoluteTitle: true,
   },
   '/blog': {
-    title: 'Next.js Performance, Technical SEO & GA4 Tracking Guides',
+    title: 'SEO, AEO, Next.js & GA4 Guides | Software Lab Blog',
     description:
-      'Actionable guides on Next.js speed optimization, technical SEO, and GA4/GTM conversion tracking for B2B lead generation and institutional growth.',
+      'Actionable guides on Answer Engine Optimization, technical SEO, Next.js speed optimization, and GA4/GTM conversion tracking for local and B2B leads.',
     keywords: [
       'Next.js performance optimization blog',
       'technical SEO guides India',
       'GA4 GTM conversion tracking B2B',
       'education & healthcare lead generation',
     ],
+    absoluteTitle: true,
   },
   '/dehradun': {
-    title: 'Next.js Web Development, SEO & Ads Agency in Dehradun | Software Lab',
+    title: 'Dehradun Local SEO, Web & Ads Agency | Software Lab',
     description:
-      'Dehradun-based web engineering and digital growth partner building fast Next.js websites, technical SEO, Google/Meta Ads, and GA4 tracking for local institutions & businesses.',
+      'Dehradun-based SEO, AEO, Next.js web engineering & Google Ads partner helping local colleges, clinics, and academies win daily search inquiries.',
     keywords: [
-      'software development in dehradun',
+      'SEO agency in dehradun',
+      'AEO services dehradun',
       'web developer in dehradun',
-      'digital marketing and SEO agency in dehradun',
-      'website design company dehradun',
+      'digital marketing agency in dehradun',
       'Next.js agency Dehradun',
     ],
     absoluteTitle: true,
@@ -268,7 +291,8 @@ export const ROUTE_PATHS = [
 
 export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
   const page: PageSEO = PAGE_SEO[path];
-  const canonical = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const canonicalPath = path === '/' ? `${SITE_URL}/` : path;
+  const fullUrl = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
   const title: Metadata['title'] = page.absoluteTitle ? { absolute: page.title } : page.title;
 
   return {
@@ -276,15 +300,22 @@ export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
     title,
     description: page.description,
     keywords: [...page.keywords],
-    alternates: { canonical },
+    alternates: { canonical: canonicalPath },
     openGraph: {
       type: 'website',
       locale: 'en_IN',
-      url: canonical,
+      url: fullUrl,
       siteName: SITE_NAME,
       title: page.title,
       description: page.description,
-      images: [{ url: DEFAULT_OG_IMAGE, alt: `${SITE_NAME} — software and digital growth` }],
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} — SEO & AI Search (AEO) Agency in Dehradun`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
@@ -308,24 +339,31 @@ export function createArticleMetadata({
   path: string;
   keywords?: string[];
 }): Metadata {
-  const canonical = `${SITE_URL}${path}`;
+  const fullUrl = `${SITE_URL}${path}`;
   const resolvedTitle: Metadata['title'] = metaTitle ? { absolute: metaTitle } : title;
-  const socialTitle = metaTitle ?? title;
+  const socialTitle = metaTitle ?? `${title} | ${SITE_NAME}`;
 
   return {
     metadataBase: new URL(SITE_URL),
     title: resolvedTitle,
     description,
     keywords,
-    alternates: { canonical },
+    alternates: { canonical: path },
     openGraph: {
       type: 'article',
       locale: 'en_IN',
-      url: canonical,
+      url: fullUrl,
       siteName: SITE_NAME,
       title: socialTitle,
       description,
-      images: [{ url: DEFAULT_OG_IMAGE, alt: `${SITE_NAME} insights` }],
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${SITE_NAME} — SEO & AI Search Insights`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',

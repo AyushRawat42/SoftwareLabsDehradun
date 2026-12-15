@@ -1,15 +1,34 @@
 import Link from 'next/link';
 import CTABanner from '@/components/CTABanner';
 import FAQAccordion from '@/components/FAQAccordion';
-import { createFAQStructuredData, JsonLd } from '@/components/JsonLd';
+import {
+  BreadcrumbJsonLd,
+  createFAQStructuredData,
+  createServiceStructuredData,
+  JsonLd,
+} from '@/components/JsonLd';
 import type { IndustrySolutionContent } from '@/lib/industry-solution-content';
 
 export default function IndustrySolutionTemplate({ content }: { content: IndustrySolutionContent }) {
   const faqSchema = createFAQStructuredData(content.faqs);
+  const serviceSchema = createServiceStructuredData({
+    name: content.title,
+    description: content.description,
+    path: content.path,
+    serviceType: content.sector,
+  });
 
   return (
     <>
+      <JsonLd data={serviceSchema} />
       <JsonLd data={faqSchema} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Capabilities', path: '/services' },
+          { name: content.sector, path: content.path },
+        ]}
+      />
       <main className="mx-auto max-w-7xl space-y-14 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 sm:p-10 lg:p-14">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0d8592]">Industry and solution expertise</p>
