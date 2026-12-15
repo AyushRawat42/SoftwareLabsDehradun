@@ -71,14 +71,9 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(30,58,138,0.45),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(37,99,235,0.22),transparent_50%)]"
           />
 
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:px-8 lg:py-20">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:px-8 lg:py-20">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/30 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#38BDF8]">
-                <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
-                Dehradun’s Dedicated SEO &amp; AI Search (AEO) Agency
-              </span>
-
-              <h1 className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
+              <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.3rem]">
                 Get Recommended by Google and AI—Turn Local Searches Into Daily Inquiries.
               </h1>
 
@@ -427,6 +422,13 @@ export default function HomePage() {
 
             <div className="mx-auto mt-8 max-w-xl">
               <AuditRequestForm />
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#38BDF8]/35 bg-[#0B1B34]/95 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#38BDF8] shadow-sm backdrop-blur-md">
+                <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
+                Dehradun’s Dedicated SEO &amp; AI Search (AEO) Agency
+              </span>
             </div>
           </div>
         </section>
