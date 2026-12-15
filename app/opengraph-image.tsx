@@ -16,7 +16,7 @@ export default function OpenGraphImage() {
           justifyContent: 'space-between',
           padding: '72px',
           color: '#ffffff',
-          background: 'linear-gradient(135deg, #0A1729 0%, #0F2D54 70%, #10596b 100%)',
+          background: 'linear-gradient(135deg, #0B1B34 0%, #0F172A 65%, #1E3A8A 100%)',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -28,21 +28,21 @@ export default function OpenGraphImage() {
               alignItems: 'center',
               justifyContent: 'center',
               borderRadius: 12,
-              color: '#0A1729',
-              background: '#10A5B5',
+              color: '#ffffff',
+              background: '#2563EB',
               fontSize: 24,
               fontWeight: 800,
             }}
           >
             SL
           </div>
-          <span style={{ fontSize: 28, fontWeight: 700 }}>The Software Lab</span>
+          <span style={{ fontSize: 28, fontWeight: 700 }}>Software Lab</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <span style={{ maxWidth: 950, fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
             SEO &amp; AI Search (AEO) Agency
           </span>
-          <span style={{ color: '#8de4e9', fontSize: 26 }}>
+          <span style={{ color: '#38BDF8', fontSize: 26 }}>
             Dehradun, Uttarakhand · Google, Maps, ChatGPT &amp; Perplexity
           </span>
         </div>

@@ -15,7 +15,7 @@ export const PAGE_SEO = {
   '/': {
     title: 'Software Lab | SEO Agency in Dehradun & AEO Services',
     description:
-      'SEO & Answer Engine Optimization (AEO) agency in Dehradun helping colleges, clinics, and academies get leads from Google, Maps, ChatGPT, and Perplexity.',
+      'Software Lab is an SEO agency in Dehradun offering AEO services Dehradun colleges, clinics, and academies rely on to capture daily leads from Google, Maps, ChatGPT, and Perplexity.',
     keywords: [
       'SEO Agency in Dehradun',
       'AEO Services Dehradun',

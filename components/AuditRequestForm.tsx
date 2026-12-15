@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 
 export default function AuditRequestForm() {
   const [name, setName] = useState('');
@@ -73,25 +73,25 @@ export default function AuditRequestForm() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl sm:p-8">
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl shadow-slate-900/5 sm:p-8">
       {status === 'success' ? (
         <div
           role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950"
+          className="rounded-xl border border-blue-200 bg-blue-50 p-5 text-[#0F172A]"
         >
           <div className="flex items-start gap-3">
-            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-emerald-600" />
+            <CheckCircle2 aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#2563EB]" />
             <div>
               <p className="font-display text-base font-bold">
                 Audit request received!
               </p>
-              <p className="mt-1 text-sm leading-6 text-emerald-900">
+              <p className="mt-1 text-sm leading-6 text-slate-700">
                 Thank you. Within 24 hours, I’ll personally record and send your 3-minute AI &amp; Local SEO video breakdown.
               </p>
               <button
                 type="button"
                 onClick={() => setStatus('idle')}
-                className="mt-4 text-xs font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#0d8592]"
+                className="mt-4 text-xs font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
               >
                 Submit another website
               </button>
@@ -144,7 +144,7 @@ export default function AuditRequestForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Dr. Ankit Verma"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
 
@@ -161,7 +161,7 @@ export default function AuditRequestForm() {
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
               placeholder="e.g. https://yourclinic.in or Google Maps link"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
 
@@ -177,14 +177,14 @@ export default function AuditRequestForm() {
               value={contact}
               onChange={(e) => setContact(e.target.value)}
               placeholder="e.g. +91 98765 43210 or you@business.com"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 bg-[#F8FAFC] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#0d8592] focus:bg-white focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
 
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0d8592] px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0a6f7a] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-4 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
           >
             {status === 'submitting' ? (
               <>
@@ -194,7 +194,7 @@ export default function AuditRequestForm() {
             ) : (
               <>
                 <span>Send Me My Free Audit</span>
-                <ArrowRight aria-hidden="true" className="size-4" />
+                <ArrowUpRight aria-hidden="true" className="size-4" />
               </>
             )}
           </button>

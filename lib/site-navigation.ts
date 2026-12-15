@@ -1,6 +1,6 @@
 export const seoAeoNavLinks = [
   { href: '/', label: 'Home' },
-  { href: '/#services', label: 'SEO & AEO Services' },
+  { href: '/#services', label: 'SEO & AEO' },
   { href: '/#results', label: 'Results' },
   { href: '/#how-it-works', label: 'How It Works' },
 ] as const;
