@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Code2, ExternalLink, Layers3, Zap } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -72,6 +73,22 @@ export default function WebDevelopmentPage() {
             { label: 'Next.js Web Development' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Next.js Web Development Overview"
+              summary="Software Lab builds custom Next.js App Router websites and executes zero-downtime WordPress migrations for colleges, clinics, and B2B businesses in Dehradun and across India. Every build prioritizes sub-second mobile Core Web Vitals, clean JSON-LD schema, and higher inquiry conversion rates."
+              bullets={[
+                'Target Clients: Institutions, clinics, academies, and B2B brands leaving slow WordPress templates.',
+                'Core Deliverables: Custom Next.js + Tailwind CSS UI, WebP optimization, 301 redirect mapping, and GA4/GTM hooks.',
+                'Verified Performance: SIMS College achieved 98/100 PageSpeed and Aspire Academy achieved 97/100 mobile speed.',
+                'How to Start: Request a Free SEO Audit or fixed-scope website rebuild consultation.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Engagement Tiers */}
         <section aria-labelledby="webdev-tiers-heading" className="bg-white py-14 sm:py-16">

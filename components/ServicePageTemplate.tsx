@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -48,6 +49,13 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
             { label: service.name },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary {...service.aiSummary} />
+          </div>
+        </div>
 
         {/* Overview & Audience */}
         <section aria-labelledby="what-is-heading" className="bg-white py-14 sm:py-16">

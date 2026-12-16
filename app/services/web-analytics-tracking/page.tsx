@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ExternalLink, Server } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -70,6 +71,22 @@ export default function WebAnalyticsTrackingPage() {
             { label: 'Conversion Tracking Setup' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="GA4, GTM & Meta CAPI Tracking Overview"
+              summary="Software Lab configures deterministic Google Tag Manager dataLayers, GA4 Key Events, Google Ads Enhanced Conversions, and deduplicated server-side Meta Conversions API (CAPI). Organizations gain verified attribution across every confirmed web form, phone call click, and WhatsApp lead."
+              bullets={[
+                'Target Clients: Colleges, clinics, and B2B teams losing mobile call or WhatsApp attribution.',
+                'Core Deliverables: Server-side Meta CAPI with event_id deduplication, GA4 events, and Enhanced Conversions.',
+                'QA Standard: Tested end-to-end in GTM Preview, GA4 DebugView, and Meta Test Events before handoff.',
+                'How to Start: Request a Free SEO Audit or 15-minute conversion tracking inspection.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Engagement Tiers */}
         <section aria-labelledby="tracking-tiers-heading" className="bg-white py-14 sm:py-16">

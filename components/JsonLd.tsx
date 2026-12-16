@@ -4,6 +4,7 @@ export type JsonLdValue = Record<string, unknown> | Array<Record<string, unknown
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const WEBPAGE_ID = `${SITE_URL}/#webpage`;
 export const ORGANIZATION_NAME = SITE_NAME;
 
 export function JsonLd({ data }: { data: JsonLdValue }) {
@@ -62,6 +63,16 @@ export const sitewideEntityGraph: JsonLdValue = {
       url: SITE_URL,
       name: ORGANIZATION_NAME,
       publisher: { '@id': ORGANIZATION_ID },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': WEBPAGE_ID,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': ORGANIZATION_ID },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', "[data-ai-summary='true']"],
+      },
     },
   ],
 };

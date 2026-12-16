@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2, Compass, ShieldCheck, Zap } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -69,6 +70,22 @@ export default function AboutPage() {
             { label: 'About' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="About Software Lab"
+              summary="Software Lab is a founder-led SEO, Answer Engine Optimization (AEO), and Next.js engineering studio headquartered in Dehradun, Uttarakhand. We help colleges, schools, healthcare clinics, coaching academies, and businesses capture organic search and AI visibility across India."
+              bullets={[
+                'Location & Reach: Based in Dehradun, Uttarakhand, serving local and pan-India clients.',
+                'Primary Specialization: SEO, AEO (ChatGPT, Perplexity, Google AI Overviews), and Local Google Maps optimization.',
+                'Engineering Capabilities: Custom Next.js websites, institutional ERPs, CRMs, Hotel PMS, and GA4/GTM tracking.',
+                'Operating Principle: Direct engineer communication with transparent monthly reporting and zero lock-in contracts.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Core Pillars */}
         <section aria-label="Core Engineering Pillars" className="bg-white py-14 sm:py-16">

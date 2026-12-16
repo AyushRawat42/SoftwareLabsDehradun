@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2 } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -45,6 +46,13 @@ export default function IndustrySolutionTemplate({ content }: { content: Industr
             { label: content.sector },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary {...content.aiSummary} />
+          </div>
+        </div>
 
         {/* Overview & Challenges */}
         <section aria-labelledby="what-is-heading" className="bg-white py-14 sm:py-16">

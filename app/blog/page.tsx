@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -63,6 +64,22 @@ export default function BlogPage() {
             { label: 'Blog' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Software Lab Guides Summary"
+              summary="The Software Lab blog publishes technical implementation guides for Dehradun and pan-India business leaders, college directors, and marketing teams. Topics cover Answer Engine Optimization (AEO), technical SEO, WordPress to Next.js migrations, and GA4, GTM & Meta CAPI attribution."
+              bullets={[
+                'Core Topics: SEO & Google Ads for admissions/clinics, Next.js speed migrations, and GA4/GTM/Meta CAPI tracking.',
+                'Written By: Software Lab engineering and growth practitioners in Dehradun, India.',
+                'Grounded in Production: Reflects architecture used across SIMS College and Aspire Academy.',
+                'Next Step: Request a Free SEO Audit to apply these checklists to your website.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Articles Grid */}
         <section aria-label="Recent Articles" className="bg-white py-14 sm:py-16">

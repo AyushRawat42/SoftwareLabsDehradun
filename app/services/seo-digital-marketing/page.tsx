@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, ExternalLink, Search, Target, TrendingUp } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -70,6 +71,22 @@ export default function SeoDigitalMarketingPage() {
             { label: 'Technical SEO & Google Ads' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="SEO & Paid Search Retainers Overview"
+              summary="Software Lab delivers 30-day Technical SEO sprints and flat-fee monthly SEO, AEO, and Google Ads retainers for Dehradun and pan-India organizations. We combine crawl hygiene, Google Maps optimization, and Search/Performance Max campaigns without charging any percentage of ad spend."
+              bullets={[
+                'Target Clients: Colleges, clinics, academies, and B2B companies focused on qualified lead cost.',
+                'Core Deliverables: Search Console fixes, JSON-LD schema, buyer-intent pages, and PMax negative-keyword hygiene.',
+                'Verified SIMS College Proof: 252K+ impressions, 2,776 clicks, and 839 Top-10 queries in the first 6 months.',
+                'How to Start: Begin with a Free SEO Audit—100% transparent flat monthly pricing.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Engagement Tiers */}
         <section aria-labelledby="seo-tiers-heading" className="bg-white py-14 sm:py-16">

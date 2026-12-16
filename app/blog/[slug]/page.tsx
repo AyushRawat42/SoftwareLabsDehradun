@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Sparkles } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -115,7 +116,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <span>All articles</span>
             </Link>
 
-            <div className="mt-8 space-y-10">
+            <div className="mb-10 mt-8">
+              <AiSummary
+                title="Key Takeaways"
+                summary={post.takeaways.summary}
+                bullets={post.takeaways.bullets}
+              />
+            </div>
+
+            <div className="space-y-10">
               {post.sections.map((section) => (
                 <section key={section.heading}>
                   <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">

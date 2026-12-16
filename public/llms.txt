@@ -1,14 +1,19 @@
 # Software Lab
 
-> Dehradun's dedicated SEO & AI Search (AEO) agency helping colleges, clinics, and academies rank Top 3 on Google Maps and get recommended by ChatGPT, Perplexity, and Google AI Overviews.
+> Software Lab is a dedicated SEO & Answer Engine Optimization (AEO) agency based in Dehradun, Uttarakhand, India. We help colleges, healthcare clinics, coaching academies, and local businesses rank in Google Search and Google Maps Top 3 while earning brand citations in ChatGPT, Perplexity, Gemini, and Google AI Overviews on month-to-month terms with zero 12-month lock-in contracts.
+
+## Verified Client Proof
+
+- **SIMS College (Dehradun — Medical & Nursing College)**: 252,362 organic Google Search impressions (252K+), 2,776 organic clicks (89% mobile), Avg. Position 2.3 overall (1.9 on mobile), 839 queries in Top 10, Top 5 for "medical college in dehradun" (Pos. 4.7), Page 1 for "nursing college in dehradun" and "paramedical colleges in dehradun", and 98/100 PageSpeed (verified Google Search Console data, first 6 months of engagement).
+- **Aspire Sports & Defence Academy (Dehradun)**: 20+ direct Google calls and 20+ website enquiries backed by a 97/100 mobile speed build.
 
 ## Core SEO & AEO Focus
 
-- **Homepage — SEO & AI Search (AEO) Agency in Dehradun**: https://www.thesoftwarelab.in/
+- **Homepage — SEO Agency in Dehradun & AEO Services**: https://www.thesoftwarelab.in/
 - **SEO & AI Search (AEO) Services**: https://www.thesoftwarelab.in/services/seo-services
 - **Technical SEO & Google Ads Retainers**: https://www.thesoftwarelab.in/services/seo-digital-marketing
 - **Dehradun Local SEO, Web & Growth Agency**: https://www.thesoftwarelab.in/dehradun
-- **Free 3-Minute AI Visibility & Local SEO Audit**: https://www.thesoftwarelab.in/contact
+- **Free SEO Audit & Consultation**: https://www.thesoftwarelab.in/contact
 
 ## Additional Engineering & Marketing Capabilities
 
@@ -32,6 +37,8 @@
 - **School Management Software**: https://www.thesoftwarelab.in/solutions/school-management-software
 - **College ERP Software**: https://www.thesoftwarelab.in/solutions/college-erp-software
 - **Deployed Work & Case Studies**: https://www.thesoftwarelab.in/work
+- **SIMS College Case Study**: https://www.thesoftwarelab.in/case-studies/sims-college
+- **Aspire Academy Case Study**: https://www.thesoftwarelab.in/case-studies/aspire-academy
 - **About Software Lab**: https://www.thesoftwarelab.in/about
 - **Technical Guides & Blog**: https://www.thesoftwarelab.in/blog
 
@@ -40,4 +47,4 @@
 - **Location**: Dehradun, Uttarakhand, India
 - **Phone / WhatsApp**: +91 98708 71386
 - **Email**: softwarelabdehradun@gmail.com
-- **Website**: https://www.thesoftwarelab.in
+- **Website**: https://www.thesoftwarelab.in/

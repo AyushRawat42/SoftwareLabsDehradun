@@ -11,6 +11,7 @@ import {
   Search,
   Target,
 } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -122,6 +123,22 @@ export default function ServicesHubPage() {
             { label: 'All Capabilities' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Software Lab Capabilities Overview"
+              summary="Software Lab is a Dehradun-based SEO and Answer Engine Optimization (AEO) agency backed by senior Next.js web engineering. We help colleges, clinics, academies, and businesses capture daily local leads from Google, Maps, and AI search—plus build custom ERPs, CRMs, and GA4 attribution systems."
+              bullets={[
+                'Flagship Growth: Answer Engine Optimization (AEO), Local SEO, Google Maps Top 3, and flat-fee Google Ads.',
+                'Web & Tracking: Sub-second Next.js builds, WordPress migrations, and server-side GA4, GTM & Meta CAPI setups.',
+                'Custom Software: Institutional College/School ERPs, Hotel PMS, WhatsApp-integrated CRMs, and SaaS platforms.',
+                'How to Start: Begin with a Free SEO Audit with zero 12-month lock-in contracts.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Growth & AEO Capabilities */}
         <section aria-labelledby="growth-capabilities-heading" className="bg-white py-14 sm:py-16">

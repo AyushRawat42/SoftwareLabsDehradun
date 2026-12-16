@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -64,6 +65,20 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
             { label: project.title },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title={`${project.client} — Case Study Summary`}
+              summary={`${project.description} ${project.challenge}`}
+              bullets={[
+                ...project.outcomes.slice(0, 3),
+                `Technology Stack: ${project.technology.join(', ')}.`,
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Visual Showcase */}
         <section className="bg-white py-12 sm:py-16">

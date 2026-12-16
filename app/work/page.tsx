@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, Building2, ExternalLink, GraduationCap, Layers3, School } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -68,6 +69,22 @@ export default function WorkPage() {
             { label: 'Work & Case Studies' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Portfolio & Verified Results Summary"
+              summary="Software Lab's production portfolio showcases deployed SEO, Answer Engine Optimization (AEO), Next.js web applications, and institutional ERP platforms built from Dehradun. Highlighted engagements demonstrate verified organic search growth, mobile speed benchmarks, and direct local inquiries."
+              bullets={[
+                'SIMS College (Dehradun): 252K+ organic impressions, 2,776 clicks (89% mobile), Avg. Pos. 2.3, 839 Top-10 queries, 98/100 PageSpeed.',
+                'Aspire Sports Academy (Dehradun): 20+ direct Google calls, 20+ website enquiries, and 97/100 mobile speed.',
+                'Additional Deployments: Mahadevi College of Pharmacy, Higher Education Campus ERP, K-12 Parent-Student Portal, and Hotel PMS.',
+                'How to Start: Request a Free SEO Audit tailored to your institution or clinic.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* 6-Card Portfolio Grid */}
         <section aria-label="Portfolio Case Studies" className="bg-white py-14 sm:py-16">

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Activity, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Search } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -78,6 +79,22 @@ export default function DehradunPage() {
             { label: 'Dehradun' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Dehradun SEO, AEO & Web Agency Summary"
+              summary="Software Lab is a local SEO, Answer Engine Optimization (AEO), and Next.js engineering partner in Dehradun, Uttarakhand. We work in-person and online with Dehradun colleges, clinics, academies, and hospitality brands to generate consistent calls and admission enquiries."
+              bullets={[
+                'Local Presence: Based in Dehradun, Uttarakhand with in-person or WhatsApp discovery sessions.',
+                'Verified Regional Proof: SIMS College (252K+ impressions, 98/100 PageSpeed) & Aspire Academy (20+ Google calls, 20+ enquiries).',
+                'Pricing Model: Transparent flat monthly retainers with zero percentage-of-ad-spend markup.',
+                'How to Start: Request a Free SEO Audit for your Dehradun business or institution.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Core Local Services */}
         <section aria-label="Core Dehradun Services" className="bg-white py-14 sm:py-16">

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Cloud, GraduationCap, LayoutDashboard } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -45,6 +46,22 @@ export default function CustomSoftwareErpPage() {
             { label: 'Custom Software & ERP' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Custom Software & Institutional ERP Overview"
+              summary="Software Lab engineers custom cloud software, college and school ERP portals, Hotel Property Management Systems (PMS), and WhatsApp-integrated CRMs for institutions and businesses in India. Modules replace disconnected spreadsheets with role-based workflows built around your team."
+              bullets={[
+                'Target Clients: College directors, school principals, hotel operators, and B2B operations leaders.',
+                'Core Deliverables: Fee ledgers, attendance, parent-student portals, Hotel PMS, and multi-tenant SaaS.',
+                'Campus Capabilities: Supports NEP 2020 credit tracking, NAAC reporting, and admissions workflows.',
+                'How to Start: Book an ERP scoping demo or start with a Free SEO Audit for your admissions funnel.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* Modules Grid */}
         <section aria-label="Software and ERP Modules" className="bg-white py-14 sm:py-16">

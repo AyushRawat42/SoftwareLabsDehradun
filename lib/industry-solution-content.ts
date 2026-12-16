@@ -12,6 +12,11 @@ export type IndustrySolutionContent = {
   sector: string;
   target: string;
   description: string;
+  aiSummary: {
+    title: string;
+    summary: string;
+    bullets: string[];
+  };
   challenges: string[];
   technologyApproach: string[];
   solutions: IndustrySolutionItem[];
@@ -69,6 +74,17 @@ export const industrySolutions = {
     target: 'Schools and Colleges',
     description:
       'Digital solutions for education providers, from school and college websites to student-facing portals and connected administrative workflows.',
+    aiSummary: {
+      title: 'Education Digital Solutions Summary',
+      summary:
+        'Software Lab builds high-speed websites, admissions funnels, parent-student portals, and college ERP modules for schools, colleges, and coaching academies in Dehradun and across India. Solutions unify student enquiries, academic records, and family communication.',
+      bullets: [
+        'Target Institutions: K-12 schools, medical and degree colleges, universities, and coaching academies.',
+        'Core Deliverables: Admissions websites, SEO/AEO visibility, parent-student portals, and ERP workflows.',
+        'Verified Proof: SIMS College (98/100 PageSpeed, 252K+ impressions) and Aspire Academy (97/100 mobile speed).',
+        'How to Start: Request a Free SEO Audit or institutional software scoping consultation.',
+      ],
+    },
     challenges: [
       'Admissions, academic and administrative information can be spread across disconnected tools.',
       'Students and families may struggle to find timely updates, forms and relevant information.',
@@ -113,6 +129,17 @@ export const industrySolutions = {
     target: 'Healthcare Organizations',
     description:
       'Plan clear digital experiences and operational software for healthcare organizations, with workflows and information handling scoped to their needs.',
+    aiSummary: {
+      title: 'Healthcare Digital Solutions Summary',
+      summary:
+        'Software Lab develops fast, mobile-first healthcare websites, patient enquiry journeys, and non-clinical operational portals for hospitals, clinics, diagnostic providers, and medical institutes in Dehradun and across India.',
+      bullets: [
+        'Target Organizations: Clinics, hospitals, diagnostic centers, and medical or nursing colleges.',
+        'Core Deliverables: Service/location SEO & AEO pages, patient enquiry funnels, and consent-aware analytics.',
+        'Verified Medical Proof: Engineered the 98/100 PageSpeed Next.js admissions platform for SIMS College.',
+        'How to Start: Book a Free SEO Audit to inspect local search and AI visibility.',
+      ],
+    },
     challenges: [
       'Patients and families may have difficulty finding service, location and contact information.',
       'Appointment or enquiry requests can arrive through disconnected channels.',
@@ -160,6 +187,17 @@ export const industrySolutions = {
     target: 'Businesses and Growing Organizations',
     description:
       'Identify repetitive tasks and disconnected processes, then plan software workflows that improve visibility and reduce avoidable manual coordination.',
+    aiSummary: {
+      title: 'Business Automation Summary',
+      summary:
+        'Software Lab helps growing businesses eliminate repetitive spreadsheet work by building custom operational portals, approval workflows, and CRM/ERP integrations tailored to real team responsibilities and reporting needs.',
+      bullets: [
+        'Target Organizations: Small and medium businesses and enterprises replacing manual coordination.',
+        'Core Deliverables: Role-based portals, task/approval states, CRM pipelines, and searchable records.',
+        'Connected Attribution: Integrates operational workflows with GA4 and conversion measurement.',
+        'How to Start: Map your workflow requirements or start with a Free SEO Audit.',
+      ],
+    },
     challenges: [
       'Disconnected processes and repeated manual work across spreadsheets and tools.',
       'Visitors cannot find key information or take the next step on mobile.',
@@ -207,6 +245,17 @@ export const industrySolutions = {
     target: 'Schools and School Communities',
     description:
       'Plan school-management workflows and family-facing portal experiences around the school’s processes, information and communication needs.',
+    aiSummary: {
+      title: 'School Management Software Summary',
+      summary:
+        'Software Lab builds mobile-first school management software and parent-student portals tailored to K-12 schools in India. Schools replace scattered messaging groups with structured attendance, circular, homework, and fee workflows.',
+      bullets: [
+        'Target Users: School principals, administrators, teachers, parents, and students.',
+        'Core Modules: Daily attendance, official circulars, homework logs, fee ledgers, and report cards.',
+        'Deployment Model: Role-based access and permissions configured around school policies.',
+        'How to Start: Request a school portal consultation or Free SEO Audit for your admissions site.',
+      ],
+    },
     challenges: [
       'Attendance, circulars, homework and fee information may be shared across separate channels.',
       'Families may not have a consistent place to find school updates.',
@@ -254,6 +303,17 @@ export const industrySolutions = {
     target: 'Colleges and Universities',
     description:
       'Plan a college ERP around academic administration, student lifecycle and institutional reporting workflows, with modules scoped to the institution.',
+    aiSummary: {
+      title: 'College ERP Software Summary',
+      summary:
+        'Software Lab engineers modular college ERP platforms for higher-education institutions and universities in India. Systems connect academic administration, examination workflows, student lifecycles, NEP 2020 credit allocation, and NAAC documentation.',
+      bullets: [
+        'Target Institutions: Degree colleges, medical/pharmacy institutes, and multi-campus universities.',
+        'Core Modules: Student lifecycle, academic administration, NEP 2020 credits, and NAAC reporting.',
+        'Admissions Pairing: Connects seamlessly with fast 98/100 PageSpeed Next.js admissions websites.',
+        'How to Start: Schedule an institutional ERP consultation or request a Free SEO Audit.',
+      ],
+    },
     challenges: [
       'Academic, examination and student records can be distributed across departments.',
       'Students and staff may need multiple systems to complete routine tasks.',

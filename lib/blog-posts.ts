@@ -29,6 +29,10 @@ export type BlogPost = {
   updatedAt?: string;
   readTime?: string;
   author: string;
+  takeaways: {
+    summary: string;
+    bullets: string[];
+  };
   sections: BlogSection[];
   faqs: Array<{ question: string; answer: string }>;
   relatedLinks: Array<{ href: string; label: string; context: string }>;
@@ -60,6 +64,15 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2026-12-08',
     readTime: '6 min read',
     author: 'Ayush Rawat',
+    takeaways: {
+      summary:
+        'Form-only tracking misses mobile visitors who inquire via WhatsApp taps or direct tel: phone calls, distorting Google Ads and Meta optimization. Firing GTM events only on HTTP 200 API responses alongside Enhanced Conversions and deduplicated Meta CAPI recovers full-funnel attribution.',
+      bullets: [
+        'Track confirmed HTTP 200 web form submissions via dataLayer.push({ event: "generate_lead" }), never raw submit clicks.',
+        'Capture tel: and wa.me clicks in Google Tag Manager with link_location context and Google Ads "One" conversion counting.',
+        'Pair browser Meta Pixel with server-side Meta CAPI using a shared event_id to prevent double-counting.',
+      ],
+    },
     faqs: [
       {
         question: 'Can GA4 and GTM track WhatsApp button clicks and phone calls without a thank-you page?',
@@ -223,6 +236,15 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     publishedAt: '2026-12-08',
     author: 'Ayush Rawat',
+    takeaways: {
+      summary:
+        'Heavy WordPress themes and plugins slow mobile LCP and INP, causing paid-ad and search visitors to bounce before inquiry forms load. Migrating to Next.js App Router on Vercel preserves existing search equity via 1-to-1 301 redirects while lifting mobile speed and technical SEO.',
+      bullets: [
+        'Export every Google Search Console URL and map permanent 301 redirects in next.config.ts before launch.',
+        'Rebuild pages with semantic HTML, deterministic canonicals, single H1 hierarchy, and WebP next/image optimization.',
+        'Verify GA4, GTM, tel:, and WhatsApp conversion parity before switching DNS so attribution stays intact.',
+      ],
+    },
     faqs: [
       {
         question: 'Will migrating from WordPress to Next.js hurt our existing Google rankings?',
@@ -307,6 +329,15 @@ export const BLOG_POSTS: BlogPost[] = [
       'A practical comparison of Next.js and WordPress for colleges and businesses—covering performance, technical SEO, editing workflows, and long-term cost.',
     publishedAt: '2025-01-15',
     author: 'Ayush Rawat',
+    takeaways: {
+      summary:
+        'Choosing between Next.js and WordPress depends on who publishes content, required system integrations, and total lifecycle maintenance rather than framework hype alone. WordPress suits editorial-heavy teams, while Next.js fits custom institutional portals and speed-critical lead funnels.',
+      bullets: [
+        'Evaluate editorial workflows alongside hosting, security updates, performance, and long-term maintenance costs.',
+        'WordPress fits teams relying on a familiar CMS editorial interface for frequent content publishing.',
+        'Next.js fits customized digital experiences, interactive portals, and high-speed application architectures.',
+      ],
+    },
     faqs: [
       { question: 'When is WordPress a good fit?', answer: 'WordPress can fit teams that value a familiar editorial workflow and need to publish or manage content regularly. The publishing requirements and maintenance needs should guide the decision.' },
       { question: 'When should a team consider Next.js?', answer: 'Next.js can be a fit for customized digital experiences and application-like features. Consider content editing, integrations, hosting and ongoing ownership alongside the framework.' },
@@ -374,6 +405,15 @@ export const BLOG_POSTS: BlogPost[] = [
       'How colleges, clinics, and hospitals align local SEO, high-intent landing pages, and Google Ads conversion tracking to generate more daily enquiries.',
     publishedAt: '2025-02-12',
     author: 'Ayush Rawat',
+    takeaways: {
+      summary:
+        'Education and healthcare organizations generate more qualified inquiries when search intent matches dedicated program or service landing pages instead of a generic homepage. Pairing clear mobile contact pathways with validated form and call tracking reveals which campaigns drive real enquiries.',
+      bullets: [
+        'Keep program, service, eligibility, and contact details accessible on both mobile and desktop.',
+        'Route organic SEO and paid ad clicks directly to intent-matched landing pages.',
+        'Measure completed forms and tracked calls alongside lead quality rather than raw click volume.',
+      ],
+    },
     faqs: [
       { question: 'Why should landing pages match search intent?', answer: 'A relevant landing page helps visitors find information related to their search and understand the next step, instead of forcing every visitor through a generic homepage.' },
       { question: 'Which enquiry actions should be measured?', answer: 'Define meaningful actions such as a completed form or tracked call, then validate event collection and review lead quality alongside campaign cost.' },
@@ -442,6 +482,15 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: '2025-03-10',
     updatedAt: '2026-12-08',
     author: 'Ayush Rawat',
+    takeaways: {
+      summary:
+        'Default browser pixels lose B2B and institutional leads to ad blockers, iOS Safari ITP, single-page form transitions, and untracked phone or WhatsApp clicks. A deterministic GTM dataLayer paired with Google Ads Enhanced Conversions and deduplicated Meta CAPI fixes attribution gaps.',
+      bullets: [
+        'Push generate_lead to dataLayer only after a verified HTTP 200 form response, and track tel: / wa.me clicks separately.',
+        'Hash first-party email and phone fields with SHA-256 via Google Ads Enhanced Conversions.',
+        'Deduplicate browser Pixel and server-side Meta CAPI events with a shared event_id and verify in DebugView.',
+      ],
+    },
     faqs: [
       {
         question: 'Why are my Google Ads and Meta Ads showing fewer conversions than our CRM?',

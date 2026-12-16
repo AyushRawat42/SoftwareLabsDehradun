@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CheckCircle2, GraduationCap, HeartPulse, Hospital } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -39,6 +40,22 @@ export default function EducationHealthcarePage() {
             { label: 'Education & Healthcare' },
           ]}
         />
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="Education & Healthcare Growth Overview"
+              summary="Software Lab helps college directors, school principals, and clinic founders capture daily student and patient inquiries through SEO, Answer Engine Optimization (AEO), fast Next.js admissions websites, verified call and WhatsApp conversion tracking, and institutional ERP portals."
+              bullets={[
+                'Admissions & OPD Portals: Mobile-first Next.js websites built for fast inquiry capture.',
+                'Attribution Setup: GA4, GTM, and Meta CAPI tracking for calls, WhatsApp taps, and forms.',
+                'Verified Education Proof: SIMS College (252K+ impressions, 98/100 speed) & Aspire Academy (20+ Google calls, 20+ enquiries).',
+                'How to Start: Begin with a Free SEO Audit to benchmark search and AI visibility.',
+              ]}
+            />
+          </div>
+        </div>
 
         <section aria-label="Institutional and Healthcare Decision-Maker Solutions" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -7,6 +7,11 @@ export type ServiceContent = {
   path: `/services/${string}`;
   name: string;
   description: string;
+  aiSummary: {
+    title: string;
+    summary: string;
+    bullets: string[];
+  };
   audience: string[];
   definition: string;
   problems: Array<{ problem: string; solution: string }>;
@@ -28,6 +33,17 @@ export const services = {
     name: 'Web Development',
     description:
       'Plan and build responsive websites and web applications for organizations that need clear customer journeys, maintainable software and a strong technical foundation.',
+    aiSummary: {
+      title: 'Web Development Summary',
+      summary:
+        'Software Lab builds custom Next.js, React, and TypeScript websites for colleges, clinics, and businesses in Dehradun and across India. Every build focuses on sub-second mobile Core Web Vitals, clean technical SEO, and clear lead-capture pathways.',
+      bullets: [
+        'Target Clients: Colleges, healthcare clinics, coaching academies, and B2B service brands.',
+        'Core Deliverables: Custom Next.js frontend, WebP speed optimization, JSON-LD schema, and 301 redirect mapping.',
+        'Verified Proof: SIMS College achieved 98/100 PageSpeed and Aspire Academy achieved 97/100 mobile speed.',
+        'How to Start: Request a Free SEO Audit or fixed-scope migration review.',
+      ],
+    },
     audience: ['Businesses and professional services', 'Schools, colleges and universities', 'Healthcare organizations', 'Teams building portals or web products'],
     definition:
       'Web development is the design and implementation of websites and browser-based applications, including their content structure, user interface, integrations and technical foundations.',
@@ -64,6 +80,17 @@ export const services = {
     name: 'Custom Software Development',
     description:
       'Build software around the organization’s real processes when disconnected tools, manual work or off-the-shelf limitations get in the way.',
+    aiSummary: {
+      title: 'Custom Software Summary',
+      summary:
+        'Software Lab designs and engineers bespoke web software, Hotel Property Management Systems (PMS), and internal operational portals for businesses and institutions replacing manual spreadsheets. Every system is scoped around real staff roles, approvals, and reporting workflows.',
+      bullets: [
+        'Target Clients: Hospitality operators, educational institutions, and growing B2B organizations.',
+        'Core Deliverables: Role-based portals, automated approvals, API integrations, and searchable records.',
+        'Technical Stack: Next.js, React, TypeScript, Tailwind CSS, and REST/Web APIs.',
+        'How to Start: Share workflow requirements for a scoped proposal or start with a Free SEO Audit.',
+      ],
+    },
     audience: ['Businesses with specialized workflows', 'Education providers managing complex operations', 'Teams replacing spreadsheet-based processes', 'Organizations connecting existing systems'],
     definition:
       'Custom software development is the process of specifying, designing, building and supporting software tailored to an organization’s users, workflows and requirements.',
@@ -100,6 +127,17 @@ export const services = {
     name: 'ERP Development',
     description:
       'Plan ERP software that connects core organizational records and processes, with modules selected to fit the institution or business.',
+    aiSummary: {
+      title: 'ERP Development Summary',
+      summary:
+        'Software Lab builds modular ERP platforms for schools, colleges, universities, and growing businesses across India. Systems unify admissions, student records, attendance, fee ledgers, and institutional reporting into one role-based web portal.',
+      bullets: [
+        'Target Clients: Schools, higher-education colleges, universities, and multi-team businesses.',
+        'Core Deliverables: Admissions, attendance, fee management, academic tracking, and exportable reports.',
+        'Deployed Architecture: University ERP supporting NEP 2020/NAAC workflows and K-12 parent-student portals.',
+        'How to Start: Book an ERP scoping call or request a Free SEO Audit for your admissions portal.',
+      ],
+    },
     audience: ['Schools and colleges', 'Universities and education groups', 'Growing businesses', 'Organizations consolidating operational data'],
     definition:
       'ERP development brings selected operational functions into a coordinated system with shared records, permissions and reporting.',
@@ -136,6 +174,17 @@ export const services = {
     name: 'CRM Development',
     description:
       'Organize leads, customer records and sales follow-up with CRM workflows designed for the team’s actual enquiry and relationship process.',
+    aiSummary: {
+      title: 'CRM Development Summary',
+      summary:
+        'Software Lab builds custom CRM systems for admissions desks, sales teams, and service businesses whose enquiries arrive across web forms, phone calls, and WhatsApp. Every pipeline maps lead ownership, follow-up stages, and source attribution.',
+      bullets: [
+        'Target Clients: College admissions teams, coaching academies, clinics, and B2B sales teams.',
+        'Core Deliverables: Lead intake pipelines, WhatsApp routing, follow-up tasks, and source reporting.',
+        'Proven Patterns: Powers structured counselor inquiry routing for SIMS College and Aspire Academy.',
+        'How to Start: Request a custom CRM scope review or start with a Free SEO Audit.',
+      ],
+    },
     audience: ['Sales and service teams', 'Education admissions teams', 'Small and medium businesses', 'Organizations tracking enquiries across channels'],
     definition:
       'CRM development creates or adapts software for managing lead and customer records, communications, follow-up tasks and sales or service pipeline stages.',
@@ -172,6 +221,17 @@ export const services = {
     name: 'SaaS Development',
     description:
       'Design and build subscription software for organizations that plan to deliver a web product to multiple customer accounts.',
+    aiSummary: {
+      title: 'SaaS Development Summary',
+      summary:
+        'Software Lab architects and builds multi-tenant SaaS web applications for founders and businesses turning internal tools into subscription software. Projects start with MVP scoping, tenant data isolation, and role-based access control.',
+      bullets: [
+        'Target Clients: SaaS founders, B2B product teams, and organizations productizing internal portals.',
+        'Core Deliverables: Multi-tenant auth, subscription entitlement workflows, admin dashboards, and APIs.',
+        'Technical Stack: Next.js, React, TypeScript, Tailwind CSS, and PostgreSQL-backed APIs.',
+        'How to Start: Scope your first testable MVP release or request a Free SEO Audit.',
+      ],
+    },
     audience: ['Founders validating a software product', 'Businesses productizing internal tools', 'Teams planning a subscription web application', 'Organizations needing a hosted customer portal'],
     definition:
       'Software as a Service (SaaS) is software accessed as a hosted service, typically through a browser, with product operation and customer access managed by the provider.',
@@ -208,6 +268,17 @@ export const services = {
     name: 'SEO & AI Search (AEO) Services',
     description:
       'Dominate traditional Google Search, Maps, and AI answer engines (ChatGPT, Perplexity, Google AI Overviews) with technical SEO, Answer Engine Optimization (AEO), and local search strategy.',
+    aiSummary: {
+      title: 'SEO & AEO Services Summary',
+      summary:
+        'Software Lab provides dedicated SEO and Answer Engine Optimization (AEO) services for colleges, clinics, academies, and businesses in Dehradun and across India. We optimize technical crawlability, Google Business Profiles, and JSON-LD entities so search engines and AI assistants recommend your brand.',
+      bullets: [
+        'Core Deliverables: AEO entity structuring, Google Maps Top 3 optimization, and buyer-intent content.',
+        'Verified SIMS College Proof: 252K+ organic impressions, 2,776 clicks, and Avg. Position 2.3 in 6 months.',
+        'Verified Aspire Academy Proof: 20+ direct Google calls and 20+ website enquiries.',
+        'How to Start: Request a Free SEO Audit—no 12-month lock-in contracts.',
+      ],
+    },
     audience: ['Dehradun colleges, clinics and academies', 'Businesses seeking organic local leads', 'Education and healthcare organizations', 'Teams improving an existing website'],
     definition:
       'Search Engine Optimization (SEO) and Answer Engine Optimization (AEO) improve your website’s technical structure, entity authority, and local signals so both search engines and AI assistants recommend your brand.',
@@ -244,6 +315,17 @@ export const services = {
     name: 'Google Ads Management',
     description:
       'Flat monthly Google Ads and Performance Max retainers focused on qualified local and pan-India inquiries—with aligned landing pages, zero percentage-of-spend markup, and verified lead tracking.',
+    aiSummary: {
+      title: 'Google Ads Management Summary',
+      summary:
+        'Software Lab manages Google Search and Performance Max campaigns on flat monthly retainers for colleges, clinics, and businesses. Unlike percentage-of-spend agencies, 100% of your media budget goes directly to Google while we align ads with fast landing pages and verified lead tracking.',
+      bullets: [
+        'Target Clients: Institutions and local businesses seeking immediate qualified search inquiries.',
+        'Core Deliverables: Search & PMax campaign management, negative-keyword hygiene, and Enhanced Conversions.',
+        'Pricing Model: Transparent flat monthly fee with zero percentage-of-ad-spend commission.',
+        'How to Start: Request a Free SEO Audit or 15-minute Google Ads review.',
+      ],
+    },
     audience: ['Businesses seeking immediate paid search enquiries', 'Education providers promoting admissions', 'Healthcare organizations advertising services', 'Teams that need clearer lead attribution'],
     definition:
       'Google Ads management covers campaign planning, Search and Performance Max execution, negative-keyword hygiene, landing-page alignment, and validated conversion tracking tied to calls, WhatsApp, and form leads.',
@@ -280,6 +362,17 @@ export const services = {
     name: 'Analytics & Conversion Tracking',
     description:
       'Implement and validate analytics events that help teams understand how visitors use a site and which actions support their goals.',
+    aiSummary: {
+      title: 'Analytics & Tracking Summary',
+      summary:
+        'Software Lab implements and audits GA4 key events, Google Tag Manager dataLayers, and deduplicated Meta Pixel / Conversions API tracking for businesses and educational institutions. Every confirmed form, phone call, and WhatsApp tap is verified in debug diagnostics.',
+      bullets: [
+        'Target Clients: Marketing teams, ad buyers, colleges, and clinics running paid or organic campaigns.',
+        'Core Deliverables: GTM event contracts, GA4 key events, tel:/WhatsApp click tracking, and QA docs.',
+        'Attribution Focus: Prevents duplicate counts and tracks confirmed HTTP 200 form submissions.',
+        'How to Start: Book a tracking diagnostic or request a Free SEO Audit.',
+      ],
+    },
     audience: ['Marketing and growth teams', 'Businesses running paid campaigns', 'Education providers tracking admissions enquiries', 'Organizations checking existing analytics'],
     definition:
       'Analytics and conversion tracking defines, implements and tests measurement events so interactions such as enquiries can be interpreted consistently in analytics and advertising platforms.',

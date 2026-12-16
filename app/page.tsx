@@ -9,6 +9,7 @@ import {
   TrendingUp,
   ZapOff,
 } from 'lucide-react';
+import AiSummary from '@/components/AiSummary';
 import AuditRequestForm from '@/components/AuditRequestForm';
 import BlindspotVisual from '@/components/home/BlindspotVisual';
 import HeroVisibilityVisual from '@/components/home/HeroVisibilityVisual';
@@ -107,6 +108,22 @@ export default function HomePage() {
             <HeroVisibilityVisual />
           </div>
         </section>
+
+        {/* Quick Summary (SSR AEO Block) */}
+        <div className="bg-white pt-10 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <AiSummary
+              title="What Software Lab Does"
+              summary="Software Lab is a dedicated SEO and Answer Engine Optimization (AEO) agency in Dehradun, Uttarakhand. The agency helps colleges, clinics, coaching academies, and local businesses rank in Google Search and Google Maps Top 3 while earning brand citations across ChatGPT, Perplexity, and Google AI Overviews."
+              bullets={[
+                'Core Services: Answer Engine Optimization (AEO), Local SEO & Google Maps domination, and buyer-intent organic content.',
+                'Verified SIMS College Proof: 252K+ organic impressions, 2,776 clicks (89% mobile), Avg. Position 2.3, and 839 Top-10 queries in 6 months.',
+                'Verified Aspire Academy Proof: 20+ direct Google calls and 20+ website enquiries backed by a 97/100 mobile speed build.',
+                'Engagement Model: Month-to-month terms with zero 12-month lock-in contracts; start with a Free SEO Audit.',
+              ]}
+            />
+          </div>
+        </div>
 
         {/* 2. The Problem — "The AI Blindspot" (White #FFFFFF, Reference 2-Column Pill-Frame Layout) */}
         <section aria-labelledby="problem-heading" className="bg-white py-16 sm:py-20">
