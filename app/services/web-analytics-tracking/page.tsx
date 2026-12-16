@@ -1,15 +1,8 @@
 import Link from 'next/link';
-import {
-  Activity,
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  ExternalLink,
-  MessageSquare,
-  Phone,
-  Server,
-} from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
+import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ExternalLink, Server } from 'lucide-react';
+import AuditCtaBand from '@/components/ui/AuditCtaBand';
+import InnerPageHero from '@/components/ui/InnerPageHero';
+import SectionBadge from '@/components/ui/SectionBadge';
 import FAQAccordion from '@/components/FAQAccordion';
 import {
   BreadcrumbJsonLd,
@@ -65,308 +58,223 @@ export default function WebAnalyticsTrackingPage() {
       <JsonLd data={createFAQStructuredData(trackingFaqs)} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
-      <PageContainer>
-        {/* Hero */}
-        <section className="text-left">
-          <nav aria-label="Breadcrumbs" className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#10A5B5]">Home</Link>
-            <span>/</span>
-            <span className="font-semibold text-[#0F2D54]">Conversion Tracking Setup</span>
-          </nav>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            GA4 · Google Tag Manager · Meta CAPI · India &amp; Global
-          </div>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Fix Broken Attribution: Track Every Form, Call &amp; WhatsApp Lead Accurately
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Stop wasting ad budget on blind data. Software Lab sets up clean GA4 key events, Google Tag Manager dataLayers, Google Ads Enhanced Conversions, and deduplicated server-side Meta Conversions API—built to integrate with{' '}
-            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              technical SEO &amp; Google Ads retainers
-            </Link>{' '}
-            and{' '}
-            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              custom Next.js web applications
-            </Link>
-            .
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Link
-              href="/contact?service=tracking-setup"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-            >
-              Book Free 15-Min Tracking Audit <ArrowRight className="size-3.5" />
-            </Link>
-            <Link
-              href="/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5] sm:text-sm"
-            >
-              Read GA4 &amp; Meta CAPI Setup Guide
-            </Link>
-          </div>
-        </section>
+      <main className="overflow-x-clip bg-white text-[#0F172A]">
+        <InnerPageHero
+          title="Fix Broken Attribution: Track Every Form, Call & WhatsApp Lead Accurately"
+          description="Stop wasting ad budget on blind data. Software Lab sets up clean GA4 key events, Google Tag Manager dataLayers, Google Ads Enhanced Conversions, and deduplicated server-side Meta Conversions API—built to integrate with technical SEO, Google Ads, and fast Next.js websites."
+          primaryCta={{ label: 'Book Free 15-Min Tracking Audit', href: '/contact?service=tracking-setup' }}
+          secondaryCta={{ label: 'Read GA4 & Meta CAPI Guide', href: '/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation' }}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Services', href: '/services' },
+            { label: 'Conversion Tracking Setup' },
+          ]}
+        />
 
-        {/* Two Productized Engagement Tiers */}
-        <section aria-labelledby="tracking-tiers-heading" className="my-6">
-          <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0d8592]">
-              Productized Engagement Tiers
-            </p>
-            <h2 id="tracking-tiers-heading" className="mt-1 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
+        {/* Engagement Tiers */}
+        <section aria-labelledby="tracking-tiers-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Productized Engagement Tiers</SectionBadge>
+            <h2 id="tracking-tiers-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Fixed-Scope Tracking Implementation &amp; Attribution Retainers
             </h2>
-          </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Tier 1 */}
-            <article className="flex flex-col justify-between rounded-xl border-2 border-[#10A5B5]/50 bg-white p-5 shadow-xs transition-all hover:border-[#10A5B5] hover:shadow-md sm:p-6">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10A5B5]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0d8592]">
-                    <Server className="size-3.5" />
-                    Tier 1 · Fixed-Scope Sprint
-                  </span>
-                  <span className="text-xs font-semibold text-[#0F2D54]">Complete Setup</span>
+            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <article className="flex flex-col justify-between rounded-2xl border-2 border-blue-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-400 sm:p-8">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">
+                      <Server className="size-3.5" />
+                      Tier 1 · Fixed-Scope Sprint
+                    </span>
+                    <span className="text-xs font-semibold text-[#0F172A]">Complete Setup</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+                    Complete GA4 + GTM + Meta CAPI Setup
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569] sm:text-base">
+                    End-to-end instrumentation for B2B, education, and healthcare lead funnels—deployed cleanly and QA-verified before handoff.
+                  </p>
+                  <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm text-[#0F172A]">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Clean GTM container &amp; deterministic dataLayer event contract</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>GA4 key events for multi-step forms, phone calls &amp; WhatsApp taps</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Google Ads Enhanced Conversions with hashed first-party signals</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Server-side Facebook Conversions API (Meta CAPI) deduplication</span>
+                    </li>
+                  </ul>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-[#0F2D54] sm:text-xl">
-                  Complete GA4 + GTM + Meta CAPI Setup
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  End-to-end instrumentation for B2B, education, and healthcare lead funnels—deployed cleanly and QA-verified before handoff.
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700 sm:text-sm">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Clean GTM container &amp; deterministic dataLayer event contract</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>GA4 key events for multi-step forms, phone calls &amp; WhatsApp taps</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Google Ads Enhanced Conversions with hashed first-party signals</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Server-side Facebook Conversions API (Meta CAPI) deduplication</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-5 pt-4 border-t border-slate-100">
-                <Link
-                  href="/contact?service=tracking-setup"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2D54] hover:text-[#0d8592] sm:text-sm"
-                >
-                  Book the Fixed-Scope Tracking Sprint <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
-            </article>
-
-            {/* Tier 2 */}
-            <article className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#0F2D54]/50 hover:shadow-md sm:p-6">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0F2D54]/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#0F2D54]">
-                    <BarChart3 className="size-3.5" />
-                    Tier 2 · Flat Monthly Retainer
-                  </span>
-                  <span className="text-xs font-semibold text-slate-600">Ongoing Diagnostics</span>
+                <div className="mt-6 border-t border-slate-200 pt-5">
+                  <Link
+                    href="/contact?service=tracking-setup"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                  >
+                    <span>Book the Fixed-Scope Tracking Sprint</span>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
                 </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-[#0F2D54] sm:text-xl">
-                  Ongoing Attribution &amp; Funnel Diagnostics Retainer
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  Continuous measurement governance so new landing pages, ad campaigns, and CRM workflows never break your conversion reporting.
-                </p>
-                <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700 sm:text-sm">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Monthly GTM tag audits &amp; duplicate-event regression checks</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Landing-page funnel drop-off analysis across mobile &amp; desktop</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>CRM / admissions inquiry &amp; ad-platform lead reconciliation</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-                    <span>Consent Mode v2 &amp; Looker Studio executive attribution views</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                <Link
-                  href="/contact?service=tracking-setup"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2D54] hover:text-[#0d8592] sm:text-sm"
-                >
-                  Inquire About Tracking Retainer <ArrowRight className="size-3.5" />
-                </Link>
-                <Link
-                  href="/services/seo-digital-marketing"
-                  className="text-xs font-medium text-slate-600 hover:text-[#0F2D54]"
-                >
-                  Pair With SEO &amp; Ads →
-                </Link>
-              </div>
-            </article>
-          </div>
-        </section>
+              </article>
 
-        {/* Mid-Page Audit CTA */}
-        <section
-          aria-label="Free Conversion Tracking Audit"
-          className="my-6 rounded-xl border-2 border-[#10A5B5]/40 bg-gradient-to-br from-[#0F2D54] to-[#0A1729] p-5 text-white shadow-sm sm:p-6"
-        >
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#8de4e9]">
-                Free 15-Minute Tracking Audit
-              </p>
-              <p className="mt-1 font-display text-lg font-bold sm:text-xl">
-                Seeing inflated conversions or missing WhatsApp &amp; phone leads in GA4?
-              </p>
-              <p className="mt-1 max-w-2xl text-xs text-slate-200 sm:text-sm">
-                We will inspect your live GTM container, GA4 Key Events, Google Ads Enhanced Conversions, and Meta CAPI deduplication in 15 minutes.
-              </p>
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-colors hover:border-blue-300 sm:p-8">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F8FAFC] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                      <BarChart3 className="size-3.5 text-[#2563EB]" />
+                      Tier 2 · Flat Monthly Retainer
+                    </span>
+                    <span className="text-xs font-semibold text-[#475569]">Ongoing Diagnostics</span>
+                  </div>
+                  <h3 className="mt-4 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+                    Ongoing Attribution &amp; Funnel Diagnostics Retainer
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569] sm:text-base">
+                    Continuous measurement governance so new landing pages, ad campaigns, and CRM workflows never break your conversion reporting.
+                  </p>
+                  <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5 text-sm text-[#0F172A]">
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Monthly GTM tag audits &amp; duplicate-event regression checks</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Landing-page funnel drop-off analysis across mobile &amp; desktop</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>CRM / admissions inquiry &amp; ad-platform lead reconciliation</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                      <span>Consent Mode v2 &amp; Looker Studio executive attribution views</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+                  <Link
+                    href="/contact?service=tracking-setup"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                  >
+                    <span>Inquire About Tracking Retainer</span>
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                  <Link
+                    href="/services/seo-digital-marketing"
+                    className="text-xs font-semibold text-[#475569] hover:text-[#2563EB]"
+                  >
+                    Pair With SEO &amp; Ads →
+                  </Link>
+                </div>
+              </article>
             </div>
-            <Link
-              href="/contact?service=tracking-setup"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[#10A5B5] px-4 py-2.5 text-xs font-semibold text-[#082c19] transition-colors hover:bg-[#19b7c8] sm:text-sm"
-            >
-              Book 15-Min Tracking Audit <ArrowRight className="size-3.5" />
-            </Link>
           </div>
         </section>
 
         {/* Proof Block */}
-        <section
-          aria-labelledby="tracking-proof-heading"
-          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-        >
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-                <Activity className="size-3.5" />
-                Production Deployments
+        <section aria-labelledby="tracking-proof-heading" className="border-y border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <SectionBadge>
+                  <Activity className="size-3.5" />
+                  Production Deployments
+                </SectionBadge>
+                <h2 id="tracking-proof-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                  End-to-End GTM, GA4 &amp; Lead Funnel Implementations
+                </h2>
               </div>
-              <h2
-                id="tracking-proof-heading"
-                className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
-              >
-                End-to-End GTM, GA4 &amp; Lead Funnel Implementations
-              </h2>
-            </div>
-            <Link href="/work" className="text-xs font-semibold text-[#0F2D54] hover:text-[#0d8592] sm:text-sm">
-              Explore portfolio →
-            </Link>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            <article className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-base font-bold text-[#0F2D54]">
-                  <Link href="/case-studies/sims-college" className="hover:text-[#0d8592]">
-                    Sushila Institute of Medical Sciences (SIMS)
-                  </Link>
-                </h3>
-                <a
-                  href="https://sims.college/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#0F2D54]"
-                >
-                  www.sims.college <ExternalLink className="size-3" />
-                </a>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Full GTM, GA4, Google Search Console, and Google Ads conversion tracking deployed natively alongside the Next.js App Router admissions funnel.
-              </p>
-            </article>
-
-            <article className="rounded-lg border border-slate-200 bg-slate-50 p-4 sm:p-5">
-              <h3 className="font-display text-base font-bold text-[#0F2D54]">
-                Mahadevi College of Pharmacy
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Custom Next.js lead funnel wired with GTM, GA4, and Search Console verification so every prospective student inquiry is captured cleanly.
-              </p>
-            </article>
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-xs font-semibold">
-            <Link
-              href="/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation"
-              className="text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]"
-            >
-              Read our complete GA4, GTM &amp; Meta CAPI Setup Guide →
-            </Link>
-            <Link href="/contact?service=tracking-setup" className="text-[#0d8592] hover:underline">
-              Schedule Tracking Audit
-            </Link>
-          </div>
-        </section>
-
-        {/* FAQs + Cross-Links */}
-        <section aria-labelledby="tracking-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <h2 id="tracking-faq-heading" className="mb-4 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-            Conversion Tracking &amp; Attribution FAQs
-          </h2>
-          <FAQAccordion faqs={trackingFaqs} />
-          <p className="mt-5 border-t border-slate-100 pt-4 text-xs text-slate-600 sm:text-sm">
-            Combine clean attribution with{' '}
-            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-              technical SEO &amp; Google Ads retainers
-            </Link>{' '}
-            and{' '}
-            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-              fast Next.js lead-gen websites
-            </Link>
-            .
-          </p>
-        </section>
-
-        {/* Bottom CTA Banner */}
-        <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Fix broken conversion tracking before spending another rupee on ads
-              </p>
-              <p className="text-xs text-slate-600 sm:text-sm">
-                Book a free 15-minute audit of your GA4, GTM, and Meta CAPI implementation.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/contact?service=tracking-setup"
-                className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-              >
-                Free 15-Min Tracking Audit <ArrowRight className="ml-1.5 size-3.5" />
+              <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+                <span>Explore portfolio</span>
+                <ArrowUpRight className="size-4" />
               </Link>
-              <a
-                href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20need%20help%20with%20GA4,%20GTM%20and%20Meta%20CAPI%20tracking."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-slate-100 sm:text-sm"
-              >
-                <MessageSquare className="size-3.5 text-[#25D366]" />
-                WhatsApp
-              </a>
-              <a
-                href="tel:+919870871386"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0F2D54] sm:text-sm ml-1"
-              >
-                <Phone className="size-3.5 text-[#10A5B5]" />
-                +91 98708 71386
-              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                      Sushila Institute of Medical Sciences (SIMS)
+                    </Link>
+                  </h3>
+                  <a
+                    href="https://sims.college/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#2563EB]"
+                  >
+                    www.sims.college <ExternalLink className="size-3" />
+                  </a>
+                </div>
+                <p className="mt-2.5 text-sm leading-6 text-[#475569]">
+                  Full GTM, GA4, Google Search Console, and Google Ads conversion tracking deployed natively alongside the Next.js App Router admissions funnel.
+                </p>
+              </article>
+
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                  Mahadevi College of Pharmacy
+                </h3>
+                <p className="mt-2.5 text-sm leading-6 text-[#475569]">
+                  Custom Next.js lead funnel wired with GTM, GA4, and Search Console verification so every prospective student inquiry is captured cleanly.
+                </p>
+              </article>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-semibold">
+              <Link href="/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation" className="text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                Read our complete GA4, GTM &amp; Meta CAPI Setup Guide →
+              </Link>
+              <Link href="/contact?service=tracking-setup" className="text-[#475569] hover:text-[#2563EB]">
+                Schedule Tracking Audit →
+              </Link>
             </div>
           </div>
         </section>
-      </PageContainer>
+
+        {/* FAQs */}
+        <section aria-labelledby="tracking-faq-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+              <SectionBadge>FAQs</SectionBadge>
+              <h2 id="tracking-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Conversion Tracking &amp; Attribution FAQs
+              </h2>
+              <FAQAccordion faqs={trackingFaqs} />
+              <p className="mt-6 border-t border-slate-200 pt-4 text-sm text-[#475569]">
+                Combine clean attribution with{' '}
+                <Link href="/services/seo-digital-marketing" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  technical SEO &amp; Google Ads retainers
+                </Link>{' '}
+                and{' '}
+                <Link href="/services/web-development" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  fast Next.js lead-gen websites
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <AuditCtaBand
+          badge="Free Tracking & AI Audit"
+          title="Seeing inflated conversions or missing WhatsApp & phone leads in GA4?"
+          description="Request a free 3-minute AI Visibility audit or book a 15-minute inspection of your GTM container and Meta CAPI deduplication."
+          primaryLabel="Free SEO Audit"
+          primaryHref="/#audit-form"
+          secondaryLabel="Book 15-Min Tracking Audit"
+          secondaryHref="/contact?service=tracking-setup"
+        />
+      </main>
     </>
   );
 }

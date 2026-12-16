@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   Activity,
-  ArrowRight,
+  ArrowUpRight,
   Bot,
   Building2,
   Code2,
@@ -11,7 +11,9 @@ import {
   Search,
   Target,
 } from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
+import AuditCtaBand from '@/components/ui/AuditCtaBand';
+import InnerPageHero from '@/components/ui/InnerPageHero';
+import SectionBadge from '@/components/ui/SectionBadge';
 import { BreadcrumbJsonLd, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
 import { createMetadata, SITE_URL } from '@/lib/seo-config';
 
@@ -109,130 +111,145 @@ export default function ServicesHubPage() {
       <JsonLd data={collectionSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
-      <PageContainer>
-        <section className="text-left">
-          <nav aria-label="Breadcrumbs" className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#10A5B5]">Home</Link>
-            <span>/</span>
-            <span className="font-semibold text-[#0F2D54]">All Capabilities</span>
-          </nav>
-          <span className="inline-flex items-center rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Full Capability Directory · Dehradun &amp; Pan-India
-          </span>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl lg:text-5xl">
-            SEO, AI Search (AEO) &amp; Engineering Capabilities
-          </h1>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Our flagship focus is helping Dehradun colleges, clinics, and academies capture high-intent leads through SEO &amp; Answer Engine Optimization (AEO). Below is our complete directory of search, paid acquisition, analytics, and custom software engineering services.
-          </p>
-        </section>
+      <main className="overflow-x-clip bg-white text-[#0F172A]">
+        <InnerPageHero
+          title="SEO, AI Search (AEO) & Engineering Capabilities"
+          description="Our flagship focus is helping Dehradun colleges, clinics, and academies capture high-intent leads through SEO & Answer Engine Optimization (AEO). Explore our complete directory of search, paid acquisition, analytics, and custom software engineering services."
+          primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
+          secondaryCta={{ label: 'Explore Deployed Work', href: '/work' }}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'All Capabilities' },
+          ]}
+        />
 
-        <section aria-labelledby="growth-capabilities-heading" className="my-8">
-          <h2 id="growth-capabilities-heading" className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
-            SEO, AI Search (AEO) &amp; Performance Marketing
-          </h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {coreGrowthCapabilities.map(({ title, description, href, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#10A5B5] hover:shadow-md"
-              >
-                <div>
-                  <Icon aria-hidden="true" className="size-6 text-[#0d8592]" />
-                  <h3 className="mt-3 font-display text-base font-bold text-[#0F172A] group-hover:text-[#0d8592]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">{description}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F2D54]">
-                  Explore <ArrowRight aria-hidden="true" className="size-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="engineering-capabilities-heading" className="my-8">
-          <h2 id="engineering-capabilities-heading" className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
-            Next.js Web Development, Custom Software &amp; ERP Engineering
-          </h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {engineeringCapabilities.map(({ title, description, href, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#10A5B5] hover:shadow-md"
-              >
-                <div>
-                  <Icon aria-hidden="true" className="size-6 text-[#0F2D54]" />
-                  <h3 className="mt-3 font-display text-base font-bold text-[#0F172A] group-hover:text-[#0d8592]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">{description}</p>
-                </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F2D54]">
-                  Explore <ArrowRight aria-hidden="true" className="size-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-slate-600">
-            <Link href="/services/custom-software-erp" className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 hover:border-[#10A5B5] hover:text-[#0F2D54]">
-              Institutional ERP &amp; Hotel PMS Overview →
-            </Link>
-            <Link href="/services/saas-development" className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 hover:border-[#10A5B5] hover:text-[#0F2D54]">
-              Multi-Tenant SaaS Development →
-            </Link>
-            <Link href="/services/seo-digital-marketing" className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 hover:border-[#10A5B5] hover:text-[#0F2D54]">
-              SEO &amp; Paid Search Retainers →
-            </Link>
-            <Link href="/services/analytics-conversion-tracking" className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 hover:border-[#10A5B5] hover:text-[#0F2D54]">
-              Analytics &amp; Measurement Guide →
-            </Link>
-          </div>
-        </section>
-
-        <section aria-labelledby="industries-solutions-heading" className="my-8 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-          <h2 id="industries-solutions-heading" className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
-            Industries &amp; Dedicated Software Solutions
-          </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {industryAndSolutionLinks.map(({ label, href, icon: Icon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-4 text-sm font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5] hover:text-[#0d8592]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <Icon aria-hidden="true" className="size-4 shrink-0 text-[#0d8592]" />
-                  {label}
-                </span>
-                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="rounded-xl bg-[#0F172A] p-6 text-white sm:p-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="font-display text-xl font-bold sm:text-2xl">
-                Want to know what Google &amp; ChatGPT say about your business?
-              </h2>
-              <p className="mt-1 text-sm text-slate-300">
-                Request your free 3-minute AI &amp; Local SEO visibility breakdown.
-              </p>
+        {/* Growth & AEO Capabilities */}
+        <section aria-labelledby="growth-capabilities-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Core Flagship Growth</SectionBadge>
+            <h2 id="growth-capabilities-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              SEO, AI Search (AEO) &amp; Performance Marketing
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {coreGrowthCapabilities.map(({ title, description, href, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all hover:border-blue-300 hover:bg-white hover:shadow-md"
+                >
+                  <div>
+                    <div className="inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#475569]">{description}</p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                    <span>Explore</span>
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              ))}
             </div>
-            <Link
-              href="/#audit-form"
-              className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#10A5B5] px-5 py-3 text-sm font-semibold text-[#082c19] transition-colors hover:bg-[#19b7c8]"
-            >
-              Get Free AI Audit <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
           </div>
         </section>
-      </PageContainer>
+
+        {/* Engineering Capabilities */}
+        <section aria-labelledby="engineering-capabilities-heading" className="border-y border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Engineering Studio</SectionBadge>
+            <h2 id="engineering-capabilities-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Next.js Web Development, Custom Software &amp; ERP Engineering
+            </h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {engineeringCapabilities.map(({ title, description, href, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-blue-300 hover:shadow-md"
+                >
+                  <div>
+                    <div className="inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#475569]">{description}</p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB]">
+                    <span>Explore</span>
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/services/custom-software-erp"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                Institutional ERP &amp; Hotel PMS Overview →
+              </Link>
+              <Link
+                href="/services/saas-development"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                Multi-Tenant SaaS Development →
+              </Link>
+              <Link
+                href="/services/seo-digital-marketing"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                SEO &amp; Paid Search Retainers →
+              </Link>
+              <Link
+                href="/services/analytics-conversion-tracking"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                Analytics &amp; Measurement Guide →
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Industries & Solutions */}
+        <section aria-labelledby="industries-solutions-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Verticals &amp; Platforms</SectionBadge>
+            <h2 id="industries-solutions-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Industries &amp; Dedicated Software Solutions
+            </h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {industryAndSolutionLinks.map(({ label, href, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 text-sm font-semibold text-[#0F172A] transition-colors hover:border-blue-300 hover:bg-white hover:text-[#2563EB]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Icon aria-hidden="true" className="size-4 shrink-0 text-[#2563EB]" />
+                    <span>{label}</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#2563EB] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <AuditCtaBand
+          title="Want to know what Google & ChatGPT say about your business?"
+          description="Request your free 3-minute AI & Local SEO visibility breakdown—no sales pitch, just clear actionable fixes."
+          primaryLabel="Free SEO Audit"
+          primaryHref="/#audit-form"
+          secondaryLabel="Talk to Our Team"
+          secondaryHref="/contact"
+        />
+      </main>
     </>
   );
 }

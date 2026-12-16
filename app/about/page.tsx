@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Compass, MessageSquare, Phone, ShieldCheck, Zap } from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
+import { CheckCircle2, Compass, ShieldCheck, Zap } from 'lucide-react';
+import AuditCtaBand from '@/components/ui/AuditCtaBand';
+import InnerPageHero from '@/components/ui/InnerPageHero';
+import SectionBadge from '@/components/ui/SectionBadge';
 import FAQAccordion from '@/components/FAQAccordion';
 import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
 import { createMetadata, SITE_URL } from '@/lib/seo-config';
@@ -9,16 +11,17 @@ export const metadata = createMetadata('/about');
 
 const aboutFaqs = [
   {
-    question: 'Where is The Software Lab based?',
-    answer: 'The Software Lab is based in Dehradun, Uttarakhand, India, and serves organizations across India.',
+    question: 'Where is Software Lab based?',
+    answer: 'Software Lab is based in Dehradun, Uttarakhand, India, and serves organizations across India.',
   },
   {
-    question: 'What does The Software Lab do?',
-    answer: 'The team works on websites, custom software, education portals, ERP and CRM workflows, SEO, paid search and analytics.',
+    question: 'What does Software Lab do?',
+    answer:
+      'We specialize in SEO & Answer Engine Optimization (AEO) for local businesses, colleges, clinics, and academies, alongside Next.js web development, custom ERP/CRM portals, Google Ads, and GA4/GTM analytics.',
   },
   {
     question: 'Which organizations does the team work with?',
-    answer: 'The Software Lab works with educational institutions, schools, colleges, healthcare organizations and businesses.',
+    answer: 'Software Lab works with educational institutions, schools, colleges, healthcare clinics, and growing businesses.',
   },
 ];
 
@@ -33,15 +36,15 @@ const audience = [
 export default function AboutPage() {
   const breadcrumbs = [
     { name: 'Home', path: '/' },
-    { name: 'About The Software Lab', path: '/about' },
+    { name: 'About Software Lab', path: '/about' },
   ];
 
   const aboutSchema = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: 'Founder-Led Next.js Engineering & Performance Marketing Studio',
+    name: 'About Software Lab | SEO, AEO & Engineering Studio',
     description:
-      'Founder-led Next.js, TypeScript, GA4/GTM, and Meta CAPI studio in Dehradun building deployed institutional portals, custom ERPs, and B2B growth systems.',
+      'Meet Software Lab—Dehradun’s dedicated SEO, AEO & Next.js engineering team helping institutions and businesses win organic visibility and growth.',
     url: `${SITE_URL}/about`,
     publisher: {
       '@id': ORGANIZATION_ID,
@@ -55,265 +58,224 @@ export default function AboutPage() {
       <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
-      <PageContainer>
-        {/* Header Section */}
-        <section className="text-left">
-          <nav aria-label="Breadcrumbs" className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#10A5B5]">Home</Link>
-            <span>/</span>
-            <span className="font-semibold text-[#0F2D54]">About</span>
-          </nav>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Founder-Led Engineering &amp; Growth · Dehradun, India &amp; Global
-          </div>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Founder-Led Next.js Engineering &amp; Performance Marketing
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            The Software Lab pairs senior Next.js and TypeScript software engineering with measurable performance marketing—spanning technical SEO, Google Ads, GA4/GTM, and Meta Conversions API—for real deployed institutional and B2B systems.
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-            >
-              Explore Deployed Work <ArrowRight className="size-3.5" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5] sm:text-sm"
-            >
-              Book a Free 15-Min Audit
-            </Link>
-          </div>
-        </section>
+      <main className="overflow-x-clip bg-white text-[#0F172A]">
+        <InnerPageHero
+          title="Founder-Led SEO, AI Search (AEO) & Next.js Engineering"
+          description="Software Lab pairs Answer Engine Optimization (AEO), Local SEO, and measurable performance marketing with senior Next.js and TypeScript software engineering—built from Dehradun for colleges, clinics, academies, and growing businesses."
+          primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
+          secondaryCta={{ label: 'Explore Deployed Work', href: '/work' }}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'About' },
+          ]}
+        />
 
-        {/* 3-Card Grid */}
-        <section
-          aria-label="Core Engineering Pillars"
-          className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {/* Card 1 */}
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md sm:p-5">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <Zap className="size-5" />
-              </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Solve the Real Problem
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                We begin by understanding user journeys, organizational workflows, and institutional goals before writing code, ensuring every project solves operational friction.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Deep requirements mapping</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Zero template bloat</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Card 2 */}
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md sm:p-5">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <Compass className="size-5" />
-              </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Dehradun Roots, Pan-India Reach
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Headquartered in{' '}
-                <Link href="/dehradun" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-                  Dehradun, Uttarakhand
-                </Link>
-                , our engineering studio delivers Next.js web, ERP, and growth systems for academies, colleges, and enterprises across India and globally.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Direct engineer communication</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>On-time, phased delivery milestones</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Card 3 */}
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md sm:p-5 sm:col-span-2 lg:col-span-1">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <ShieldCheck className="size-5" />
-              </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Durable Architecture &amp; Support
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                We write clean TypeScript, build with Next.js and Tailwind CSS, and maintain systems with regular security updates, automated backups, and guaranteed SLAs.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Enterprise code standards</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Dedicated ongoing support</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Who is The Software Lab? + Who We Serve (migrated from homepage) */}
-        <section
-          aria-labelledby="who-is-software-lab-heading"
-          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-        >
-          <p className="text-xs font-bold uppercase tracking-wider text-[#0d8592]">The Company</p>
-          <h2 id="who-is-software-lab-heading" className="mt-2 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-            Who is The Software Lab?
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            The Software Lab is a founder-led SEO, AI Search (AEO), engineering, and performance marketing studio based in Dehradun, Uttarakhand, serving India and global remote clients. Alongside our flagship local SEO &amp; AEO growth retainers, our engineering team delivers{' '}
-            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              WordPress to Next.js migration
-            </Link>
-            ,{' '}
-            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              custom college and school ERP portals
-            </Link>
-            ,{' '}
-            <Link href="/services/google-ads-management" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              Google Ads management
-            </Link>
-            , and{' '}
-            <Link href="/industries/education-healthcare" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              admissions and patient-inquiry portals for education and healthcare
-            </Link>
-            .
-          </p>
-        </section>
-
-        <section aria-labelledby="who-we-serve-heading" className="my-6 rounded-2xl bg-[#0F2D54] p-6 text-white sm:p-8">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-200">Who We Serve</p>
-            <h2 id="who-we-serve-heading" className="mt-2 font-display text-xl font-bold sm:text-2xl">
-              Technology for organizations with real operational needs
+        {/* Core Pillars */}
+        <section aria-label="Core Engineering Pillars" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>How We Operate</SectionBadge>
+            <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Built Around Measurable Outcomes, Not Agency Jargon
             </h2>
-          </div>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {audience.map((item) => (
-              <li key={item} className="flex items-start gap-2 rounded-lg border border-white/15 bg-white/5 p-4 text-sm leading-6">
-                <span aria-hidden="true" className="mt-0.5 text-teal-200">✓</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
 
-        {/* Technology Stack & Engineering Philosophy (SEO Block) */}
-        <section
-          aria-labelledby="tech-stack-philosophy-heading"
-          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Engineering Philosophy
-          </div>
-          <h2
-            id="tech-stack-philosophy-heading"
-            className="mt-3 font-display text-xl font-bold tracking-tight text-[#0F2D54] sm:text-2xl"
-          >
-            Our Technology Stack &amp; Engineering Philosophy
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Building scalable web apps, custom CRMs, and enterprise ERPs requires more than basic templates—it requires a durable engineering stack wired directly to attribution. From{' '}
-            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              custom Next.js website development
-            </Link>{' '}
-            and{' '}
-            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              custom college and school ERP portals
-            </Link>{' '}
-            to{' '}
-            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              technical SEO and Google Ads retainers
-            </Link>{' '}
-            and{' '}
-            <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              GA4, GTM, and Meta CAPI conversion tracking setup
-            </Link>
-            , every layer is shipped and verified by the same core team.
-          </p>
-          <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-              <span>Modern Web &amp; App Development (Next.js, React, TypeScript)</span>
-            </li>
-            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-              <span>Robust Backend Systems (Node.js, Python, PostgreSQL, Prisma)</span>
-            </li>
-            <li className="flex items-start gap-2 rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs font-semibold text-[#0F2D54] sm:text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#10A5B5]" />
-              <span>Advanced Digital Marketing Analytics (Server-side tracking, CAPI, GA4)</span>
-            </li>
-          </ul>
-        </section>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <Zap className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    Solve the Real Problem
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    We begin by understanding user journeys, search intent, and operational workflows before writing code, ensuring every project solves real acquisition or operational friction.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Deep requirements &amp; keyword mapping</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Zero template bloat</span>
+                  </li>
+                </ul>
+              </article>
 
-        <section aria-labelledby="about-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <h2 id="about-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-            About The Software Lab: FAQs
-          </h2>
-          <FAQAccordion faqs={aboutFaqs} />
-        </section>
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <Compass className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    Dehradun Roots, Pan-India Reach
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    Headquartered in{' '}
+                    <Link href="/dehradun" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                      Dehradun, Uttarakhand
+                    </Link>
+                    , our studio delivers local SEO, AEO, Next.js web, and ERP systems for academies, colleges, and clinics across India and globally.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Direct engineer &amp; strategist access</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Transparent monthly reporting</span>
+                  </li>
+                </ul>
+              </article>
 
-        {/* Action Banner */}
-        <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Looking for an engineering partner you can rely on?
-              </p>
-              <p className="text-xs text-slate-600 sm:text-sm">
-                Talk directly with our team in Dehradun about your software or growth objectives.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-              >
-                Connect With Us <ArrowRight className="ml-1.5 size-3.5" />
-              </Link>
-              <a
-                href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20would%20like%20to%20learn%20more%20about%20your%20team."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-slate-100 sm:text-sm"
-              >
-                <MessageSquare className="size-3.5 text-[#25D366]" />
-                WhatsApp
-              </a>
-              <a
-                href="tel:+919870871386"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0F2D54] sm:text-sm ml-1"
-              >
-                <Phone className="size-3.5 text-[#10A5B5]" />
-                +91 98708 71386
-              </a>
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300 sm:col-span-2 lg:col-span-1">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <ShieldCheck className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    Durable Architecture &amp; Support
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    We write clean TypeScript, build with Next.js and Tailwind CSS, implement verified JSON-LD schema, and maintain systems with guaranteed SLAs.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Enterprise code &amp; schema standards</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>No lock-in contracts</span>
+                  </li>
+                </ul>
+              </article>
             </div>
           </div>
         </section>
-      </PageContainer>
+
+        {/* Who is Software Lab */}
+        <section aria-labelledby="who-is-software-lab-heading" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <SectionBadge>The Company</SectionBadge>
+              <h2 id="who-is-software-lab-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Who Is Software Lab?
+              </h2>
+              <p className="mt-4 max-w-4xl text-sm leading-7 text-[#475569] sm:text-base">
+                Software Lab is a founder-led SEO, AI Search (AEO), engineering, and performance marketing studio based in Dehradun, Uttarakhand, serving India and global remote clients. Alongside our flagship local SEO &amp; AEO growth retainers, our engineering team delivers{' '}
+                <Link href="/services/web-development" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  WordPress to Next.js migration
+                </Link>
+                ,{' '}
+                <Link href="/services/custom-software-erp" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  custom college and school ERP portals
+                </Link>
+                ,{' '}
+                <Link href="/services/google-ads-management" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  Google Ads management
+                </Link>
+                , and{' '}
+                <Link href="/industries/education-healthcare" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  admissions and patient-inquiry portals for education and healthcare
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Dark Navy Who We Serve Band */}
+        <section aria-labelledby="who-we-serve-heading" className="relative overflow-hidden bg-[#0B1B34] py-14 text-white sm:py-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,58,138,0.35),transparent_65%)]"
+          />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge variant="dark">Who We Serve</SectionBadge>
+            <h2 id="who-we-serve-heading" className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+              Technology &amp; Search Growth for Organizations With Real Needs
+            </h2>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {audience.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-200 backdrop-blur-xs"
+                >
+                  <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#38BDF8]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Tech Stack & FAQs */}
+        <section aria-labelledby="tech-stack-philosophy-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+              <SectionBadge>Engineering Philosophy</SectionBadge>
+              <h2 id="tech-stack-philosophy-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Our Technology Stack &amp; Engineering Philosophy
+              </h2>
+              <p className="mt-3 max-w-4xl text-sm leading-7 text-[#475569] sm:text-base">
+                Building scalable web apps, custom CRMs, and enterprise ERPs requires more than basic templates—it requires a durable engineering stack wired directly to attribution. From{' '}
+                <Link href="/services/web-development" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  custom Next.js website development
+                </Link>{' '}
+                and{' '}
+                <Link href="/services/custom-software-erp" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  custom college and school ERP portals
+                </Link>{' '}
+                to{' '}
+                <Link href="/services/seo-digital-marketing" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  technical SEO and Google Ads retainers
+                </Link>{' '}
+                and{' '}
+                <Link href="/services/web-analytics-tracking" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                  GA4, GTM, and Meta CAPI conversion tracking setup
+                </Link>
+                , every layer is shipped and verified by the same core team.
+              </p>
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <li className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#0F172A]">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                  <span>Modern Web &amp; App Development (Next.js, React, TypeScript)</span>
+                </li>
+                <li className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#0F172A]">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                  <span>Robust Backend Systems (Node.js, Python, PostgreSQL, Prisma)</span>
+                </li>
+                <li className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-[#0F172A]">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
+                  <span>Advanced Digital Marketing Analytics (Server-side CAPI, GA4)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+              <SectionBadge>FAQs</SectionBadge>
+              <h2 id="about-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                About Software Lab: FAQs
+              </h2>
+              <FAQAccordion faqs={aboutFaqs} />
+            </div>
+          </div>
+        </section>
+
+        <AuditCtaBand
+          title="Looking for an SEO, AEO, and engineering partner you can rely on?"
+          description="Request a free 3-minute AI Visibility & Local SEO video audit or talk directly with our team in Dehradun."
+          primaryLabel="Free SEO Audit"
+          primaryHref="/#audit-form"
+          secondaryLabel="Connect With Us"
+          secondaryHref="/contact"
+        />
+      </main>
     </>
   );
 }

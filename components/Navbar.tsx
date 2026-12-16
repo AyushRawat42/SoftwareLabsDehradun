@@ -48,7 +48,7 @@ export default function Navbar() {
             onClick={closeMenus}
             className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8]"
           >
-            <span>Free AI Audit</span>
+            <span>Free SEO Audit</span>
             <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </Link>
 
@@ -166,7 +166,7 @@ export default function Navbar() {
               onClick={closeMenus}
               className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-950/30 transition-colors hover:bg-[#1D4ED8] lg:w-auto"
             >
-              <span>Get Free AI Audit</span>
+              <span>Free SEO Audit</span>
               <ArrowUpRight aria-hidden="true" className="size-4" />
             </Link>
           </div>

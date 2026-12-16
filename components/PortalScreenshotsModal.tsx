@@ -54,7 +54,7 @@ export default function PortalScreenshotsModal() {
       <button
         type="button"
         onClick={() => openModal(0)}
-        className="inline-flex items-center gap-1.5 rounded-md border border-[#10A5B5]/40 bg-[#10A5B5]/10 px-2.5 py-1 text-xs font-semibold text-[#0d8592] transition-colors hover:bg-[#10A5B5]/20 cursor-pointer"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
         aria-label="View parent student portal screenshots"
       >
         <Eye className="size-3.5" />
@@ -75,10 +75,10 @@ export default function PortalScreenshotsModal() {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#10A5B5]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                   Platform Screenshot ({currentIndex + 1} of {screenshots.length})
                 </span>
-                <h3 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
+                <h3 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
                   {screenshots[currentIndex].title}
                 </h3>
               </div>
@@ -132,7 +132,7 @@ export default function PortalScreenshotsModal() {
                     key={item.title}
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
-                    className={`size-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-6 bg-[#0F2D54]' : 'bg-slate-300 hover:bg-slate-400'}`}
+                    className={`size-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-6 bg-[#2563EB]' : 'bg-slate-300 hover:bg-slate-400'}`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}

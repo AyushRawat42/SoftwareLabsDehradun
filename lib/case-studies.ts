@@ -36,8 +36,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     deliverables: ['Next.js college website', 'Admissions and enquiry pathways', 'Responsive mobile-first interface'],
     outcomes: [
+      '252,362 organic impressions (252K+) and 2,776 organic clicks (89% from mobile search) in Google Search Console during the first 6 months of engagement.',
+      'Avg. Position 2.3 overall (1.9 on Mobile) with 839 queries ranking in the Top 10.',
+      'Page-1 non-branded rankings: Top 5 for "medical college in dehradun" (Pos. 4.7) and Page 1 for "nursing college in dehradun" and "paramedical colleges in dehradun".',
       'Achieved a 98/100 PageSpeed score on production web benchmarks.',
-      'Always-on admissions enquiry experience accessible across desktop and mobile.',
     ],
     technology: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     faqs: [
@@ -72,6 +74,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     deliverables: ['Program information pages', 'Registration and enquiry experience', 'Mobile-first web interface'],
     outcomes: [
+      '20+ direct Google calls and 20+ website enquiries captured through Google visibility and conversion routing.',
       'Achieved a 97/100 mobile speed score on production performance checks.',
       'Streamlined direct WhatsApp and form-based admissions enquiries.',
     ],

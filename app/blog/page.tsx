@@ -1,6 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, MessageSquare, Phone } from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
+import { ArrowUpRight } from 'lucide-react';
+import AuditCtaBand from '@/components/ui/AuditCtaBand';
+import InnerPageHero from '@/components/ui/InnerPageHero';
+import SectionBadge from '@/components/ui/SectionBadge';
 import FAQAccordion from '@/components/FAQAccordion';
 import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
 import { createMetadata, SITE_URL } from '@/lib/seo-config';
@@ -10,12 +12,14 @@ export const metadata = createMetadata('/blog');
 
 const blogFaqs = [
   {
-    question: 'What topics does The Software Lab blog cover?',
-    answer: 'Current articles discuss website technology choices, education and healthcare enquiries, SEO, Google Ads, GA4 and Google Tag Manager.',
+    question: 'What topics does the Software Lab blog cover?',
+    answer:
+      'Current articles discuss website technology choices, education and healthcare enquiries, SEO, Google Ads, GA4 and Google Tag Manager.',
   },
   {
     question: 'Who are the articles written for?',
-    answer: 'The guides are intended for institutional and business teams evaluating web development, software and digital growth work.',
+    answer:
+      'The guides are intended for institutional and business teams evaluating web development, software and digital growth work.',
   },
   {
     question: 'Can I discuss an article topic with the team?',
@@ -48,124 +52,85 @@ export default function BlogPage() {
       <JsonLd data={faqSchema} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
-      <PageContainer>
-        {/* Header Section */}
-        <section className="text-left">
-          <nav aria-label="Breadcrumbs" className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#10A5B5]">Home</Link>
-            <span>/</span>
-            <span className="font-semibold text-[#0F2D54]">Blog</span>
-          </nav>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            Next.js, Technical SEO &amp; Attribution Guides
-          </div>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Actionable Guides on Next.js, Technical SEO &amp; GA4 Tracking
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Field notes for B2B founders and institutional leaders covering{' '}
-            <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              WordPress to Next.js migration
-            </Link>
-            ,{' '}
-            <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              technical SEO and Google Ads retainers
-            </Link>
-            ,{' '}
-            <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              GA4, GTM, and Meta CAPI conversion tracking setup
-            </Link>
-            , and{' '}
-            <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-4 hover:text-[#0d8592]">
-              custom college and school ERP portals
-            </Link>
-            .
-          </p>
-        </section>
+      <main className="overflow-x-clip bg-white text-[#0F172A]">
+        <InnerPageHero
+          title="Actionable Guides on SEO, AEO, Next.js & GA4 Tracking"
+          description="Field notes for Dehradun and Indian founders, college directors, and clinic leaders covering WordPress to Next.js migration, technical SEO, Google Ads retainers, and GA4, GTM & Meta CAPI conversion tracking."
+          primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
+          secondaryCta={{ label: 'Explore All Services', href: '/services' }}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Blog' },
+          ]}
+        />
 
-        {/* 3-Card Grid */}
-        <section
-          aria-label="Recent Articles"
-          className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {BLOG_POSTS.map((post) => (
-            <article
-              key={post.slug}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md sm:p-5"
-            >
-              <div>
-                <time className="text-xs text-slate-500" dateTime={post.publishedAt}>
-                  {new Date(`${post.publishedAt}T12:00:00Z`).toLocaleDateString('en-IN', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                    timeZone: 'UTC',
-                  })}
-                </time>
-                <h2 className="mt-2 font-display text-base font-bold text-[#0F2D54] group-hover:text-[#10A5B5] sm:text-lg">
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                </h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm line-clamp-3">
-                  {post.description}
-                </p>
-              </div>
-              <div className="mt-4 pt-3 border-t border-slate-100">
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2D54] group-hover:text-[#10A5B5]"
+        {/* Articles Grid */}
+        <section aria-label="Recent Articles" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Insights &amp; Guides</SectionBadge>
+            <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Latest Playbooks &amp; Technical Deep Dives
+            </h2>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {BLOG_POSTS.map((post) => (
+                <article
+                  key={post.slug}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all hover:border-blue-300 hover:bg-white hover:shadow-md"
                 >
-                  Read article <ArrowRight className="size-3.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </section>
-
-        <section aria-labelledby="blog-faq-heading" className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-          <h2 id="blog-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-            Blog FAQs
-          </h2>
-          <FAQAccordion faqs={blogFaqs} />
-        </section>
-
-        {/* Action Banner */}
-        <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Have questions or need technical guidance?
-              </p>
-              <p className="text-xs text-slate-600 sm:text-sm">
-                Discuss implementation details or request an audit for your platform.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-              >
-                Contact Engineers <ArrowRight className="ml-1.5 size-3.5" />
-              </Link>
-              <a
-                href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20have%20a%20question%20about%20your%20insights."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-slate-100 sm:text-sm"
-              >
-                <MessageSquare className="size-3.5 text-[#25D366]" />
-                WhatsApp
-              </a>
-              <a
-                href="tel:+919870871386"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0F2D54] sm:text-sm ml-1"
-              >
-                <Phone className="size-3.5 text-[#10A5B5]" />
-                +91 98708 71386
-              </a>
+                  <div>
+                    <time className="font-mono text-xs font-medium text-slate-500" dateTime={post.publishedAt}>
+                      {new Date(`${post.publishedAt}T12:00:00Z`).toLocaleDateString('en-IN', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        timeZone: 'UTC',
+                      })}
+                    </time>
+                    <h3 className="mt-2.5 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#2563EB]">
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#475569] line-clamp-3">
+                      {post.description}
+                    </p>
+                  </div>
+                  <div className="mt-5 border-t border-slate-200 pt-4">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                    >
+                      <span>Read article</span>
+                      <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
-      </PageContainer>
+
+        {/* FAQs */}
+        <section aria-labelledby="blog-faq-heading" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+              <SectionBadge>Blog FAQs</SectionBadge>
+              <h2 id="blog-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Questions About Our Guides
+              </h2>
+              <FAQAccordion faqs={blogFaqs} />
+            </div>
+          </div>
+        </section>
+
+        <AuditCtaBand
+          title="Have questions or need hands-on SEO & tracking guidance?"
+          description="Request a free 3-minute AI Visibility & Local SEO audit or connect directly with our engineering team."
+          primaryLabel="Free SEO Audit"
+          primaryHref="/#audit-form"
+          secondaryLabel="Contact Engineers"
+          secondaryHref="/contact"
+        />
+      </main>
     </>
   );
 }

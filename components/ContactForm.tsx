@@ -2,18 +2,18 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
 
 const SERVICE_QUERY_MAP: Record<string, string> = {
   'web-development': 'Custom Website & Web App',
-  'seo-retainer': 'Technical SEO & Google Ads',
+  'seo-retainer': 'SEO, AEO & Google Ads',
   'tracking-setup': 'Web Analytics & GA4 Tracking',
   'custom-erp': 'Custom Software & Higher Education ERP',
-  'local-growth': 'Dehradun Growth & Website Audit',
-  audit: 'Free 15-Min Website, SEO & Tracking Audit',
+  'local-growth': 'Dehradun Growth & AI Visibility Audit',
+  audit: 'Free 3-Min AI Visibility & SEO Audit',
 };
 
-const DEFAULT_SERVICE = 'Free 15-Min Website, SEO & Tracking Audit';
+const DEFAULT_SERVICE = 'Free 3-Min AI Visibility & SEO Audit';
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
@@ -78,32 +78,38 @@ function ContactFormInner() {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-      <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-        Send Project Inquiry
+    <div className="rounded-2xl border border-slate-200 bg-white p-6 text-[#0F172A] shadow-xl shadow-slate-900/5 sm:p-8">
+      <h2 className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+        Send Project or Audit Inquiry
       </h2>
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1.5 text-sm text-[#475569]">
         Fill out this brief form and we will respond within one business day.
       </p>
 
       {status === 'success' && (
-        <div className="mt-3 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+        <div
+          role="status"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-[#0F172A]"
+        >
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2563EB]" />
           <span>Thank you! Your message has been sent. We will get back to you shortly.</span>
         </div>
       )}
 
       {status === 'error' && (
-        <div className="mt-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+        >
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-rose-600" />
           <span>Could not submit form. Please reach out via WhatsApp or call us directly.</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-3 space-y-3">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="name" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
               Your Name *
             </label>
             <input
@@ -113,12 +119,12 @@ function ContactFormInner() {
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="e.g. Rahul Sharma"
-              className="mt-1 w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#10A5B5] focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
               Work Email *
             </label>
             <input
@@ -128,14 +134,14 @@ function ContactFormInner() {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="name@organization.com"
-              className="mt-1 w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#10A5B5] focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="phone" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
               Phone / WhatsApp
             </label>
             <input
@@ -144,28 +150,28 @@ function ContactFormInner() {
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               placeholder="+91 98765 43210"
-              className="mt-1 w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#10A5B5] focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             />
           </div>
 
           <div>
-            <label htmlFor="service" className="block text-xs font-semibold text-slate-700">
+            <label htmlFor="service" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
               Project Interest
             </label>
             <select
               id="service"
               value={formData.service}
               onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-              className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-800 focus:border-[#10A5B5] focus:outline-hidden"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
             >
-              <option value="Free 15-Min Website, SEO & Tracking Audit">
-                Free 15-Min Website, SEO &amp; Tracking Audit
+              <option value="Free 3-Min AI Visibility & SEO Audit">
+                Free 3-Min AI Visibility &amp; SEO Audit
               </option>
-              <option value="Dehradun Growth & Website Audit">
-                Dehradun Growth &amp; Website Audit
+              <option value="Dehradun Growth & AI Visibility Audit">
+                Dehradun Growth &amp; AI Visibility Audit
               </option>
+              <option value="SEO, AEO & Google Ads">SEO, AEO &amp; Google Ads</option>
               <option value="Custom Website & Web App">Custom Website &amp; Web App</option>
-              <option value="Technical SEO & Google Ads">Technical SEO &amp; Google Ads</option>
               <option value="Web Analytics & GA4 Tracking">Web Analytics &amp; GA4 Tracking</option>
               <option value="Custom Software & Higher Education ERP">
                 Custom Software &amp; Higher Education ERP
@@ -176,34 +182,34 @@ function ContactFormInner() {
         </div>
 
         <div>
-          <label htmlFor="message" className="block text-xs font-semibold text-slate-700">
-            Project Overview *
+          <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+            Website URL / Project Overview *
           </label>
           <textarea
             id="message"
             required
-            rows={2}
+            rows={3}
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            placeholder="Tell us about your requirements, timeline, or objectives..."
-            className="mt-1 w-full rounded-md border border-slate-200 px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#10A5B5] focus:outline-hidden"
+            placeholder="Share your website link, goals, or requirements..."
+            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-[#F8FAFC] px-4 py-3 text-sm text-[#0F172A] placeholder-slate-400 transition-colors focus:border-[#2563EB] focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-blue-500/15"
           />
         </div>
 
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-4 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
         >
           {status === 'submitting' ? (
             <>
-              <Loader2 className="size-3.5 animate-spin" />
-              <span>Sending...</span>
+              <Loader2 className="size-4 animate-spin" />
+              <span>Sending Inquiry...</span>
             </>
           ) : (
             <>
-              <Send className="size-3.5" />
               <span>Submit Inquiry</span>
+              <ArrowUpRight className="size-4" />
             </>
           )}
         </button>
@@ -216,11 +222,11 @@ export default function ContactForm() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
-          <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-            Send Project Inquiry
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
+          <h2 className="font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
+            Send Project or Audit Inquiry
           </h2>
-          <p className="mt-1 text-xs text-slate-500">Loading inquiry form...</p>
+          <p className="mt-1.5 text-sm text-[#475569]">Loading inquiry form...</p>
         </div>
       }
     >

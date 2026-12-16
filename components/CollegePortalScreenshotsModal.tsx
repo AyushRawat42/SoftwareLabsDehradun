@@ -61,7 +61,7 @@ export default function CollegePortalScreenshotsModal() {
       <button
         type="button"
         onClick={() => openModal(0)}
-        className="inline-flex items-center gap-1.5 rounded-md border border-[#0F2D54]/30 bg-[#0F2D54]/10 px-2.5 py-1 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-[#0F2D54]/20 cursor-pointer"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
         aria-label="View College Portal screenshots and architecture"
       >
         <Eye className="size-3.5" />
@@ -82,10 +82,10 @@ export default function CollegePortalScreenshotsModal() {
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
-                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#10A5B5]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                   College &amp; University Portal ({currentIndex + 1} of {collegeScreenshots.length})
                 </span>
-                <h3 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
+                <h3 className="font-display text-base font-bold text-[#0F172A] sm:text-lg">
                   {collegeScreenshots[currentIndex].title}
                 </h3>
               </div>
@@ -139,7 +139,7 @@ export default function CollegePortalScreenshotsModal() {
                     key={item.title}
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
-                    className={`size-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-6 bg-[#0F2D54]' : 'bg-slate-300 hover:bg-slate-400'}`}
+                    className={`size-2.5 rounded-full transition-all ${idx === currentIndex ? 'w-6 bg-[#2563EB]' : 'bg-slate-300 hover:bg-slate-400'}`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
                 ))}

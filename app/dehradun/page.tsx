@@ -1,16 +1,8 @@
 import Link from 'next/link';
-import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Code2,
-  ExternalLink,
-  MapPin,
-  MessageSquare,
-  Phone,
-  Search,
-} from 'lucide-react';
-import PageContainer from '@/components/PageContainer';
+import { Activity, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Search } from 'lucide-react';
+import AuditCtaBand from '@/components/ui/AuditCtaBand';
+import InnerPageHero from '@/components/ui/InnerPageHero';
+import SectionBadge from '@/components/ui/SectionBadge';
 import FAQAccordion from '@/components/FAQAccordion';
 import {
   BreadcrumbJsonLd,
@@ -75,255 +67,211 @@ export default function DehradunPage() {
       <JsonLd data={createFAQStructuredData(dehradunFaqs)} />
       <BreadcrumbJsonLd items={breadcrumbs} />
 
-      <PageContainer>
-        {/* Hero */}
-        <section className="text-left">
-          <nav aria-label="Breadcrumbs" className="mb-2 flex items-center gap-1.5 text-xs text-slate-500">
-            <Link href="/" className="hover:text-[#10A5B5]">Home</Link>
-            <span>/</span>
-            <span className="font-semibold text-[#0F2D54]">Dehradun</span>
-          </nav>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#10A5B5]/30 bg-[#10A5B5]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0d8592]">
-            <MapPin className="size-3.5" />
-            Local Engineering &amp; Growth Partner · Dehradun, Uttarakhand
-          </div>
-          <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0F2D54] sm:text-4xl lg:text-5xl">
-            Next.js Web Development, SEO &amp; Conversion Tracking in Dehradun
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
-            Built for Dehradun and Uttarakhand business owners, private colleges, schools, coaching institutes, hospitals, clinics, and hospitality brands that want an accountable local engineering partner—with in-person consultations in Dehradun and flat monthly retainers.
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Link
-              href="/contact?service=local-growth"
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2D54] px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-            >
-              Schedule a Free Dehradun Growth &amp; Website Audit <ArrowRight className="size-3.5" />
-            </Link>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-[#0F2D54] transition-colors hover:border-[#10A5B5] sm:text-sm"
-            >
-              View Regional Case Studies
-            </Link>
+      <main className="overflow-x-clip bg-white text-[#0F172A]">
+        <InnerPageHero
+          title="Local SEO, AEO, Next.js Web Development & Conversion Tracking in Dehradun"
+          description="Built for Dehradun and Uttarakhand business owners, private colleges, schools, coaching institutes, hospitals, clinics, and hospitality brands that want an accountable local engineering and growth partner—with in-person consultations and flat monthly retainers."
+          primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
+          secondaryCta={{ label: 'View Regional Case Studies', href: '/work' }}
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Dehradun' },
+          ]}
+        />
+
+        {/* Core Local Services */}
+        <section aria-label="Core Dehradun Services" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionBadge>Dehradun, Uttarakhand</SectionBadge>
+            <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Local Search, Web Engineering &amp; Attribution Under One Roof
+            </h2>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <Code2 className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    Custom Next.js Websites &amp; Institutional Portals
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    Replace slow templates with{' '}
+                    <Link href="/services/web-development" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                      custom Next.js website development
+                    </Link>{' '}
+                    and{' '}
+                    <Link href="/services/custom-software-erp" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                      custom college and school ERP portals
+                    </Link>{' '}
+                    engineered for mobile speed and inquiry capture.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>WordPress to Next.js Zero-Downtime Migrations</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Campus Portals, Hotel PMS &amp; Custom CRMs</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <Search className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    Local SEO, AEO &amp; Google Ads Retainers
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    Capture high-intent local buyers with{' '}
+                    <Link href="/services/seo-digital-marketing" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                      technical SEO and Google Ads retainers
+                    </Link>
+                    , Google Business Profile optimization, and transparent flat monthly pricing.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Dehradun &amp; Uttarakhand Local Search Visibility</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Flat Monthly Retainer (Zero % Ad Spend Markup)</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-colors hover:border-blue-300 sm:col-span-2 lg:col-span-1">
+                <div>
+                  <div className="mb-4 inline-flex size-10 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
+                    <Activity className="size-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0F172A]">
+                    GA4, GTM &amp; Meta CAPI Lead Tracking
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#475569]">
+                    Know which search queries and ads actually drive leads with{' '}
+                    <Link href="/services/web-analytics-tracking" className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                      GA4, GTM, and Meta CAPI conversion tracking setup
+                    </Link>{' '}
+                    covering forms, phone calls, and WhatsApp clicks.
+                  </p>
+                </div>
+                <ul className="mt-5 space-y-2 border-t border-slate-200 pt-4 text-xs font-medium text-[#0F172A]">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Google Ads Enhanced Conversions</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="size-3.5 text-[#2563EB]" />
+                    <span>Deduplicated Server-Side Meta CAPI</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
 
-        {/* Core Local Services Grid */}
-        <section
-          aria-label="Core Dehradun Services"
-          className="my-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <Code2 className="size-5" />
+        {/* Local Proof */}
+        <section aria-labelledby="dehradun-proof-heading" className="border-y border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <SectionBadge>Verified Regional Deployments</SectionBadge>
+                <h2 id="dehradun-proof-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                  Dehradun &amp; Regional Institutions We Have Shipped For
+                </h2>
               </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Custom Next.js Websites &amp; Institutional Portals
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Replace slow templates with{' '}
-                <Link href="/services/web-development" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-                  custom Next.js website development
-                </Link>{' '}
-                and{' '}
-                <Link href="/services/custom-software-erp" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-                  custom college and school ERP portals
-                </Link>{' '}
-                engineered for mobile speed and inquiry capture.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>WordPress to Next.js Zero-Downtime Migrations</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Campus Portals, Hotel PMS &amp; Custom CRMs</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <Search className="size-5" />
-              </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Local SEO &amp; Google Search / Meta Ads Retainers
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Capture high-intent local buyers with{' '}
-                <Link href="/services/seo-digital-marketing" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-                  technical SEO and Google Ads retainers
-                </Link>
-                , Google Business Profile optimization, and transparent flat monthly pricing.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Dehradun &amp; Uttarakhand Local Search Visibility</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Flat Monthly Retainer (Zero % Ad Spend Markup)</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-[#10A5B5]/60 hover:shadow-md sm:col-span-2 lg:col-span-1">
-            <div>
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-slate-100 text-[#10A5B5]">
-                <Activity className="size-5" />
-              </div>
-              <h2 className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                GA4, GTM &amp; Meta CAPI Lead Tracking
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                Know which search queries and ads actually drive leads with{' '}
-                <Link href="/services/web-analytics-tracking" className="font-semibold text-[#0F2D54] underline decoration-[#10A5B5]/60 underline-offset-2 hover:text-[#0d8592]">
-                  GA4, GTM, and Meta CAPI conversion tracking setup
-                </Link>{' '}
-                covering forms, phone calls, and WhatsApp clicks.
-              </p>
-            </div>
-            <ul className="mt-4 space-y-1.5 border-t border-slate-100 pt-3 text-xs text-slate-600">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Google Ads Enhanced Conversions</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="size-3.5 text-[#10A5B5]" />
-                <span>Deduplicated Server-Side Meta CAPI</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        {/* Local Proof Section */}
-        <section
-          aria-labelledby="dehradun-proof-heading"
-          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-        >
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#0d8592]">
-                Verified Regional Deployments
-              </p>
-              <h2 id="dehradun-proof-heading" className="mt-1 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-                Dehradun &amp; Regional Institutions We Have Shipped For
-              </h2>
-            </div>
-            <Link href="/work" className="text-xs font-semibold text-[#0F2D54] hover:text-[#0d8592] sm:text-sm">
-              Explore all case studies →
-            </Link>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-            <article className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-sm font-bold text-[#0F2D54]">
-                  <Link href="/case-studies/sims-college" className="hover:text-[#0d8592]">
-                    Sushila Institute of Medical Sciences
-                  </Link>
-                </h3>
-                <a
-                  href="https://sims.college/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-[#0F2D54]"
-                >
-                  sims.college <ExternalLink className="size-3" />
-                </a>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Next.js App Router rebuild, technical SEO sprint, GA4/GTM tracking, and Google Ads restructuring for medical &amp; paramedical admissions.
-              </p>
-            </article>
-
-            <article className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <h3 className="font-display text-sm font-bold text-[#0F2D54]">
-                Mahadevi College of Pharmacy
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Custom Next.js institutional showcase and structured lead funnel guiding prospective pharmacy applicants directly to counselor inquiries.
-              </p>
-            </article>
-
-            <article className="rounded-lg border border-slate-200 bg-slate-50 p-4">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-sm font-bold text-[#0F2D54]">
-                  <Link href="/case-studies/aspire-academy" className="hover:text-[#0d8592]">
-                    Aspire Sports &amp; Defence Academy
-                  </Link>
-                </h3>
-                <a
-                  href="https://www.theaspireacademy.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-[#0F2D54]"
-                >
-                  theaspireacademy.in <ExternalLink className="size-3" />
-                </a>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Mobile-first admissions portal for sports coaching and defence preparation with instant WhatsApp inquiry routing.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        {/* Local FAQs */}
-        <section
-          aria-labelledby="dehradun-faq-heading"
-          className="my-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
-        >
-          <h2 id="dehradun-faq-heading" className="mb-5 font-display text-xl font-bold text-[#0F2D54] sm:text-2xl">
-            Dehradun Web, SEO &amp; Growth Retainer FAQs
-          </h2>
-          <FAQAccordion faqs={dehradunFaqs} />
-        </section>
-
-        {/* Conversion CTA Banner */}
-        <section className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <p className="font-display text-base font-bold text-[#0F2D54] sm:text-lg">
-                Ready for an accountable local technical partner in Dehradun?
-              </p>
-              <p className="text-xs text-slate-600 sm:text-sm">
-                Book an in-person coffee meeting in Dehradun or a 15-minute online website, SEO, and tracking audit.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/contact?service=local-growth"
-                className="inline-flex items-center justify-center rounded-md bg-[#0F2D54] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#143e74] sm:text-sm"
-              >
-                Schedule a Free Dehradun Growth &amp; Website Audit <ArrowRight className="ml-1.5 size-3.5" />
+              <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+                <span>Explore all case studies</span>
+                <ArrowUpRight className="size-4" />
               </Link>
-              <a
-                href="https://wa.me/919870871386?text=Hello%20The%20Software%20Lab,%20I%20would%20like%20to%20schedule%20a%20Dehradun%20website%20and%20growth%20audit."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#0F2D54] transition-colors hover:bg-slate-100 sm:text-sm"
-              >
-                <MessageSquare className="size-3.5 text-[#25D366]" />
-                WhatsApp
-              </a>
-              <a
-                href="tel:+919870871386"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#0F2D54] sm:text-sm ml-1"
-              >
-                <Phone className="size-3.5 text-[#10A5B5]" />
-                +91 98708 71386
-              </a>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-[#0F172A]">
+                    <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                      Sushila Institute of Medical Sciences
+                    </Link>
+                  </h3>
+                  <a
+                    href="https://sims.college/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#2563EB]"
+                  >
+                    sims.college <ExternalLink className="size-3" />
+                  </a>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">
+                  Next.js App Router rebuild, technical SEO sprint, GA4/GTM tracking, and Google Ads restructuring for medical &amp; paramedical admissions.
+                </p>
+              </article>
+
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <h3 className="font-display text-base font-bold text-[#0F172A]">
+                  Mahadevi College of Pharmacy
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">
+                  Custom Next.js institutional showcase and structured lead funnel guiding prospective pharmacy applicants directly to counselor inquiries.
+                </p>
+              </article>
+
+              <article className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-display text-base font-bold text-[#0F172A]">
+                    <Link href="/case-studies/aspire-academy" className="hover:text-[#2563EB]">
+                      Aspire Sports &amp; Defence Academy
+                    </Link>
+                  </h3>
+                  <a
+                    href="https://www.theaspireacademy.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#2563EB]"
+                  >
+                    theaspireacademy.in <ExternalLink className="size-3" />
+                  </a>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-[#475569]">
+                  Mobile-first admissions portal for sports coaching and defence preparation with instant WhatsApp inquiry routing.
+                </p>
+              </article>
             </div>
           </div>
         </section>
-      </PageContainer>
+
+        {/* FAQs */}
+        <section aria-labelledby="dehradun-faq-heading" className="bg-white py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+              <SectionBadge>Local FAQs</SectionBadge>
+              <h2 id="dehradun-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Dehradun SEO, Web &amp; Growth Retainer FAQs
+              </h2>
+              <FAQAccordion faqs={dehradunFaqs} />
+            </div>
+          </div>
+        </section>
+
+        <AuditCtaBand
+          title="Ready for an accountable local SEO & engineering partner in Dehradun?"
+          description="Request a free 3-minute AI Visibility & Local SEO breakdown or book an in-person meeting in Dehradun."
+          primaryLabel="Free SEO Audit"
+          primaryHref="/#audit-form"
+          secondaryLabel="Schedule Dehradun Audit"
+          secondaryHref="/contact?service=local-growth"
+        />
+      </main>
     </>
   );
 }

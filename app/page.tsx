@@ -86,7 +86,7 @@ export default function HomePage() {
                   href="#audit-form"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition-colors hover:bg-[#1D4ED8] sm:text-base"
                 >
-                  <span>Get My Free 3-Minute AI Visibility Audit</span>
+                  <span>Free SEO Audit</span>
                   <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                 </Link>
 
@@ -254,13 +254,31 @@ export default function HomePage() {
                       </dd>
                     </div>
 
-                    <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4">
+                    <div className="rounded-xl border border-blue-200 bg-white p-4">
                       <dt className="text-xs font-bold uppercase tracking-wider text-blue-700">
                         The Result
                       </dt>
-                      {/* TODO: Insert verified SEO/GBP metric */}
-                      <dd className="mt-1 text-sm font-medium leading-6 text-[#0F172A]">
-                        [Insert verified metric — e.g., Top 3 Google Maps / +X% organic admission inquiries / Google AI Overview citation]
+                      <dd className="mt-2.5 space-y-3">
+                        <div className="flex flex-wrap gap-2">
+                          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            252K+ Organic Impressions (252,362)
+                          </span>
+                          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            2,776 Organic Clicks (89% mobile)
+                          </span>
+                          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            Avg. Position 2.3 (1.9 Mobile)
+                          </span>
+                          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            839 Queries in Top 10
+                          </span>
+                        </div>
+                        <p className="text-xs leading-5 text-[#0F172A] sm:text-sm sm:leading-6">
+                          <strong>Page-1 Non-Branded Rankings:</strong> Top 5 for &ldquo;medical college in dehradun&rdquo; (Pos. 4.7) &amp; Page 1 for &ldquo;nursing college in dehradun&rdquo; and &ldquo;paramedical colleges in dehradun&rdquo;.
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-500">
+                          Verified Google Search Console data · First 6 months of engagement
+                        </p>
                       </dd>
                     </div>
                   </dl>
@@ -305,13 +323,17 @@ export default function HomePage() {
                       </dd>
                     </div>
 
-                    <div className="rounded-xl border border-blue-200 bg-blue-50/70 p-4">
+                    <div className="rounded-xl border border-blue-200 bg-white p-4">
                       <dt className="text-xs font-bold uppercase tracking-wider text-blue-700">
                         The Result
                       </dt>
-                      {/* TODO: Insert verified SEO/GBP metric */}
-                      <dd className="mt-1 text-sm font-medium leading-6 text-[#0F172A]">
-                        [Insert verified metric — e.g., X+ monthly calls from Google Business Profile / Top 3 local pack rankings]
+                      <dd className="mt-2.5 flex flex-wrap gap-2">
+                        <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                          20+ Direct Google Calls
+                        </span>
+                        <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                          20+ Website Enquiries
+                        </span>
                       </dd>
                     </div>
                   </dl>
