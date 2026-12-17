@@ -1,8 +1,9 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { trackEvent, trackLeadConversion } from '@/lib/analytics';
 
 const SERVICE_QUERY_MAP: Record<string, string> = {
   'web-development': 'Custom Website & Web App',
@@ -34,33 +35,67 @@ function ContactFormInner() {
     }
   }, [serviceParam]);
 
+  const [companyFax, setCompanyFax] = useState('');
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const hasStartedRef = useRef(false);
+
+  const handleFormStart = () => {
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    trackEvent('audit_form_start', {
+      form_source: 'Contact Page',
+      page_path: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
 
+    if (trimmedName.length < 2) {
+      setValidationError('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setValidationError('Please enter a valid work email address.');
+      return;
+    }
+    if (trimmedMessage.length < 2) {
+      setValidationError('Please share your website link or project overview.');
+      return;
+    }
+
+    setValidationError(null);
     setStatus('submitting');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/softwarelabdehradun@gmail.com', {
+      const response = await fetch('/api/lead', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone || 'Not provided',
+          source: 'Contact Page',
+          name: trimmedName,
+          email: trimmedEmail,
+          contact: trimmedEmail,
+          phone: formData.phone.trim(),
           service: formData.service,
-          message: formData.message,
-          _subject: `New Inquiry: ${formData.service} (${formData.name})`,
-          _captcha: 'false',
+          message: trimmedMessage,
+          companyFax,
+          pagePath: typeof window !== 'undefined' ? window.location.pathname : '/contact',
         }),
       });
 
       if (response.ok) {
+        trackLeadConversion({
+          formSource: 'Contact Page',
+          pagePath: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+        });
         setStatus('success');
         setFormData({
           name: '',
@@ -69,8 +104,15 @@ function ContactFormInner() {
           service: mappedService,
           message: '',
         });
+        setCompanyFax('');
       } else {
-        setStatus('error');
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        if (response.status === 400 && data?.error) {
+          setValidationError(data.error);
+          setStatus('idle');
+        } else {
+          setStatus('error');
+        }
       }
     } catch {
       setStatus('error');
@@ -96,17 +138,61 @@ function ContactFormInner() {
         </div>
       )}
 
+      {validationError && (
+        <div
+          role="alert"
+          className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-medium text-amber-950"
+        >
+          <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-700" />
+          <span>{validationError}</span>
+        </div>
+      )}
+
       {status === 'error' && (
         <div
           role="alert"
           className="mt-4 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
         >
           <AlertCircle className="mt-0.5 size-4 shrink-0 text-rose-600" />
-          <span>Could not submit form. Please reach out via WhatsApp or call us directly.</span>
+          <span>
+            Could not submit form. Please reach out via{' '}
+            <a
+              href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20would%20like%20to%20discuss%20a%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('whatsapp_click', {
+                  location: 'contact_form_error',
+                  page_path: typeof window !== 'undefined' ? window.location.pathname : '/contact',
+                })
+              }
+              className="font-semibold underline"
+            >
+              WhatsApp (+91 98708 71386)
+            </a>{' '}
+            or email{' '}
+            <a
+              href="mailto:softwarelabdehradun@gmail.com"
+              className="font-semibold underline"
+            >
+              softwarelabdehradun@gmail.com
+            </a>
+            .
+          </span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} onFocusCapture={handleFormStart} className="mt-5 space-y-4">
+        <input
+          type="text"
+          name="companyFax"
+          value={companyFax}
+          onChange={(e) => setCompanyFax(e.target.value)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wide text-slate-700">

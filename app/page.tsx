@@ -10,6 +10,7 @@ import {
   ZapOff,
 } from 'lucide-react';
 import AiSummary from '@/components/AiSummary';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 import AuditRequestForm from '@/components/AuditRequestForm';
 import BlindspotVisual from '@/components/home/BlindspotVisual';
 import HeroVisibilityVisual from '@/components/home/HeroVisibilityVisual';
@@ -83,13 +84,15 @@ export default function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-                <Link
+                <TrackedLink
                   href="#audit-form"
+                  eventName="cta_click"
+                  eventParams={{ location: 'hero' }}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition-colors hover:bg-[#1D4ED8] sm:text-base"
                 >
                   <span>Free SEO Audit</span>
                   <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-                </Link>
+                </TrackedLink>
 
                 <Link
                   href="#results"
@@ -170,13 +173,15 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-7">
-                  <Link
+                  <TrackedLink
                     href="#audit-form"
+                    eventName="cta_click"
+                    eventParams={{ location: 'problem_section' }}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-colors hover:bg-[#1D4ED8] sm:text-base"
                   >
                     <span>Check My AI Visibility</span>
                     <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </Link>
+                  </TrackedLink>
                 </div>
               </div>
             </div>
@@ -210,15 +215,17 @@ export default function HomePage() {
             </div>
 
             <div className="mt-8 text-center">
-              <Link
+              <TrackedLink
                 href="/services"
+                eventName="service_click"
+                eventParams={{ service_name: 'view_all_capabilities' }}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] transition-colors hover:text-[#1D4ED8]"
               >
                 <span>
                   Looking for Next.js development, custom ERP portals, Google Ads, or GA4 tracking? View all capabilities
                 </span>
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
+              </TrackedLink>
             </div>
           </div>
         </section>
@@ -256,9 +263,14 @@ export default function HomePage() {
                   </div>
 
                   <h3 className="mt-4 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
-                    <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                    <TrackedLink
+                      href="/case-studies/sims-college"
+                      eventName="case_study_click"
+                      eventParams={{ project_name: 'SIMS College' }}
+                      className="hover:text-[#2563EB]"
+                    >
                       Nursing College (Dehradun)
-                    </Link>
+                    </TrackedLink>
                   </h3>
 
                   <dl className="mt-5 space-y-4">
@@ -302,13 +314,15 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
-                  <Link
+                  <TrackedLink
                     href="/case-studies/sims-college"
+                    eventName="case_study_click"
+                    eventParams={{ project_name: 'SIMS College' }}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                   >
                     <span>Read SIMS College Case Study</span>
                     <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </Link>
+                  </TrackedLink>
                 </div>
               </article>
 
@@ -325,9 +339,14 @@ export default function HomePage() {
                   </div>
 
                   <h3 className="mt-4 font-display text-xl font-bold text-[#0F172A] sm:text-2xl">
-                    <Link href="/case-studies/aspire-academy" className="hover:text-[#2563EB]">
+                    <TrackedLink
+                      href="/case-studies/aspire-academy"
+                      eventName="case_study_click"
+                      eventParams={{ project_name: 'Aspire Academy' }}
+                      className="hover:text-[#2563EB]"
+                    >
                       Sports Academy (Dehradun)
-                    </Link>
+                    </TrackedLink>
                   </h3>
 
                   <dl className="mt-5 space-y-4">
@@ -357,25 +376,29 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
-                  <Link
+                  <TrackedLink
                     href="/case-studies/aspire-academy"
+                    eventName="case_study_click"
+                    eventParams={{ project_name: 'Aspire Academy' }}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                   >
                     <span>Read Aspire Academy Case Study</span>
                     <ArrowUpRight aria-hidden="true" className="size-4" />
-                  </Link>
+                  </TrackedLink>
                 </div>
               </article>
             </div>
 
             <div className="mt-8 text-center">
-              <Link
+              <TrackedLink
                 href="/work"
+                eventName="case_study_click"
+                eventParams={{ project_name: 'view_all_work' }}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#2563EB]"
               >
                 <span>View all deployed work &amp; case studies</span>
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </Link>
+              </TrackedLink>
             </div>
           </div>
         </section>

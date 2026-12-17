@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
+import { TrackedAnchor, TrackedLink } from '@/components/analytics/TrackedLink';
 import ContactForm from '@/components/ContactForm';
 import { BreadcrumbJsonLd, createFAQStructuredData, JsonLd, ORGANIZATION_ID } from '@/components/JsonLd';
 import { createMetadata, SITE_URL } from '@/lib/seo-config';
@@ -62,12 +63,14 @@ export default function ContactPage() {
           ]}
         >
           <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold">
-            <Link
+            <TrackedLink
               href="/contact?service=audit"
+              eventName="cta_click"
+              eventParams={{ location: 'inner_page_cta' }}
               className="rounded-full border border-[#38BDF8]/30 bg-white/10 px-3.5 py-1.5 text-[#38BDF8] transition-colors hover:bg-white/15"
             >
               Free SEO Audit
-            </Link>
+            </TrackedLink>
             <Link
               href="/contact?service=seo-retainer"
               className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-slate-200 transition-colors hover:border-[#38BDF8]/50 hover:text-white"
@@ -110,8 +113,10 @@ export default function ContactPage() {
                 </p>
 
                 <div className="mt-6 space-y-3 text-sm text-[#0F172A]">
-                  <a
+                  <TrackedAnchor
                     href="tel:+919870871386"
+                    eventName="phone_click"
+                    eventParams={{ location: 'contact_page' }}
                     className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
                   >
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
@@ -123,12 +128,14 @@ export default function ContactPage() {
                       </p>
                       <p className="font-semibold text-[#0F172A]">+91 98708 71386</p>
                     </div>
-                  </a>
+                  </TrackedAnchor>
 
-                  <a
+                  <TrackedAnchor
                     href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20would%20like%20my%20free%203-minute%20AI%20Visibility%20Audit."
                     target="_blank"
                     rel="noopener noreferrer"
+                    eventName="whatsapp_click"
+                    eventParams={{ location: 'contact_page' }}
                     className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
                   >
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 text-[#2563EB]">
@@ -140,7 +147,7 @@ export default function ContactPage() {
                       </p>
                       <p className="font-semibold text-[#0F172A]">WhatsApp (+91 98708 71386)</p>
                     </div>
-                  </a>
+                  </TrackedAnchor>
 
                   <a
                     href="mailto:softwarelabdehradun@gmail.com"

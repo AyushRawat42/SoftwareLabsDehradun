@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import { TrackedAnchor, TrackedLink } from '@/components/analytics/TrackedLink';
 import {
   companyLinks,
   industryLinks,
@@ -33,9 +34,20 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {seoAeoFooterLinks.map((link) => (
                 <li key={`${link.href}-${link.label}`}>
-                  <Link className="text-sm text-slate-300 transition-colors hover:text-[#38BDF8]" href={link.href}>
-                    {link.label}
-                  </Link>
+                  {link.href === '/#audit-form' ? (
+                    <TrackedLink
+                      className="text-sm text-slate-300 transition-colors hover:text-[#38BDF8]"
+                      href={link.href}
+                      eventName="cta_click"
+                      eventParams={{ location: 'footer' }}
+                    >
+                      {link.label}
+                    </TrackedLink>
+                  ) : (
+                    <Link className="text-sm text-slate-300 transition-colors hover:text-[#38BDF8]" href={link.href}>
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -92,10 +104,15 @@ export default function Footer() {
                 <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#38BDF8]" />
                 Dehradun, Uttarakhand, India
               </Link>
-              <a className="flex items-center gap-2 transition-colors hover:text-[#38BDF8]" href="tel:+919870871386">
+              <TrackedAnchor
+                className="flex items-center gap-2 transition-colors hover:text-[#38BDF8]"
+                href="tel:+919870871386"
+                eventName="phone_click"
+                eventParams={{ location: 'footer' }}
+              >
                 <Phone aria-hidden="true" className="size-4 shrink-0 text-[#38BDF8]" />
                 +91 98708 71386
-              </a>
+              </TrackedAnchor>
               <a className="flex items-center gap-2 break-all transition-colors hover:text-[#38BDF8]" href="mailto:softwarelabdehradun@gmail.com">
                 <Mail aria-hidden="true" className="size-4 shrink-0 text-[#38BDF8]" />
                 softwarelabdehradun@gmail.com

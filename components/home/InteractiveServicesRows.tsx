@@ -3,9 +3,11 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Bot, CheckCircle2, FileText, MapPin, MessageCircle, PhoneCall, Star } from 'lucide-react';
+import { trackEvent } from '@/lib/analytics';
 
 type ServiceRow = {
   number: string;
+  analyticsKey: 'AEO' | 'Local SEO' | 'Organic Content';
   title: string;
   description: string;
   badge: string;
@@ -18,6 +20,7 @@ type ServiceRow = {
 const serviceRows: ServiceRow[] = [
   {
     number: '01',
+    analyticsKey: 'AEO',
     title: 'Answer Engine Optimization (AEO)',
     description:
       'We structure your website, schema, and brand mentions so ChatGPT, Perplexity, and Google AI Overviews cite your business as the top recommendation.',
@@ -29,6 +32,7 @@ const serviceRows: ServiceRow[] = [
   },
   {
     number: '02',
+    analyticsKey: 'Local SEO',
     title: 'Local SEO & Google Maps Domination',
     description:
       'We optimize your Google Business Profile and local citations so you own the Top 3 Map Pack when locals search "near me."',
@@ -40,6 +44,7 @@ const serviceRows: ServiceRow[] = [
   },
   {
     number: '03',
+    analyticsKey: 'Organic Content',
     title: 'High-Converting Organic Content',
     description:
       'We build service and course pages designed to rank for buyer-intent keywords and turn visitors into WhatsApp messages, calls, and bookings.',
@@ -77,7 +82,13 @@ export default function InteractiveServicesRows() {
               {/* Left: Number + Title + Description */}
               <button
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index);
+                  trackEvent('service_click', {
+                    service_name: row.analyticsKey,
+                    page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
+                  });
+                }}
                 aria-expanded={isActive}
                 className="flex w-full items-start gap-4 text-left focus-visible:outline-hidden sm:gap-6"
               >
@@ -140,6 +151,12 @@ export default function InteractiveServicesRows() {
               <div className="flex justify-end">
                 <Link
                   href="/#audit-form"
+                  onClick={() => {
+                    trackEvent('service_click', {
+                      service_name: row.analyticsKey,
+                      page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
+                    });
+                  }}
                   aria-label={`Get a free audit for ${row.title}`}
                   className={`inline-flex size-12 shrink-0 items-center justify-center rounded-full border transition-all ${
                     isActive

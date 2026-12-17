@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 
 type HeroCta = {
   label: string;
@@ -53,23 +54,37 @@ export default function InnerPageHero({
         {(primaryCta || secondaryCta) && (
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             {primaryCta ? (
-              <Link
+              <TrackedLink
                 href={primaryCta.href}
+                eventName={
+                  primaryCta.href.includes('#audit-form') ||
+                  primaryCta.label.toLowerCase().includes('audit')
+                    ? 'cta_click'
+                    : undefined
+                }
+                eventParams={{ location: 'inner_page_cta' }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition-colors hover:bg-[#1D4ED8] sm:text-base"
               >
                 <span>{primaryCta.label}</span>
                 <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-              </Link>
+              </TrackedLink>
             ) : null}
 
             {secondaryCta ? (
-              <Link
+              <TrackedLink
                 href={secondaryCta.href}
+                eventName={
+                  secondaryCta.href.includes('#audit-form') ||
+                  secondaryCta.label.toLowerCase().includes('audit')
+                    ? 'cta_click'
+                    : undefined
+                }
+                eventParams={{ location: 'inner_page_cta' }}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-center text-sm font-semibold text-white transition-colors hover:border-[#38BDF8]/60 hover:bg-white/10 sm:text-base"
               >
                 <span>{secondaryCta.label}</span>
                 <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#38BDF8]" />
-              </Link>
+              </TrackedLink>
             ) : null}
           </div>
         )}

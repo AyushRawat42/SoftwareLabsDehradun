@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { TrackedAnchor } from '@/components/analytics/TrackedLink';
 
 export default function FinalCtaSection() {
   return (
@@ -21,12 +22,24 @@ export default function FinalCtaSection() {
           </Link>
 
           <address className="mt-10 flex flex-col items-center justify-center gap-5 border-t border-slate-700 pt-7 text-sm not-italic text-slate-200 sm:flex-row sm:flex-wrap sm:gap-x-8">
-            <a className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="tel:+919870871386">
-              <Phone aria-hidden="true" className="size-4 text-blue-300" /> +91 9870871386
-            </a>
-            <a className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="https://wa.me/919870871386" target="_blank" rel="noopener noreferrer">
+            <TrackedAnchor
+              className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              href="tel:+919870871386"
+              eventName="phone_click"
+              eventParams={{ location: 'final_cta' }}
+            >
+              <Phone aria-hidden="true" className="size-4 text-blue-300" /> +91 98708 71386
+            </TrackedAnchor>
+            <TrackedAnchor
+              className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              href="https://wa.me/919870871386"
+              target="_blank"
+              rel="noopener noreferrer"
+              eventName="whatsapp_click"
+              eventParams={{ location: 'final_cta' }}
+            >
               <Phone aria-hidden="true" className="size-4 text-blue-300" /> WhatsApp
-            </a>
+            </TrackedAnchor>
             <a className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" href="mailto:softwarelabdehradun@gmail.com">
               <Mail aria-hidden="true" className="size-4 text-blue-300" /> softwarelabdehradun@gmail.com
             </a>

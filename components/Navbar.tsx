@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import BrandLogo from '@/components/BrandLogo';
+import { trackEvent } from '@/lib/analytics';
 import { capabilityDropdownLinks, seoAeoNavLinks } from '@/lib/site-navigation';
 
 function isActive(pathname: string, href: string) {
@@ -45,7 +46,10 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             href="/#audit-form"
-            onClick={closeMenus}
+            onClick={() => {
+              trackEvent('cta_click', { location: 'navbar', page_path: pathname });
+              closeMenus();
+            }}
             className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#1D4ED8]"
           >
             <span>Free SEO Audit</span>
@@ -163,7 +167,10 @@ export default function Navbar() {
           <div className="mt-3 pt-3 border-t border-white/10 lg:mt-0 lg:border-0 lg:pt-0 lg:shrink-0">
             <Link
               href="/#audit-form"
-              onClick={closeMenus}
+              onClick={() => {
+                trackEvent('cta_click', { location: 'navbar', page_path: pathname });
+                closeMenus();
+              }}
               className="inline-flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-950/30 transition-colors hover:bg-[#1D4ED8] lg:w-auto"
             >
               <span>Free SEO Audit</span>

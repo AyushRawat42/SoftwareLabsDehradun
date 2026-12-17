@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, ExternalLink, Search, Target, TrendingUp } from 'lucide-react';
 import AiSummary from '@/components/AiSummary';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -209,18 +210,28 @@ export default function SeoDigitalMarketingPage() {
                   Technical SEO &amp; Paid Search Execution in Production
                 </h2>
               </div>
-              <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+              <TrackedLink
+                href="/work"
+                eventName="case_study_click"
+                eventParams={{ project_name: 'view_all_work' }}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              >
                 <span>Explore full portfolio</span>
                 <ArrowUpRight className="size-4" />
-              </Link>
+              </TrackedLink>
             </div>
 
             <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-lg font-bold text-[#0F172A] sm:text-xl">
-                  <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                  <TrackedLink
+                    href="/case-studies/sims-college"
+                    eventName="case_study_click"
+                    eventParams={{ project_name: 'SIMS College' }}
+                    className="hover:text-[#2563EB]"
+                  >
                     Sushila Institute of Medical Sciences (www.sims.college)
-                  </Link>
+                  </TrackedLink>
                 </h3>
                 <a
                   href="https://sims.college/"
@@ -235,12 +246,22 @@ export default function SeoDigitalMarketingPage() {
                 Executed a technical SEO sprint, regional keyword ranking program across Dehradun &amp; Uttarakhand, and restructured Google Search &amp; Performance Max campaigns tied directly to Next.js quick-apply admissions modals and verified GA4/GTM conversion events.
               </p>
               <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold">
-                <Link href="/case-studies/sims-college" className="text-[#2563EB] hover:text-[#1D4ED8]">
+                <TrackedLink
+                  href="/case-studies/sims-college"
+                  eventName="case_study_click"
+                  eventParams={{ project_name: 'SIMS College' }}
+                  className="text-[#2563EB] hover:text-[#1D4ED8]"
+                >
                   View SIMS Case Study →
-                </Link>
-                <Link href="/work" className="text-[#475569] hover:text-[#2563EB]">
+                </TrackedLink>
+                <TrackedLink
+                  href="/work"
+                  eventName="case_study_click"
+                  eventParams={{ project_name: 'view_all_work' }}
+                  className="text-[#475569] hover:text-[#2563EB]"
+                >
                   All Deployed Work →
-                </Link>
+                </TrackedLink>
                 <Link href="/contact?service=seo-retainer" className="text-[#2563EB] hover:underline">
                   Request SEO &amp; Ads Audit →
                 </Link>

@@ -1,14 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { trackEvent, trackLeadConversion } from '@/lib/analytics';
 
 export default function AuditRequestForm() {
   const [name, setName] = useState('');
   const [website, setWebsite] = useState('');
   const [contact, setContact] = useState('');
+  const [companyFax, setCompanyFax] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const hasStartedRef = useRef(false);
+
+  const handleFormStart = () => {
+    if (hasStartedRef.current) return;
+    hasStartedRef.current = true;
+    trackEvent('audit_form_start', {
+      form_source: 'Homepage Free SEO Audit',
+      page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
+    });
+  };
 
   const validate = () => {
     const trimmedName = name.trim();
@@ -43,29 +55,41 @@ export default function AuditRequestForm() {
     setStatus('submitting');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/softwarelabdehradun@gmail.com', {
+      const response = await fetch('/api/lead', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          source: 'Homepage Free SEO Audit',
           name: name.trim(),
-          websiteOrMapsLink: website.trim(),
-          whatsappOrEmail: contact.trim(),
+          website: website.trim(),
+          contact: contact.trim(),
           service: 'Free 3-Minute AI Visibility & Local SEO Audit',
-          _subject: `Free AI Visibility Audit Request: ${name.trim()} (${website.trim()})`,
-          _captcha: 'false',
+          companyFax,
+          pagePath: typeof window !== 'undefined' ? window.location.pathname : '/',
         }),
       });
 
       if (response.ok) {
+        trackLeadConversion({
+          formSource: 'Homepage Free SEO Audit',
+          pagePath: typeof window !== 'undefined' ? window.location.pathname : '/',
+        });
         setStatus('success');
         setName('');
         setWebsite('');
         setContact('');
+        setCompanyFax('');
       } else {
-        setStatus('error');
+        const data = (await response.json().catch(() => null)) as { error?: string } | null;
+        if (response.status === 400 && data?.error) {
+          setValidationError(data.error);
+          setStatus('idle');
+        } else {
+          setStatus('error');
+        }
       }
     } catch {
       setStatus('error');
@@ -99,7 +123,22 @@ export default function AuditRequestForm() {
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocusCapture={handleFormStart}
+          noValidate
+          className="space-y-4"
+        >
+          <input
+            type="text"
+            name="companyFax"
+            value={companyFax}
+            onChange={(e) => setCompanyFax(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
           {validationError && (
             <div
               role="alert"
@@ -122,9 +161,22 @@ export default function AuditRequestForm() {
                   href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20would%20like%20my%20free%203-minute%20AI%20Visibility%20Audit."
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('whatsapp_click', {
+                      location: 'audit_form_error',
+                      page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
+                    })
+                  }
                   className="font-semibold underline"
                 >
                   WhatsApp (+91 98708 71386)
+                </a>{' '}
+                or email{' '}
+                <a
+                  href="mailto:softwarelabdehradun@gmail.com"
+                  className="font-semibold underline"
+                >
+                  softwarelabdehradun@gmail.com
                 </a>
                 .
               </span>

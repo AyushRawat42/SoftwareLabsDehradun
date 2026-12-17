@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Activity, ArrowUpRight, BarChart3, CheckCircle2, ExternalLink, Server } from 'lucide-react';
 import AiSummary from '@/components/AiSummary';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -209,19 +210,29 @@ export default function WebAnalyticsTrackingPage() {
                   End-to-End GTM, GA4 &amp; Lead Funnel Implementations
                 </h2>
               </div>
-              <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+              <TrackedLink
+                href="/work"
+                eventName="case_study_click"
+                eventParams={{ project_name: 'view_all_work' }}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              >
                 <span>Explore portfolio</span>
                 <ArrowUpRight className="size-4" />
-              </Link>
+              </TrackedLink>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
               <article className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                    <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                    <TrackedLink
+                      href="/case-studies/sims-college"
+                      eventName="case_study_click"
+                      eventParams={{ project_name: 'SIMS College' }}
+                      className="hover:text-[#2563EB]"
+                    >
                       Sushila Institute of Medical Sciences (SIMS)
-                    </Link>
+                    </TrackedLink>
                   </h3>
                   <a
                     href="https://sims.college/"

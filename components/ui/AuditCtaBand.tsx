@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowUpRight, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import { TrackedAnchor, TrackedLink } from '@/components/analytics/TrackedLink';
 
 type AuditCtaBandProps = {
   badge?: string;
@@ -47,43 +47,59 @@ export default function AuditCtaBand({
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-end">
               <div className="flex flex-wrap items-center gap-3">
-                <Link
+                <TrackedLink
                   href={primaryHref}
+                  eventName={
+                    primaryHref.includes('#audit-form') || primaryLabel.toLowerCase().includes('audit')
+                      ? 'cta_click'
+                      : undefined
+                  }
+                  eventParams={{ location: 'inner_page_cta' }}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/40 transition-colors hover:bg-[#1D4ED8]"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowUpRight aria-hidden="true" className="size-4" />
-                </Link>
+                </TrackedLink>
 
                 {secondaryLabel && secondaryHref ? (
-                  <Link
+                  <TrackedLink
                     href={secondaryHref}
+                    eventName={
+                      secondaryHref.includes('#audit-form') || secondaryLabel.toLowerCase().includes('audit')
+                        ? 'cta_click'
+                        : undefined
+                    }
+                    eventParams={{ location: 'inner_page_cta' }}
                     className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#38BDF8]/60 hover:bg-white/10"
                   >
                     <span>{secondaryLabel}</span>
                     <ArrowUpRight aria-hidden="true" className="size-4 text-[#38BDF8]" />
-                  </Link>
+                  </TrackedLink>
                 ) : null}
               </div>
 
               {showDirectContacts ? (
                 <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-medium text-slate-300">
-                  <a
+                  <TrackedAnchor
                     href="https://wa.me/919870871386?text=Hello%20Software%20Lab,%20I%20would%20like%20my%20free%203-minute%20AI%20Visibility%20Audit."
                     target="_blank"
                     rel="noopener noreferrer"
+                    eventName="whatsapp_click"
+                    eventParams={{ location: 'inner_page_cta' }}
                     className="inline-flex items-center gap-1.5 transition-colors hover:text-[#38BDF8]"
                   >
                     <MessageCircle aria-hidden="true" className="size-3.5 text-[#38BDF8]" />
                     <span>WhatsApp Us</span>
-                  </a>
-                  <a
+                  </TrackedAnchor>
+                  <TrackedAnchor
                     href="tel:+919870871386"
+                    eventName="phone_click"
+                    eventParams={{ location: 'inner_page_cta' }}
                     className="inline-flex items-center gap-1.5 transition-colors hover:text-[#38BDF8]"
                   >
                     <Phone aria-hidden="true" className="size-3.5 text-[#38BDF8]" />
                     <span>+91 98708 71386</span>
-                  </a>
+                  </TrackedAnchor>
                 </div>
               ) : null}
             </div>

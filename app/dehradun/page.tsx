@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Activity, ArrowUpRight, CheckCircle2, Code2, ExternalLink, Search } from 'lucide-react';
 import AiSummary from '@/components/AiSummary';
+import { TrackedLink } from '@/components/analytics/TrackedLink';
 import AuditCtaBand from '@/components/ui/AuditCtaBand';
 import InnerPageHero from '@/components/ui/InnerPageHero';
 import SectionBadge from '@/components/ui/SectionBadge';
@@ -206,19 +207,29 @@ export default function DehradunPage() {
                   Dehradun &amp; Regional Institutions We Have Shipped For
                 </h2>
               </div>
-              <Link href="/work" className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]">
+              <TrackedLink
+                href="/work"
+                eventName="case_study_click"
+                eventParams={{ project_name: 'view_all_work' }}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+              >
                 <span>Explore all case studies</span>
                 <ArrowUpRight className="size-4" />
-              </Link>
+              </TrackedLink>
             </div>
 
             <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
               <article className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display text-base font-bold text-[#0F172A]">
-                    <Link href="/case-studies/sims-college" className="hover:text-[#2563EB]">
+                    <TrackedLink
+                      href="/case-studies/sims-college"
+                      eventName="case_study_click"
+                      eventParams={{ project_name: 'SIMS College' }}
+                      className="hover:text-[#2563EB]"
+                    >
                       Sushila Institute of Medical Sciences
-                    </Link>
+                    </TrackedLink>
                   </h3>
                   <a
                     href="https://sims.college/"
@@ -246,9 +257,14 @@ export default function DehradunPage() {
               <article className="rounded-2xl border border-slate-200 bg-white p-6">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-display text-base font-bold text-[#0F172A]">
-                    <Link href="/case-studies/aspire-academy" className="hover:text-[#2563EB]">
+                    <TrackedLink
+                      href="/case-studies/aspire-academy"
+                      eventName="case_study_click"
+                      eventParams={{ project_name: 'Aspire Academy' }}
+                      className="hover:text-[#2563EB]"
+                    >
                       Aspire Sports &amp; Defence Academy
-                    </Link>
+                    </TrackedLink>
                   </h3>
                   <a
                     href="https://www.theaspireacademy.in/"
