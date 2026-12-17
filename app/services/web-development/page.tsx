@@ -133,13 +133,19 @@ export default function WebDevelopmentPage() {
                     </li>
                   </ul>
                 </div>
-                <div className="mt-6 border-t border-slate-200 pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
                   <Link
                     href="/contact?service=web-development"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
                   >
                     <span>Scope a Speed &amp; Conversion Rebuild</span>
                     <ArrowUpRight className="size-4" />
+                  </Link>
+                  <Link
+                    href="/blog/wordpress-to-nextjs-migration-services-guide"
+                    className="text-xs font-semibold text-[#475569] hover:text-[#2563EB]"
+                  >
+                    Read our technical WordPress to Next.js migration services guide →
                   </Link>
                 </div>
               </article>

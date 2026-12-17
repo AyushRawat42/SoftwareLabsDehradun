@@ -347,6 +347,10 @@ export const services = {
     technologies: [...provenStack, 'Google Ads', 'Google Analytics 4 and Google Tag Manager'],
     whyChoose:
       'We pair Google Search and Performance Max retainers with fast Next.js landing pages and server-side conversion tracking—charging a flat monthly fee instead of taking a percentage cut of your media budget.',
+    editorialLink: {
+      href: '/blog/google-ads-management-company-guide',
+      label: 'Read our engineering-led guide on how to choose a Google Ads management company',
+    },
     projects: [
       { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Mobile-first admissions portal with direct WhatsApp enquiry routing.' },
       { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'High-speed admissions website paired with structured search campaigns.' },
@@ -394,6 +398,10 @@ export const services = {
     technologies: [...provenStack, 'Google Analytics 4', 'Google Tag Manager', 'Meta Pixel'],
     whyChoose:
       'Every project we ship uses clean Google Tag Manager dataLayers, GA4 key events, and deduplicated Meta Conversions API (CAPI) setups—validated in debug diagnostics so every call, WhatsApp click, and form lead is accounted for.',
+    editorialLink: {
+      href: '/blog/conversion-tracking-services-india-guide',
+      label: 'Read our technical guide to conversion tracking services in India (GA4, GTM, Meta CAPI & audit checklist)',
+    },
     projects: [
       { name: 'The Software Lab platform', href: '/contact', detail: 'Live GA4 and Google Tag Manager conversion architecture.' },
       { name: 'Admissions enquiry journeys', href: '/work', detail: 'Education enquiry and registration funnels wired for full-funnel attribution.' },

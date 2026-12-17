@@ -260,6 +260,11 @@ export const BLOG_SLUGS = [
   'nextjs-vs-wordpress-institutional-corporate-websites',
   'double-inquiries-education-healthcare-google-ads-seo',
   'ga4-gtm-conversion-tracking-for-b2b-lead-generation',
+  'college-erp-software-development-company-guide',
+  'wordpress-to-nextjs-migration-services-guide',
+  'conversion-tracking-services-india-guide',
+  'school-management-software-development-guide',
+  'google-ads-management-company-guide',
 ] as const;
 
 export const ROUTE_PATHS = [

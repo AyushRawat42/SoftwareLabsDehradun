@@ -118,6 +118,10 @@ export const industrySolutions = {
     ],
     whyChoose:
       'The Software Lab builds custom school and college portal experiences tailored to institutional workflows—keeping admissions, parent communication, and academic administration clear and reliable.',
+    editorialLink: {
+      href: '/blog/school-management-software-development-guide',
+      label: 'Read our engineering guide to school management software development in India',
+    },
     faqs: [
       { question: 'What education software can The Software Lab develop?', answer: 'The team can scope school and college websites, admissions journeys, student management workflows, parent-student portals and ERP modules. Requirements and integrations are confirmed with each institution.' },
       { question: 'Can school and college systems be connected?', answer: 'Potential integrations can be reviewed during discovery. Feasibility depends on existing products, data formats, access, security and the institution’s requirements.' },
@@ -292,6 +296,10 @@ export const industrySolutions = {
     ],
     whyChoose:
       'Our school portal architecture replaces scattered WhatsApp broadcasts with dedicated, mobile-friendly parent and student dashboards tailored to your school’s roles and policies.',
+    editorialLink: {
+      href: '/blog/school-management-software-development-guide',
+      label: 'Read our complete school management software development & architecture guide',
+    },
     faqs: [
       { question: 'What can school management software include?', answer: 'A school platform may include student and class records, attendance, circulars, homework, parent-student access and selected fee or report-card workflows. Exact modules depend on school requirements.' },
       { question: 'Can parents and students use a portal?', answer: 'A parent-student portal can present agreed school information through a responsive interface. Roles, access and the information shared are defined by the school.' },

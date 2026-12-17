@@ -73,14 +73,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
 
-  const isCollegeERPGuide = post.slug === 'college-erp-software-development-company-guide';
-  const collegeERPGuideSchema = isCollegeERPGuide
+  const usesArticleFaqGraph =
+    post.slug === 'college-erp-software-development-company-guide' ||
+    post.slug === 'wordpress-to-nextjs-migration-services-guide' ||
+    post.slug === 'conversion-tracking-services-india-guide' ||
+    post.slug === 'school-management-software-development-guide' ||
+    post.slug === 'google-ads-management-company-guide';
+  const articleFaqGraphSchema = usesArticleFaqGraph
     ? {
         '@context': 'https://schema.org',
         '@graph': [
           {
             ...articleSchema,
             '@type': 'Article',
+            url: `${SITE_URL}/blog/${post.slug}`,
             author: {
               '@type': 'Organization',
               name: 'Software Lab',
@@ -104,8 +110,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
-      {collegeERPGuideSchema ? (
-        <JsonLd data={collegeERPGuideSchema} />
+      {articleFaqGraphSchema ? (
+        <JsonLd data={articleFaqGraphSchema} />
       ) : (
         <>
           <BreadcrumbJsonLd items={breadcrumbs} />
