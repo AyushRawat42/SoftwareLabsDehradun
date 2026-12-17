@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
 import type { ReactNode } from 'react';
-import JourneyTracker from '@/components/analytics/JourneyTracker';
+import AnalyticsProvider from '@/components/AnalyticsProvider';
 import Footer from '@/components/Footer';
 import FloatingAuditCta from '@/components/FloatingAuditCta';
 import { JsonLd, sitewideEntityGraph } from '@/components/JsonLd';
@@ -53,17 +52,7 @@ export const viewport: Viewport = {
   themeColor: '#0B1B34',
 };
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
-const ENABLE_LOCAL_ANALYTICS = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
-const SHOULD_RENDER_ANALYTICS =
-  process.env.NODE_ENV === 'production' || ENABLE_LOCAL_ANALYTICS;
-
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const hostGuard = ENABLE_LOCAL_ANALYTICS
-    ? 'true'
-    : '(window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1")';
-
   return (
     <html lang="en-IN">
       <head>
@@ -75,37 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         />
       </head>
       <body className="min-h-screen antialiased">
-        {SHOULD_RENDER_ANALYTICS && GA_MEASUREMENT_ID ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`if (${hostGuard}) {
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){window.dataLayer.push(arguments);}
-                window.gtag = gtag;
-                gtag('js', new Date());
-                gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)}, { send_page_view: false });
-              }`}
-            </Script>
-          </>
-        ) : null}
-
-        {SHOULD_RENDER_ANALYTICS && CLARITY_ID ? (
-          <Script id="clarity-init" strategy="afterInteractive">
-            {`if (${hostGuard}) {
-              (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", ${JSON.stringify(CLARITY_ID)});
-            }`}
-          </Script>
-        ) : null}
-
-        <JourneyTracker />
+        <AnalyticsProvider />
         <JsonLd data={sitewideEntityGraph} />
         <Navbar />
         {children}

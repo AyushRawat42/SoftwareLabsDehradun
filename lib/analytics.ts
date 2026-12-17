@@ -6,22 +6,38 @@ type AnalyticsWindow = Window & {
 
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
 
+export const INTERNAL_USER_STORAGE_KEY = 'sl_internal_user';
+
 const PII_KEY_PATTERN = /^(name|full_name|email|phone|whatsapp|contact|message)$/i;
 
 /**
+ * Returns true for internal team devices (opted out via `sl_internal_user`)
+ * or local development hosts (`localhost` / `127.0.0.1`).
+ */
+export function isInternalUser(): boolean {
+  if (typeof window === 'undefined') return false;
+
+  const hostname = window.location.hostname;
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return true;
+  }
+
+  try {
+    return window.localStorage.getItem(INTERNAL_USER_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Checks whether analytics tracking should run in the current browser context.
- * Blocks localhost hits unless NEXT_PUBLIC_ENABLE_ANALYTICS is explicitly "true".
  */
 export function isTrackingEnabled(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isInternalUser()) return false;
 
-  const enableLocal = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
-  if (enableLocal) return true;
-
-  if (process.env.NODE_ENV !== 'production') return false;
-
-  const hostname = window.location.hostname;
-  return hostname !== 'localhost' && hostname !== '127.0.0.1';
+  if (process.env.NODE_ENV === 'production') return true;
+  return process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
 }
 
 function sanitizeParams(params?: AnalyticsEventParams): Record<string, string | number | boolean> {
@@ -38,10 +54,11 @@ function sanitizeParams(params?: AnalyticsEventParams): Record<string, string | 
 
 /**
  * Safely sends a custom GA4 event without throwing when blockers are active.
+ * Returns immediately for internal team users or localhost.
  */
 export function trackEvent(eventName: string, params?: AnalyticsEventParams): void {
   try {
-    if (!isTrackingEnabled()) return;
+    if (isInternalUser() || !isTrackingEnabled()) return;
 
     const win = window as AnalyticsWindow;
     const cleanParams = sanitizeParams(params);
@@ -59,7 +76,7 @@ export function trackEvent(eventName: string, params?: AnalyticsEventParams): vo
  */
 export function trackPageView(pagePath: string): void {
   try {
-    if (!isTrackingEnabled()) return;
+    if (isInternalUser() || !isTrackingEnabled()) return;
 
     const win = window as AnalyticsWindow;
     if (typeof win.gtag === 'function') {
@@ -79,7 +96,7 @@ export function trackPageView(pagePath: string): void {
  */
 export function setClarityTag(key: string, value: string): void {
   try {
-    if (!isTrackingEnabled()) return;
+    if (isInternalUser() || !isTrackingEnabled()) return;
     if (PII_KEY_PATTERN.test(key)) return;
 
     const win = window as AnalyticsWindow;
