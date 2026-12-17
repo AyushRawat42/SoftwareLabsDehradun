@@ -25,6 +25,10 @@ export type IndustrySolutionContent = {
   beneficiaries: string[];
   projects: Array<{ name: string; detail: string; href?: string }>;
   whyChoose: string;
+  editorialLink?: {
+    href: string;
+    label: string;
+  };
   faqs: ServiceFAQ[];
   ctaTitle: string;
 };
@@ -347,6 +351,10 @@ export const industrySolutions = {
     ],
     whyChoose:
       'We engineer modular college portals and institutional websites designed around academic administration, NEP 2020 credit tracking, NAAC documentation, and streamlined student admissions.',
+    editorialLink: {
+      href: '/blog/college-erp-software-development-company-guide',
+      label: 'Read our engineering guide to choosing a college ERP software development company',
+    },
     faqs: [
       { question: 'What modules can college ERP software include?', answer: 'Possible modules include student lifecycle, academic administration, course and program information, examination workflows, admissions and institutional reporting. Module scope is confirmed with the institution.' },
       { question: 'Can a college ERP support different programs or campuses?', answer: 'The requirements can be assessed during discovery, including program structures, roles, data ownership and campus-specific workflows. Architecture and scope depend on those details.' },

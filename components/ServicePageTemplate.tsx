@@ -186,6 +186,16 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
                 Why Choose Software Lab?
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-7 text-[#475569]">{service.whyChoose}</p>
+              {service.editorialLink ? (
+                <p className="mt-4 max-w-4xl text-sm leading-7 text-[#475569]">
+                  <Link
+                    href={service.editorialLink.href}
+                    className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+                  >
+                    {service.editorialLink.label}
+                  </Link>
+                </p>
+              ) : null}
             </div>
           </div>
         </section>

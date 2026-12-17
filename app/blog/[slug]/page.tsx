@@ -58,7 +58,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   ];
 
   const articleSchema = {
-    '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
@@ -74,16 +73,51 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
   };
 
+  const isCollegeERPGuide = post.slug === 'college-erp-software-development-company-guide';
+  const collegeERPGuideSchema = isCollegeERPGuide
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            ...articleSchema,
+            '@type': 'Article',
+            author: {
+              '@type': 'Organization',
+              name: 'Software Lab',
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'Software Lab',
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: post.faqs.map(({ question, answer }) => ({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: { '@type': 'Answer', text: answer },
+            })),
+          },
+        ],
+      }
+    : null;
+
   return (
     <>
-      <BreadcrumbJsonLd items={breadcrumbs} />
-      <JsonLd data={createFAQStructuredData(post.faqs)} />
-      <JsonLd data={articleSchema} />
+      {collegeERPGuideSchema ? (
+        <JsonLd data={collegeERPGuideSchema} />
+      ) : (
+        <>
+          <BreadcrumbJsonLd items={breadcrumbs} />
+          <JsonLd data={createFAQStructuredData(post.faqs)} />
+          <JsonLd data={{ '@context': 'https://schema.org', ...articleSchema }} />
+        </>
+      )}
 
       <main className="overflow-x-clip bg-white text-[#0F172A]">
         <InnerPageHero
           title={post.title}
-          description={post.description}
+          description={post.directAnswer ?? post.description}
           meta={
             <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-300">
               <span>By {post.author}</span>
@@ -155,6 +189,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                               ))}
                             </ul>
                           ) : null}
+                          {sub.links && sub.links.length > 0 ? (
+                            <p className="mt-4 text-sm leading-7 text-[#475569]">
+                              Related:{' '}
+                              {sub.links.map((link, idx) => (
+                                <span key={link.href}>
+                                  {idx > 0 ? ' · ' : ''}
+                                  <Link
+                                    href={link.href}
+                                    className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+                                  >
+                                    {link.label}
+                                  </Link>
+                                </span>
+                              ))}
+                            </p>
+                          ) : null}
                         </div>
                       ))}
                     </div>
@@ -168,6 +218,36 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         </li>
                       ))}
                     </ul>
+                  ) : null}
+
+                  {section.table ? (
+                    <div className="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+                      <table className="min-w-[720px] w-full border-collapse text-left text-sm">
+                        <thead className="bg-[#0B1B34] text-white">
+                          <tr>
+                            {section.table.headers.map((header) => (
+                              <th key={header} scope="col" className="px-4 py-3 font-semibold">
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.table.rows.map((row, rowIndex) => (
+                            <tr key={rowIndex} className="border-t border-slate-200">
+                              {row.map((cell, cellIndex) => (
+                                <td
+                                  key={cellIndex}
+                                  className="px-4 py-3 leading-6 text-[#475569]"
+                                >
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   ) : null}
 
                   {section.callout ? (
@@ -261,7 +341,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <h2 id="article-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A]">
                 Frequently Asked Questions
               </h2>
-              <FAQAccordion faqs={post.faqs} />
+              <FAQAccordion faqs={post.faqs} questionsAsHeadings />
             </section>
           </div>
         </article>

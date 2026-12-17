@@ -19,6 +19,10 @@ export type ServiceContent = {
   features: string[];
   technologies: string[];
   whyChoose: string;
+  editorialLink?: {
+    href: string;
+    label: string;
+  };
   projects: Array<{ name: string; href: string; detail: string }>;
   costTimeline: string;
   faqs: ServiceFAQ[];
@@ -151,6 +155,10 @@ export const services = {
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
       'We build connected operational systems for admissions, fees, attendance, sales pipelines, and institutional reporting. Every ERP module is scoped around your institution or business workflows rather than forcing rigid off-the-shelf templates.',
+    editorialLink: {
+      href: '/blog/college-erp-software-development-company-guide',
+      label: 'Read our engineering guide to choosing a college ERP software development company',
+    },
     projects: [
       { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'College and university ERP portal with NEP 2020 and NAAC workflows.' },
       { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'School ERP and parent-student operational portal.' },

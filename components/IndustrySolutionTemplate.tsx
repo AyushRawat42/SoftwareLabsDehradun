@@ -234,6 +234,16 @@ export default function IndustrySolutionTemplate({ content }: { content: Industr
                 Why Choose Software Lab?
               </h2>
               <p className="mt-4 max-w-4xl text-base leading-7 text-[#475569]">{content.whyChoose}</p>
+              {content.editorialLink ? (
+                <p className="mt-4 max-w-4xl text-sm leading-7 text-[#475569]">
+                  <Link
+                    href={content.editorialLink.href}
+                    className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+                  >
+                    {content.editorialLink.label}
+                  </Link>
+                </p>
+              ) : null}
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
