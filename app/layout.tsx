@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { GoogleTagManager } from '@next/third-parties/google';
 import AnalyticsProvider from '@/components/AnalyticsProvider';
 import Footer from '@/components/Footer';
 import FloatingAuditCta from '@/components/FloatingAuditCta';
@@ -7,6 +8,11 @@ import { JsonLd, sitewideEntityGraph } from '@/components/JsonLd';
 import Navbar from '@/components/Navbar';
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/seo-config';
 import './globals.css';
+
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || 'GTM-N4BKNLMC';
+const SHOULD_LOAD_GTM =
+  process.env.NODE_ENV === 'production' ||
+  process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         />
       </head>
       <body className="min-h-screen antialiased">
+        {SHOULD_LOAD_GTM ? <GoogleTagManager gtmId={GTM_ID} /> : null}
         <AnalyticsProvider />
         <JsonLd data={sitewideEntityGraph} />
         <Navbar />

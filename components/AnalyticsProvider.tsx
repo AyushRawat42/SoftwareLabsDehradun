@@ -5,40 +5,22 @@ import { useEffect, useState } from 'react';
 import JourneyTracker from '@/components/analytics/JourneyTracker';
 import { INTERNAL_USER_STORAGE_KEY, isInternalUser } from '@/lib/analytics';
 
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
 const SHOULD_ENABLE_IN_ENV =
   process.env.NODE_ENV === 'production' ||
   process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
 
-type GtagWindow = Window & {
-  dataLayer?: Array<Record<string, unknown> | IArguments>;
-  gtag?: (...args: unknown[]) => void;
-  __slGa4Configured?: boolean;
+type DataLayerWindow = Window & {
+  dataLayer?: Array<Record<string, unknown>>;
 };
-
-function initGtagQueue(measurementId: string): void {
-  if (typeof window === 'undefined') return;
-  const win = window as GtagWindow;
-  win.dataLayer = win.dataLayer || [];
-  if (typeof win.gtag !== 'function') {
-    win.gtag = function gtag() {
-      // Push standard Arguments object so gtag.js processes queued calls in order.
-      // eslint-disable-next-line prefer-rest-params
-      win.dataLayer!.push(arguments);
-    };
-  }
-  if (!win.__slGa4Configured) {
-    win.__slGa4Configured = true;
-    win.gtag('js', new Date());
-    win.gtag('config', measurementId, { send_page_view: false });
-  }
-}
 
 export default function AnalyticsProvider() {
   const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
   useEffect(() => {
+    const win = window as DataLayerWindow;
+    win.dataLayer = win.dataLayer || [];
+
     try {
       const url = new URL(window.location.href);
       const internalParam = url.searchParams.get('internal');
@@ -64,10 +46,7 @@ export default function AnalyticsProvider() {
       // Ignore URL parsing errors.
     }
 
-    if (SHOULD_ENABLE_IN_ENV && (GA_MEASUREMENT_ID || CLARITY_ID) && !isInternalUser()) {
-      if (GA_MEASUREMENT_ID) {
-        initGtagQueue(GA_MEASUREMENT_ID);
-      }
+    if (SHOULD_ENABLE_IN_ENV && !isInternalUser()) {
       setShouldLoadAnalytics(true);
     }
   }, []);
@@ -78,13 +57,6 @@ export default function AnalyticsProvider() {
 
   return (
     <>
-      {GA_MEASUREMENT_ID ? (
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
-          strategy="afterInteractive"
-        />
-      ) : null}
-
       {CLARITY_ID ? (
         <Script id="clarity-init" strategy="afterInteractive">
           {`(function(c,l,a,r,i,t,y){
