@@ -143,10 +143,10 @@ export default function ServicesHubPage() {
         {/* Growth & AEO Capabilities */}
         <section aria-labelledby="growth-capabilities-heading" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge>Core Flagship Growth</SectionBadge>
-            <h2 id="growth-capabilities-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h2 id="growth-capabilities-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               SEO, AI Search (AEO) &amp; Performance Marketing
             </h2>
+            <SectionBadge className="mt-3">Core Flagship Growth</SectionBadge>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {coreGrowthCapabilities.map(({ title, description, href, icon: Icon }) => (
                 <Link
@@ -170,16 +170,30 @@ export default function ServicesHubPage() {
                 </Link>
               ))}
             </div>
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/blog/whatsapp-call-form-conversion-tracking-ga4-gtm"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                Track WhatsApp, Call &amp; Form Leads in GA4 →
+              </Link>
+              <Link
+                href="/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                B2B GA4, GTM &amp; Meta CAPI Setup Guide →
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* Engineering Capabilities */}
         <section aria-labelledby="engineering-capabilities-heading" className="border-y border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge>Engineering Studio</SectionBadge>
-            <h2 id="engineering-capabilities-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h2 id="engineering-capabilities-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Next.js Web Development, Custom Software &amp; ERP Engineering
             </h2>
+            <SectionBadge className="mt-3">Engineering Studio</SectionBadge>
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {engineeringCapabilities.map(({ title, description, href, icon: Icon }) => (
                 <Link
@@ -205,6 +219,12 @@ export default function ServicesHubPage() {
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/case-studies/college-portal"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                University &amp; College ERP Portal Case Study →
+              </Link>
               <Link
                 href="/services/custom-software-erp"
                 className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
@@ -236,10 +256,10 @@ export default function ServicesHubPage() {
         {/* Industries & Solutions */}
         <section aria-labelledby="industries-solutions-heading" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge>Verticals &amp; Platforms</SectionBadge>
-            <h2 id="industries-solutions-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h2 id="industries-solutions-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Industries &amp; Dedicated Software Solutions
             </h2>
+            <SectionBadge className="mt-3">Verticals &amp; Platforms</SectionBadge>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {industryAndSolutionLinks.map(({ label, href, icon: Icon }) => (
                 <Link

@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'The Software Lab — Web, Software & Digital Growth';
+export const alt = 'Software Lab — Technical SEO, AEO & Next.js Engineering';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -40,10 +40,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           <span style={{ maxWidth: 950, fontSize: 64, fontWeight: 700, lineHeight: 1.1 }}>
-            SEO &amp; AI Search (AEO) Agency
+            Technical SEO, AEO &amp; Next.js
           </span>
           <span style={{ color: '#38BDF8', fontSize: 26 }}>
-            Dehradun, Uttarakhand · Google, Maps, ChatGPT &amp; Perplexity
+            Software Lab · Search, AI Overviews &amp; GA4 Tracking
           </span>
         </div>
       </div>

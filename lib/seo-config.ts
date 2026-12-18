@@ -13,16 +13,16 @@ type PageSEO = {
 
 export const PAGE_SEO = {
   '/': {
-    title: 'SEO Agency in Dehradun & AEO Services | Software Lab',
+    title: 'Software Lab | Technical SEO, AEO & Next.js Agency',
     description:
-      'Dehradun’s SEO & AI Search (AEO) agency helping colleges, clinics, and academies rank Top 3 on Google Maps & get cited by ChatGPT & AI Overviews.',
+      'Engineering-led Technical SEO, AEO, Next.js web development, and GA4 conversion tracking by Software Lab to turn search traffic into qualified leads.',
     keywords: [
-      'SEO Agency in Dehradun',
-      'AEO Services Dehradun',
-      'Answer Engine Optimization Dehradun',
-      'Local SEO Dehradun',
-      'Google Maps SEO Dehradun',
       'Software Lab',
+      'Technical SEO Agency',
+      'Answer Engine Optimization',
+      'AEO Services',
+      'Next.js Web Development',
+      'GA4 Conversion Tracking',
     ],
     absoluteTitle: true,
   },
@@ -41,11 +41,11 @@ export const PAGE_SEO = {
   '/services/web-development': {
     title: 'Next.js Web Development & Migrations | Software Lab',
     description:
-      'Custom Next.js & React websites engineered for sub-second mobile speed, technical SEO, WordPress migrations, and higher lead conversions in Dehradun.',
+      'Custom Next.js & React websites engineered for sub-second mobile speed, technical SEO, WordPress migrations, and higher B2B and institutional lead flow.',
     keywords: [
       'Next.js web development agency India',
       'custom web application development',
-      'fast website developer in Dehradun',
+      'Next.js website developer India',
       'WordPress to Next.js migration',
     ],
     absoluteTitle: true,
@@ -53,7 +53,7 @@ export const PAGE_SEO = {
   '/services/custom-software-development': {
     title: 'Custom Software Development in India | Software Lab',
     description:
-      'Build custom software, operational portals, and workflow automation around your exact processes with Software Lab in Dehradun, serving India globally.',
+      'Build custom software, operational portals, and workflow automation around your exact processes with Software Lab, serving organizations across India.',
     keywords: [
       'custom software development India',
       'custom business software',
@@ -65,7 +65,7 @@ export const PAGE_SEO = {
   '/services/erp-development': {
     title: 'Custom ERP Software Development India | Software Lab',
     description:
-      'Plan custom ERP modules for schools, colleges, and businesses—connecting admissions, fees, attendance, and reporting workflows around real operations.',
+      'Build modular custom ERP software for colleges, schools, and businesses—unifying admissions, fees, attendance, and reporting with Next.js & PostgreSQL.',
     keywords: ['ERP development India', 'custom ERP software', 'school ERP development', 'college ERP systems'],
     absoluteTitle: true,
   },
@@ -107,11 +107,11 @@ export const PAGE_SEO = {
   '/services/custom-software-erp': {
     title: 'Custom Software, SaaS & ERP Portals | Software Lab',
     description:
-      'Custom cloud software, college and school ERP portals, Hotel PMS, and WhatsApp-integrated CRMs engineered in Dehradun for institutional leaders.',
+      'Custom cloud software, college and school ERP portals, Hotel PMS, and WhatsApp-integrated CRMs engineered by Software Lab for institutional leaders.',
     keywords: [
       'custom software development India',
       'college and school ERP software',
-      'institutional ERP portals Dehradun',
+      'institutional ERP portals India',
       'multi-tenant SaaS development',
       'custom CRM & Hotel PMS India',
     ],
@@ -205,12 +205,12 @@ export const PAGE_SEO = {
   '/about': {
     title: 'About Software Lab | SEO, AEO & Engineering Studio',
     description:
-      'Meet Software Lab—Dehradun’s dedicated SEO, AEO & Next.js engineering team helping institutions and businesses win organic visibility and growth.',
+      'Meet Software Lab—an engineering-led Technical SEO, AEO, Next.js web development, and GA4 conversion tracking studio serving institutions & businesses.',
     keywords: [
-      'SEO and AEO agency Dehradun',
+      'Software Lab',
+      'Technical SEO and AEO agency India',
       'founder-led software agency India',
-      'GA4 GTM Meta CAPI agency Uttarakhand',
-      'Software Lab Dehradun',
+      'GA4 GTM Meta CAPI agency India',
     ],
     absoluteTitle: true,
   },
@@ -296,8 +296,8 @@ export const ROUTE_PATHS = [
 
 export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
   const page: PageSEO = PAGE_SEO[path];
-  const canonicalPath = path === '/' ? `${SITE_URL}/` : path;
-  const fullUrl = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const fullUrl = normalizedPath === '/' ? `${SITE_URL}/` : `${SITE_URL}${normalizedPath}`;
   const title: Metadata['title'] = page.absoluteTitle ? { absolute: page.title } : page.title;
 
   return {
@@ -305,7 +305,7 @@ export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
     title,
     description: page.description,
     keywords: [...page.keywords],
-    alternates: { canonical: canonicalPath },
+    alternates: { canonical: fullUrl },
     openGraph: {
       type: 'website',
       locale: 'en_IN',
@@ -318,7 +318,7 @@ export function createMetadata(path: keyof typeof PAGE_SEO): Metadata {
           url: DEFAULT_OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: `${SITE_NAME} — SEO & AI Search (AEO) Agency in Dehradun`,
+          alt: `${SITE_NAME} — Technical SEO, AEO & Next.js Engineering`,
         },
       ],
     },
@@ -344,7 +344,8 @@ export function createArticleMetadata({
   path: string;
   keywords?: string[];
 }): Metadata {
-  const fullUrl = `${SITE_URL}${path}`;
+  const normalizedPath = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const fullUrl = `${SITE_URL}${normalizedPath}`;
   const resolvedTitle: Metadata['title'] = metaTitle ? { absolute: metaTitle } : title;
   const socialTitle = metaTitle ?? `${title} | ${SITE_NAME}`;
 
@@ -353,7 +354,7 @@ export function createArticleMetadata({
     title: resolvedTitle,
     description,
     keywords,
-    alternates: { canonical: path },
+    alternates: { canonical: fullUrl },
     openGraph: {
       type: 'article',
       locale: 'en_IN',

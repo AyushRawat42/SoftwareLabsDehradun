@@ -89,10 +89,10 @@ export default function WorkPage() {
         {/* 6-Card Portfolio Grid */}
         <section aria-label="Portfolio Case Studies" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge>Production Deployments</SectionBadge>
-            <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Selected Client Websites, SEO Funnels &amp; Campus Portals
             </h2>
+            <SectionBadge className="mt-3">Production Deployments</SectionBadge>
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {/* Card 1: SIMS College */}
@@ -297,10 +297,13 @@ export default function WorkPage() {
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
-                  <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
-                    NEP 2020 &amp; NAAC
-                  </span>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-3">
+                  <Link href="/case-studies/college-portal" className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:underline">
+                    Read Case Study <ArrowUpRight className="size-3.5" />
+                  </Link>
+                  <Link href="/services/erp-development" className="text-xs font-semibold text-[#0F172A] hover:text-[#2563EB]">
+                    ERP Services
+                  </Link>
                   <CollegePortalScreenshotsModal />
                 </div>
               </article>
@@ -403,10 +406,10 @@ export default function WorkPage() {
         <section aria-labelledby="work-faq-heading" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <SectionBadge>Portfolio FAQs</SectionBadge>
-              <h2 id="work-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="work-faq-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Questions About Our Deployed Work
               </h2>
+              <SectionBadge className="mb-6 mt-3">Portfolio FAQs</SectionBadge>
               <FAQAccordion faqs={workFaqs} />
             </div>
           </div>

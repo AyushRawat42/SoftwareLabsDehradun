@@ -7,6 +7,7 @@ export type ServiceContent = {
   path: `/services/${string}`;
   name: string;
   description: string;
+  directAnswer?: string;
   aiSummary: {
     title: string;
     summary: string;
@@ -60,7 +61,7 @@ export const services = {
     features: ['Responsive page layouts', 'Accessible navigation and forms', 'Content and enquiry journeys', 'Technical SEO foundations', 'Analytics-ready events and integrations'],
     technologies: [...provenStack, 'Next.js App Router'],
     whyChoose:
-      'The Software Lab engineers production platforms using Next.js, React, TypeScript, and Tailwind CSS—including high-speed institutional websites and interactive admissions experiences—with project-specific scope confirmed before work begins.',
+      'Software Lab engineers production platforms using Next.js, React, TypeScript, and Tailwind CSS—including high-speed institutional websites and interactive admissions experiences—with project-specific scope confirmed before work begins.',
     projects: [
       { name: 'SIMS College', href: '/case-studies/sims-college', detail: 'Custom Next.js college website and admissions experience (98/100 PageSpeed).' },
       { name: 'Aspire Academy', href: '/case-studies/aspire-academy', detail: 'Mobile-first coaching and admissions portal (97/100 mobile speed).' },
@@ -107,7 +108,7 @@ export const services = {
     features: ['User roles and permissions', 'Workflow states and notifications', 'Searchable records', 'Reports and data exports', 'Integration planning'],
     technologies: [...provenStack, 'Web APIs'],
     whyChoose:
-      'The Software Lab builds custom school and college ERP portals, Hotel Property Management Systems (PMS), and multi-tenant SaaS applications. We start by mapping your workflows and requirements, then engineer a clean system using our verified TypeScript and Next.js stack.',
+      'Software Lab builds custom school and college ERP portals, Hotel Property Management Systems (PMS), and multi-tenant SaaS applications. We start by mapping your workflows and requirements, then engineer a clean system using our verified TypeScript and Next.js stack.',
     projects: [
       { name: 'College Portal for Universities', href: '/case-studies/college-portal', detail: 'Unified higher-education academic, NEP 2020, NAAC, and student portal workflows.' },
       { name: 'Parent-Student Portal for Schools', href: '/case-studies/parent-student-portal', detail: 'Mobile-first school communication, attendance, homework, and fee portal.' },
@@ -131,6 +132,8 @@ export const services = {
     name: 'ERP Development',
     description:
       'Plan ERP software that connects core organizational records and processes, with modules selected to fit the institution or business.',
+    directAnswer:
+      'Software Lab builds custom ERP software for colleges, schools, and growing businesses across India—unifying admissions, student records, fee ledgers, attendance, and institutional reporting into one role-based web portal. Engineered with Next.js, TypeScript, and PostgreSQL, every modular ERP rollout is phased around your real team workflows instead of rigid templates.',
     aiSummary: {
       title: 'ERP Development Summary',
       summary:

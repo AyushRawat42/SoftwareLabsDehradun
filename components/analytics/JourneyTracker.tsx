@@ -39,10 +39,13 @@ function matchAiReferrer(referrer: string): string | null {
 
 export default function JourneyTracker() {
   const pathname = usePathname() || '/';
+  const lastTrackedPathRef = useRef<string | null>(null);
   const firedMilestonesRef = useRef<Set<number>>(new Set());
 
-  // Track clean GA4 page_view on initial load and client-side App Router navigation.
+  // Track clean GA4 page_view on initial load and client-side App Router navigation without double-firing.
   useEffect(() => {
+    if (lastTrackedPathRef.current === pathname) return;
+    lastTrackedPathRef.current = pathname;
     firedMilestonesRef.current = new Set();
     trackPageView(pathname);
   }, [pathname]);

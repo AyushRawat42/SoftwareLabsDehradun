@@ -1,7 +1,8 @@
 type AnalyticsWindow = Window & {
-  dataLayer?: Object[];
+  dataLayer?: Array<Record<string, unknown> | IArguments>;
   gtag?: (...args: unknown[]) => void;
   clarity?: (command: string, ...args: unknown[]) => void;
+  __slGa4Configured?: boolean;
 };
 
 export type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
@@ -9,6 +10,7 @@ export type AnalyticsEventParams = Record<string, string | number | boolean | un
 export const INTERNAL_USER_STORAGE_KEY = 'sl_internal_user';
 
 const PII_KEY_PATTERN = /^(name|full_name|email|phone|whatsapp|contact|message)$/i;
+const USE_BEACON_EVENTS = new Set(['generate_lead', 'whatsapp_click', 'phone_click']);
 
 /**
  * Returns true for internal team devices (opted out via `sl_internal_user`)
@@ -58,13 +60,23 @@ function sanitizeParams(params?: AnalyticsEventParams): Record<string, string | 
  */
 export function trackEvent(eventName: string, params?: AnalyticsEventParams): void {
   try {
+    if (typeof window === 'undefined') return;
     if (isInternalUser() || !isTrackingEnabled()) return;
 
     const win = window as AnalyticsWindow;
     const cleanParams = sanitizeParams(params);
 
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({
+      event: eventName,
+      ...cleanParams,
+    });
+
     if (typeof win.gtag === 'function') {
-      win.gtag('event', eventName, cleanParams);
+      win.gtag('event', eventName, {
+        ...cleanParams,
+        ...(USE_BEACON_EVENTS.has(eventName) ? { transport_type: 'beacon' } : {}),
+      });
     }
   } catch {
     // Ignore tracking errors (e.g., strict content blockers).
@@ -76,6 +88,7 @@ export function trackEvent(eventName: string, params?: AnalyticsEventParams): vo
  */
 export function trackPageView(pagePath: string): void {
   try {
+    if (typeof window === 'undefined') return;
     if (isInternalUser() || !isTrackingEnabled()) return;
 
     const win = window as AnalyticsWindow;
@@ -96,6 +109,7 @@ export function trackPageView(pagePath: string): void {
  */
 export function setClarityTag(key: string, value: string): void {
   try {
+    if (typeof window === 'undefined') return;
     if (isInternalUser() || !isTrackingEnabled()) return;
     if (PII_KEY_PATTERN.test(key)) return;
 

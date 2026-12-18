@@ -206,6 +206,14 @@ export default function CustomSoftwareErpPage() {
               </h2>
               <FAQAccordion faqs={homepageFaqs} />
               <div className="mt-6 flex flex-wrap gap-4 border-t border-slate-200 pt-4 text-sm font-semibold">
+                <Link href="/services/erp-development" className="inline-flex items-center gap-1 text-[#2563EB] hover:text-[#1D4ED8]">
+                  <span>Custom ERP Development</span>
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+                <Link href="/case-studies/college-portal" className="inline-flex items-center gap-1 text-[#2563EB] hover:text-[#1D4ED8]">
+                  <span>University &amp; College Portal Case Study</span>
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
                 <Link href="/solutions/college-erp-software" className="inline-flex items-center gap-1 text-[#2563EB] hover:text-[#1D4ED8]">
                   <span>College ERP Software</span>
                   <ArrowUpRight className="size-3.5" />

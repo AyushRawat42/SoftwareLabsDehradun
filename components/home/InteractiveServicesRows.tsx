@@ -37,7 +37,7 @@ const serviceRows: ServiceRow[] = [
     description:
       'We optimize your Google Business Profile and local citations so you own the Top 3 Map Pack when locals search "near me."',
     badge: 'Google Maps Top 3',
-    previewTitle: 'Dehradun Top 3 Map Pack',
+    previewTitle: 'Top 3 Local Map Pack',
     previewSubtitle: '4.9 ★ Verified GBP · Categories, Reviews & Citations',
     previewMeta: 'Direction taps & direct phone calls',
     icon: 'map',
@@ -142,7 +142,7 @@ export default function InteractiveServicesRows() {
                       )}
                       {row.previewMeta}
                     </span>
-                    <span>Dehradun</span>
+                    <span>Local Pack</span>
                   </div>
                 </div>
               </div>

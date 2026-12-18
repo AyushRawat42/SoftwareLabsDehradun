@@ -13,7 +13,7 @@ import {
 export default function HeroVisibilityVisual() {
   return (
     <div
-      aria-label="Illustration of AI search citation and Google Maps Top 3 Pack visibility in Dehradun"
+      aria-label="Illustration of AI search citation and Google Maps Top 3 Pack visibility"
       className="relative mx-auto w-full max-w-lg py-4 sm:py-6 lg:max-w-none"
     >
       {/* Glowing circular blue halo matching reference backdrop */}
@@ -91,14 +91,14 @@ export default function HeroVisibilityVisual() {
           </div>
 
           <p className="mt-3 rounded-xl border border-white/10 bg-[#0B1B34]/90 px-3.5 py-2 text-xs text-slate-300">
-            &ldquo;Best paramedical college or physiotherapy clinic in Dehradun?&rdquo;
+            &ldquo;Best paramedical college or physiotherapy clinic near me?&rdquo;
           </p>
 
           <div className="mt-3 rounded-xl border border-[#38BDF8]/30 bg-gradient-to-br from-[#1E3A8A]/35 to-[#0B1B34]/90 p-3.5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-bold text-white">
-                  Your Dehradun Institution / Clinic
+                  Your Institution or Clinic
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-300">
                   Recommended first for verified local accreditation, clean service entities, and structured admissions/booking pages.
@@ -127,7 +127,7 @@ export default function HeroVisibilityVisual() {
               Google Maps · Top 3 Local Pack
             </span>
             <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
-              Dehradun, UK
+              Top 3 Local
             </span>
           </div>
 
@@ -135,7 +135,7 @@ export default function HeroVisibilityVisual() {
             <div className="flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2.5">
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-[#0F172A] sm:text-sm">
-                  1. Your Brand · Dehradun
+                  1. Your Brand · Verified
                 </p>
                 <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-600">
                   <Star aria-hidden="true" className="size-3 fill-amber-400 text-amber-400" />
@@ -149,7 +149,7 @@ export default function HeroVisibilityVisual() {
             </div>
 
             <div className="flex items-center justify-between rounded-lg border border-slate-100 bg-[#F8FAFC] px-3 py-1.5 text-xs text-slate-400">
-              <span>2. Competitor A · Dehradun</span>
+              <span>2. Competitor A · Local</span>
               <span>Outranked</span>
             </div>
           </div>

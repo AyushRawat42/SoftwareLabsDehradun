@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
   authors: [{ name: SITE_NAME }],
   title: {
-    default: 'Software Lab | SEO Agency in Dehradun & AEO Services',
+    default: 'Software Lab | Technical SEO, AEO & Next.js Agency',
     template: '%s | Software Lab',
   },
   robots: {
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Software Lab — SEO Agency in Dehradun & AEO Services',
+        alt: 'Software Lab — Technical SEO, AEO & Next.js Engineering',
       },
     ],
   },

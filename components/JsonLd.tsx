@@ -14,11 +14,11 @@ export function JsonLd({ data }: { data: JsonLdValue }) {
 }
 
 export const organizationStructuredData: Record<string, unknown> = {
-  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': ORGANIZATION_ID,
   name: ORGANIZATION_NAME,
   description:
-    'Dehradun’s dedicated SEO & Answer Engine Optimization (AEO) agency helping colleges, clinics, and academies rank Top 3 on Google Maps and get recommended by ChatGPT, Perplexity, and Google AI Overviews.',
+    'Software Lab is an engineering-led Technical SEO, Answer Engine Optimization (AEO), Next.js web development, and GA4 conversion tracking studio helping institutions and businesses turn search traffic into measurable leads.',
   url: SITE_URL,
   logo: `${SITE_URL}/software-lab-logo.webp`,
   image: `${SITE_URL}/opengraph-image`,
@@ -26,19 +26,18 @@ export const organizationStructuredData: Record<string, unknown> = {
   email: 'softwarelabdehradun@gmail.com',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Dehradun',
     addressRegion: 'Uttarakhand',
     addressCountry: 'IN',
   },
-  areaServed: ['Dehradun', 'Uttarakhand', 'India'],
+  areaServed: ['India', 'Global'],
   knowsAbout: [
-    'Search Engine Optimization',
+    'Technical SEO',
     'Answer Engine Optimization (AEO)',
     'Generative Engine Optimization (GEO)',
-    'Local SEO',
-    'Google Business Profile Optimization',
-    'Technical SEO',
     'Next.js Web Development',
+    'GA4 & GTM Conversion Tracking',
+    'Custom ERP & Portal Engineering',
+    'Local SEO',
   ],
   sameAs: ['https://github.com/AyushRawat42'],
   contactPoint: [

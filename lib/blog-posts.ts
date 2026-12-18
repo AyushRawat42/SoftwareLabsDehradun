@@ -63,6 +63,8 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'Track WhatsApp, Call & Form Leads in GA4 | Software Lab',
     description:
       'Stop losing leads to untracked WhatsApp and phone clicks. Learn how to set up GA4, GTM, Google Ads conversions, and Meta CAPI for accurate attribution.',
+    directAnswer:
+      'To track WhatsApp, phone call, and form leads in GA4 and Google Tag Manager, push a custom generate_lead event to dataLayer only after a validated HTTP 200 form response, and instrument wa.me and tel: link triggers with link_location context. Pair those GA4 Key Events with Google Ads Enhanced Conversions and deduplicated Meta CAPI.',
     keywords: [
       'whatsapp and call conversion tracking ga4',
       'track whatsapp button clicks in gtm',
@@ -499,6 +501,8 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: 'GA4, GTM & Meta CAPI Tracking Guide | Software Lab',
     description:
       'How B2B, education, and clinic teams track every form submission, phone call, and WhatsApp click accurately using GA4, GTM, and server-side Meta CAPI.',
+    directAnswer:
+      'Reliable B2B conversion tracking in GA4 and Google Tag Manager combines deterministic dataLayer events on confirmed HTTP 200 form submissions with dedicated tel: phone call and wa.me WhatsApp triggers. Adding SHA-256 Google Ads Enhanced Conversions and server-side Meta CAPI with a shared event_id eliminates browser signal loss and prevents duplicate Key Event counts.',
     keywords: [
       'conversion tracking setup services',
       'GA4 and GTM setup India',

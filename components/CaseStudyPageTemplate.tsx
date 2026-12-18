@@ -17,7 +17,9 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
     headline: project.title,
     description: project.description,
     image: `${SITE_URL}${project.image}`,
+    url: `${SITE_URL}/case-studies/${project.slug}`,
     about: project.sector,
+    author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
     mainEntityOfPage: `${SITE_URL}/case-studies/${project.slug}`,
   };
@@ -37,7 +39,7 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
       <main className="overflow-x-clip bg-white text-[#0F172A]">
         <InnerPageHero
           title={project.title}
-          description={project.description}
+          description={project.directAnswer ?? project.description}
           primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
           secondaryCta={{ label: 'All Deployed Work', href: '/work' }}
           meta={
@@ -117,10 +119,10 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
             <div className="mt-10 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="space-y-8">
                 <section>
-                  <SectionBadge>Context</SectionBadge>
-                  <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A]">
+                  <h2 className="font-display text-2xl font-bold text-[#0F172A]">
                     Project Context
                   </h2>
+                  <SectionBadge className="mt-3">Context</SectionBadge>
                   <p className="mt-3 leading-7 text-[#475569]">{project.challenge}</p>
                 </section>
 
@@ -189,10 +191,10 @@ export default function CaseStudyPageTemplate({ project }: { project: CaseStudy 
         <section aria-labelledby="case-study-faq-heading" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <SectionBadge>Questions &amp; Answers</SectionBadge>
-              <h2 id="case-study-faq-heading" className="mb-5 mt-3 font-display text-2xl font-bold text-[#0F172A]">
+              <h2 id="case-study-faq-heading" className="font-display text-2xl font-bold text-[#0F172A]">
                 Questions About This Project
               </h2>
+              <SectionBadge className="mb-5 mt-3">Questions &amp; Answers</SectionBadge>
               <FAQAccordion faqs={project.faqs} />
             </div>
           </div>

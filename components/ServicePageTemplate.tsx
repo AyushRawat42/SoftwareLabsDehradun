@@ -40,7 +40,7 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
       <main className="overflow-x-clip bg-white text-[#0F172A]">
         <InnerPageHero
           title={`${service.name} Company in India – Software Lab`}
-          description={service.description}
+          description={service.directAnswer ?? service.description}
           primaryCta={{ label: 'Free SEO Audit', href: '/#audit-form' }}
           secondaryCta={{ label: 'Get a Consultation', href: '/contact' }}
           breadcrumbs={[
@@ -61,10 +61,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         <section aria-labelledby="what-is-heading" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
             <div>
-              <SectionBadge>Overview</SectionBadge>
-              <h2 id="what-is-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="what-is-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 What Is {service.name}?
               </h2>
+              <SectionBadge className="mt-3">Overview</SectionBadge>
               <p className="mt-4 max-w-4xl text-base leading-7 text-[#475569]">{service.definition}</p>
             </div>
 
@@ -91,10 +91,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         <section aria-labelledby="problems-heading" className="border-y border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
             <div>
-              <SectionBadge>Challenges Solved</SectionBadge>
-              <h2 id="problems-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="problems-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Problems We Solve
               </h2>
+              <SectionBadge className="mt-3">Challenges Solved</SectionBadge>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 {service.problems.map(({ problem, solution }) => (
                   <article
@@ -133,10 +133,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,58,138,0.35),transparent_65%)]"
           />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge variant="dark">Capabilities</SectionBadge>
-            <h2 id="features-heading" className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">
+            <h2 id="features-heading" className="font-display text-2xl font-bold text-white sm:text-3xl">
               Features and Functionalities
             </h2>
+            <SectionBadge variant="dark" className="mt-3">Capabilities</SectionBadge>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {service.features.map((feature) => (
                 <li
@@ -155,10 +155,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         <section aria-labelledby="process-heading" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
             <div>
-              <SectionBadge>Workflow</SectionBadge>
-              <h2 id="process-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="process-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 How Our Process Works
               </h2>
+              <SectionBadge className="mb-6 mt-3">Workflow</SectionBadge>
               <ProcessTimeline steps={homepageProcessSteps} />
             </div>
 
@@ -206,10 +206,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
             <div>
               <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <SectionBadge>Selected Work</SectionBadge>
-                  <h2 id="projects-heading" className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                  <h2 id="projects-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                     Relevant Projects and Case Studies
                   </h2>
+                  <SectionBadge className="mt-3">Selected Work</SectionBadge>
                 </div>
                 <Link
                   href="/work"
@@ -249,10 +249,10 @@ export default function ServicePageTemplate({ service }: { service: ServiceConte
         <section aria-labelledby="faq-heading" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
-              <SectionBadge>Questions &amp; Answers</SectionBadge>
-              <h2 id="faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="faq-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Frequently Asked Questions About {service.name}
               </h2>
+              <SectionBadge className="mb-6 mt-3">Questions &amp; Answers</SectionBadge>
               <FAQAccordion faqs={service.faqs} />
             </div>
 

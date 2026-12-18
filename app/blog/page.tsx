@@ -84,10 +84,25 @@ export default function BlogPage() {
         {/* Articles Grid */}
         <section aria-label="Recent Articles" className="bg-white py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <SectionBadge>Insights &amp; Guides</SectionBadge>
-            <h2 className="mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
               Latest Playbooks &amp; Technical Deep Dives
             </h2>
+            <SectionBadge className="mt-3">Insights &amp; Guides</SectionBadge>
+
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/services/erp-development"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                Explore Custom ERP Development Services →
+              </Link>
+              <Link
+                href="/case-studies/college-portal"
+                className="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-blue-700 transition-colors hover:bg-blue-100"
+              >
+                University &amp; College Portal Case Study →
+              </Link>
+            </div>
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {BLOG_POSTS.map((post) => (
@@ -130,10 +145,10 @@ export default function BlogPage() {
         <section aria-labelledby="blog-faq-heading" className="border-t border-slate-200 bg-[#F8FAFC] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-              <SectionBadge>Blog FAQs</SectionBadge>
-              <h2 id="blog-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              <h2 id="blog-faq-heading" className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Questions About Our Guides
               </h2>
+              <SectionBadge className="mb-6 mt-3">Blog FAQs</SectionBadge>
               <FAQAccordion faqs={blogFaqs} />
             </div>
           </div>

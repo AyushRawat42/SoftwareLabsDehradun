@@ -5,6 +5,7 @@ export type CaseStudy = {
   client: string;
   sector: string;
   description: string;
+  directAnswer?: string;
   image: string;
   imageAlt: string;
   challenge: string;
@@ -100,6 +101,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     sector: 'Higher education',
     description:
       'Unified college portal architecture connecting faculty, examinations, NEP 2020 credit allocation, NAAC compliance reporting, and student lifecycles.',
+    directAnswer:
+      'Software Lab designed and engineered a unified Higher Education Campus ERP and college portal built with Next.js, React, TypeScript, and PostgreSQL. The platform connects faculty operations, examination management, student lifecycle tracking, NEP 2020 credit allocation, and continuous NAAC compliance reporting while giving prospective applicants clear course pathways and quick-apply workflows.',
     image: '/images/college-portal/college-conversion-ui.webp',
     imageAlt: 'College portal course pathways and quick-apply interface',
     challenge:

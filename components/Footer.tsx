@@ -20,10 +20,10 @@ export default function Footer() {
               <BrandLogo />
             </Link>
             <p className="max-w-sm text-sm leading-6 text-slate-300">
-              Dehradun’s dedicated SEO &amp; AI Search (AEO) specialist agency helping colleges, clinics, and academies turn local searches into daily inquiries.
+              Engineering-led Technical SEO, Answer Engine Optimization (AEO), Next.js web development, and GA4 conversion tracking studio helping organizations turn search traffic into daily inquiries.
             </p>
             <p className="text-xs font-semibold uppercase tracking-wider text-[#38BDF8]">
-              Dehradun, Uttarakhand · SEO &amp; AEO Specialists
+              Technical SEO · AEO · Next.js · GA4 Tracking
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export default function Footer() {
             <address className="space-y-4 text-sm not-italic text-slate-300">
               <Link href="/dehradun" className="flex items-start gap-2 transition-colors hover:text-[#38BDF8]">
                 <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#38BDF8]" />
-                Dehradun, Uttarakhand, India
+                Uttarakhand, India · Serving Clients Globally
               </Link>
               <TrackedAnchor
                 className="flex items-center gap-2 transition-colors hover:text-[#38BDF8]"
@@ -122,8 +122,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} The Software Lab. All rights reserved.</p>
-          <p>SEO, Answer Engine Optimization (AEO) &amp; software engineering from Dehradun, India.</p>
+          <p>© {new Date().getFullYear()} Software Lab. All rights reserved.</p>
+          <p>Technical SEO, Answer Engine Optimization (AEO), Next.js web development &amp; GA4 conversion tracking.</p>
         </div>
       </div>
     </footer>

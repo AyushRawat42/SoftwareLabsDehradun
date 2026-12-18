@@ -33,13 +33,13 @@ export default function AuditCtaBand({
         <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xs sm:p-10">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+              <h2 className="font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
+                {title}
+              </h2>
+              <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
                 <Sparkles aria-hidden="true" className="size-3.5" />
                 {badge}
               </span>
-              <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
-                {title}
-              </h2>
               <p className="mt-3 text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
                 {description}
               </p>

@@ -10,7 +10,7 @@ export const seoAeoFooterLinks = [
   { href: '/#services', label: 'Local SEO & Google Maps' },
   { href: '/services/seo-services', label: 'SEO & AI Search Services' },
   { href: '/services/seo-digital-marketing', label: 'Technical SEO Retainers' },
-  { href: '/dehradun', label: 'Dehradun Local SEO Agency' },
+  { href: '/dehradun', label: 'Regional Local SEO' },
   { href: '/#audit-form', label: 'Free SEO Audit' },
 ] as const;
 

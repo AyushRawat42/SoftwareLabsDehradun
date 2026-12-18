@@ -114,7 +114,10 @@ export default function AuditRequestForm() {
               </p>
               <button
                 type="button"
-                onClick={() => setStatus('idle')}
+                onClick={() => {
+                  hasStartedRef.current = false;
+                  setStatus('idle');
+                }}
                 className="mt-4 text-xs font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
               >
                 Submit another website

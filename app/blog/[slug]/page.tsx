@@ -292,13 +292,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               aria-label="Conversion and implementation audit"
               className="mt-12 rounded-3xl border border-[#38BDF8]/30 bg-[#0B1B34] p-6 text-white shadow-xl sm:p-8"
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+              <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
+                {post.auditCta.heading}
+              </h2>
+              <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
                 <Sparkles aria-hidden="true" className="size-3.5" />
                 {post.auditCta.badge}
               </span>
-              <h2 className="mt-4 font-display text-xl font-bold text-white sm:text-2xl">
-                {post.auditCta.heading}
-              </h2>
               <p className="mt-2 text-sm leading-6 text-slate-300">
                 {post.auditCta.description}
               </p>
@@ -321,10 +321,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Related Capabilities */}
             <section aria-labelledby="related-services-heading" className="mt-10 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
-              <SectionBadge>Implementation</SectionBadge>
-              <h2 id="related-services-heading" className="mt-3 font-display text-xl font-bold text-[#0F172A]">
+              <h2 id="related-services-heading" className="font-display text-xl font-bold text-[#0F172A]">
                 Related Capabilities &amp; Guides
               </h2>
+              <SectionBadge className="mt-3">Implementation</SectionBadge>
               <ul className="mt-4 space-y-3">
                 {post.relatedLinks.map((item) => (
                   <li key={item.href} className="text-sm leading-6 text-[#475569]">
@@ -343,10 +343,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             {/* Article FAQs */}
             <section aria-labelledby="article-faq-heading" className="mt-10 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
-              <SectionBadge>FAQs</SectionBadge>
-              <h2 id="article-faq-heading" className="mb-6 mt-3 font-display text-2xl font-bold text-[#0F172A]">
+              <h2 id="article-faq-heading" className="font-display text-2xl font-bold text-[#0F172A]">
                 Frequently Asked Questions
               </h2>
+              <SectionBadge className="mb-6 mt-3">FAQs</SectionBadge>
               <FAQAccordion faqs={post.faqs} questionsAsHeadings />
             </section>
           </div>

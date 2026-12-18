@@ -32,22 +32,22 @@ export default function AiSummary({
           : 'border-blue-200/80 bg-blue-50/70 text-[#0F172A]'
       } ${className}`.trim()}
     >
+      <Heading
+        className={`font-display text-xl font-bold tracking-tight sm:text-2xl ${
+          isDark ? 'text-white' : 'text-[#0F172A]'
+        }`}
+      >
+        {title}
+      </Heading>
+
       <span
-        className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] ${
+        className={`mt-2 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] ${
           isDark ? 'text-[#38BDF8]' : 'text-[#2563EB]'
         }`}
       >
         <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
         <span>{label}</span>
       </span>
-
-      <Heading
-        className={`mt-2.5 font-display text-xl font-bold tracking-tight sm:text-2xl ${
-          isDark ? 'text-white' : 'text-[#0F172A]'
-        }`}
-      >
-        {title}
-      </Heading>
 
       <p
         className={`mt-3 text-sm leading-6 sm:text-base sm:leading-7 ${

@@ -11,6 +11,30 @@ const SHOULD_ENABLE_IN_ENV =
   process.env.NODE_ENV === 'production' ||
   process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true';
 
+type GtagWindow = Window & {
+  dataLayer?: Array<Record<string, unknown> | IArguments>;
+  gtag?: (...args: unknown[]) => void;
+  __slGa4Configured?: boolean;
+};
+
+function initGtagQueue(measurementId: string): void {
+  if (typeof window === 'undefined') return;
+  const win = window as GtagWindow;
+  win.dataLayer = win.dataLayer || [];
+  if (typeof win.gtag !== 'function') {
+    win.gtag = function gtag() {
+      // Push standard Arguments object so gtag.js processes queued calls in order.
+      // eslint-disable-next-line prefer-rest-params
+      win.dataLayer!.push(arguments);
+    };
+  }
+  if (!win.__slGa4Configured) {
+    win.__slGa4Configured = true;
+    win.gtag('js', new Date());
+    win.gtag('config', measurementId, { send_page_view: false });
+  }
+}
+
 export default function AnalyticsProvider() {
   const [shouldLoadAnalytics, setShouldLoadAnalytics] = useState(false);
 
@@ -41,6 +65,9 @@ export default function AnalyticsProvider() {
     }
 
     if (SHOULD_ENABLE_IN_ENV && (GA_MEASUREMENT_ID || CLARITY_ID) && !isInternalUser()) {
+      if (GA_MEASUREMENT_ID) {
+        initGtagQueue(GA_MEASUREMENT_ID);
+      }
       setShouldLoadAnalytics(true);
     }
   }, []);
@@ -52,19 +79,10 @@ export default function AnalyticsProvider() {
   return (
     <>
       {GA_MEASUREMENT_ID ? (
-        <>
-          <Script
-            src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
-            strategy="afterInteractive"
-          />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)}, { send_page_view: false });`}
-          </Script>
-        </>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
+          strategy="afterInteractive"
+        />
       ) : null}
 
       {CLARITY_ID ? (

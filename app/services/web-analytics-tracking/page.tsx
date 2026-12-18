@@ -259,6 +259,9 @@ export default function WebAnalyticsTrackingPage() {
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-5 text-xs font-semibold">
+              <Link href="/blog/whatsapp-call-form-conversion-tracking-ga4-gtm" className="text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
+                Track WhatsApp, Call &amp; Form Leads in GA4 &amp; GTM →
+              </Link>
               <Link href="/blog/ga4-gtm-conversion-tracking-for-b2b-lead-generation" className="text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]">
                 Read our complete GA4, GTM &amp; Meta CAPI Setup Guide →
               </Link>
